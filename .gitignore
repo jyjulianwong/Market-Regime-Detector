@@ -20,6 +20,7 @@ terraform/.placeholder-*.zip
 
 # Terraform
 .terraform/
+*_backend.tf
 *.tfstate
 *.tfstate.*
 *.tfplan
