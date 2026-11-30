@@ -212,10 +212,20 @@ def run_evaluation(
     that intersection is reported alongside it, never silently discarded without
     a trace.
 
-    `axis_report["occupancy"]` (one per axis) is the HMM's own state-occupancy /
-    state-means report (`training/occupancy.build_occupancy_report`) — independent
-    of any split, since it answers "what did the HMM actually learn" rather than
-    "how good were its predictions."
+    `axis_report["occupancy"]["hmm_current"]` (one per axis) is the HMM's own
+    state-occupancy / state-means report (`training/occupancy.build_occupancy_report`)
+    — independent of any split, since it answers "what did the HMM actually
+    learn" rather than "how good were its predictions." Nested under the model
+    name, even though only `hmm_current` ever has one, for the same reason every
+    other section of this report is keyed by model name — not because any other
+    model has an occupancy report to add.
+
+    `report["overall"]` mirrors every axis's own `splits` structure
+    (`overall[split][model]`), but pools growth's and inflation's aligned
+    predictions/labels into one sample per model before recomputing
+    `log_loss`/`brier`/`auc`/`accuracy` from scratch — a genuinely different
+    number from averaging the two axes' own metrics, not just a convenience
+    alias for them.
     """
     axis_dfs = {Axis.GROWTH: growth_df, Axis.INFLATION: inflation_df}
     axis_labels = {Axis.GROWTH: labels.growth, Axis.INFLATION: labels.inflation}
@@ -225,12 +235,13 @@ def run_evaluation(
 
     report: dict[str, Any] = {
         "label_lag_months": labels.label_lag_months,
-        "dev_end": dev_end.date().isoformat(),
-        "include_holdout": include_holdout,
+        "dev_split_end_date": dev_end.date().isoformat(),
+        "include_holdout_split": include_holdout,
         "axes": {},
     }
 
     series_by_axis: dict[Axis, dict[str, pd.Series]] = {}
+    common_by_axis: dict[Axis, pd.DatetimeIndex] = {}
     for axis in (Axis.GROWTH, Axis.INFLATION):
         axis_df = axis_dfs[axis]
         label = axis_labels[axis]
@@ -242,6 +253,7 @@ def run_evaluation(
         common = pd.DatetimeIndex(label.dropna().index)
         for model_series in series.values():
             common = common.intersection(pd.DatetimeIndex(model_series.dropna().index))
+        common_by_axis[axis] = common
 
         axis_report: dict[str, Any] = {
             "coverage": {
@@ -252,7 +264,7 @@ def run_evaluation(
                 for model in MODEL_NAMES
             },
             "skipped_folds": skipped_folds,
-            "occupancy": build_occupancy_report(hmm_result),
+            "occupancy": {"hmm_current": build_occupancy_report(hmm_result)},
             "splits": {},
         }
 
@@ -293,6 +305,39 @@ def run_evaluation(
                 labels.inflation.loc[split_index],
             )
     report["quadrant_log_loss"] = quadrant_by_split
+
+    # "overall": growth's and inflation's aligned (p, label) pairs pooled into
+    # one sample per model/split, then log_loss/brier/auc/accuracy recomputed
+    # from that pooled sample — concatenated as plain arrays (via a fresh
+    # RangeIndex), never via an index-based pd.concat, since both axes share
+    # the same decision-date index and an index join would multiply rows
+    # instead of stacking them.
+    overall_by_split: dict[str, dict[str, dict[str, Any]]] = {split: {} for split in splits}
+    for split in splits:
+        split_index_by_axis = {
+            axis: _split_index(common_by_axis[axis], dev_end, split)
+            for axis in (Axis.GROWTH, Axis.INFLATION)
+        }
+        for model in MODEL_NAMES:
+            frames = [
+                pd.concat(
+                    [
+                        series_by_axis[axis][model].loc[split_index_by_axis[axis]].rename("p"),
+                        axis_labels[axis].loc[split_index_by_axis[axis]].rename("y"),
+                    ],
+                    axis=1,
+                    join="inner",
+                ).dropna()
+                for axis in (Axis.GROWTH, Axis.INFLATION)
+            ]
+            pooled = pd.concat(frames, ignore_index=True)
+            overall_by_split[split][model] = {
+                "log_loss": log_loss(pooled["p"], pooled["y"]),
+                "brier": brier(pooled["p"], pooled["y"]),
+                "auc": auc(pooled["p"], pooled["y"]),
+                "accuracy": accuracy(pooled["p"], pooled["y"]),
+            }
+    report["overall"] = overall_by_split
 
     return report
 
@@ -348,7 +393,7 @@ def _coverage_table(axis_report: dict[str, Any]) -> str:
 
 
 def _occupancy_overall_table(axis_report: dict[str, Any]) -> str:
-    overall = axis_report["occupancy"]["overall"]
+    overall = axis_report["occupancy"]["hmm_current"]["overall"]
     rows = [
         {
             "state": state,
@@ -365,7 +410,7 @@ def _occupancy_overall_table(axis_report: dict[str, Any]) -> str:
 
 
 def _occupancy_by_fold_table(axis_report: dict[str, Any]) -> str:
-    by_fold = axis_report["occupancy"]["by_fold"]
+    by_fold = axis_report["occupancy"]["hmm_current"]["by_fold"]
     if not by_fold:
         return "No evaluated folds."
     feature_names = sorted(next(iter(by_fold[0]["state_means"].values())).keys())
@@ -394,6 +439,23 @@ def _quadrant_table(report: dict[str, Any]) -> str:
         for split, by_model in quadrant.items():
             row[f"{split}_log_loss"] = round(by_model[model], 4)
         rows.append(row)
+    return pd.DataFrame(rows).to_markdown(index=False)
+
+
+def _overall_table(report: dict[str, Any], split: str) -> str:
+    split_metrics = report["overall"][split]
+    rows = []
+    for model in MODEL_NAMES:
+        m = split_metrics[model]
+        rows.append(
+            {
+                "model": model,
+                "log_loss": round(m["log_loss"], 4),
+                "brier": round(m["brier"], 4),
+                "auc": round(m["auc"], 3) if m["auc"] is not None else None,
+                "accuracy": round(m["accuracy"], 3),
+            }
+        )
     return pd.DataFrame(rows).to_markdown(index=False)
 
 
@@ -427,7 +489,9 @@ def render_evaluation_markdown(report: dict[str, Any], metadata: dict[str, Any])
     `training/report.render_model_card`'s own "give a human the numbers, not just
     a verdict" style.
     """
-    splits_present = ("dev", "holdout", "all") if report["include_holdout"] else ("dev", "all")
+    splits_present = (
+        ("dev", "holdout", "all") if report["include_holdout_split"] else ("dev", "all")
+    )
 
     axis_sections = []
     for axis_name in AXES:
@@ -453,8 +517,9 @@ def render_evaluation_markdown(report: dict[str, Any], metadata: dict[str, Any])
 Dataset `{metadata.get("dataset_id")}`, feature config `{metadata.get("feature_config_version")}`
 (hash `{metadata.get("feature_config_hash")}`), git sha `{metadata.get("git_sha")}`.
 Scored `{metadata.get("date_start")}` to `{metadata.get("date_end")}`.
-Label lag: {report["label_lag_months"]} month(s). Dev/holdout split at `{report["dev_end"]}`
-({"holdout included" if report["include_holdout"] else "holdout omitted"}).
+Label lag: {report["label_lag_months"]} month(s). Dev/holdout split at
+`{report["dev_split_end_date"]}`
+({"holdout included" if report["include_holdout_split"] else "holdout omitted"}).
 
 ## Label definitions (pre-registered, see training/labels.py)
 
@@ -472,7 +537,9 @@ Label lag: {report["label_lag_months"]} month(s). Dev/holdout split at `{report[
 - Small sample: wide confidence intervals are expected and should not be
   over-interpreted as "no difference."
 
-{"".join(s + chr(10) + chr(10) for s in axis_sections)}## Quadrant-level log loss
+{"".join(s + chr(10) + chr(10) for s in axis_sections)}## Overall (growth + inflation pooled)
+
+{"".join(f"### {split}\n\n{_overall_table(report, split)}\n\n" for split in splits_present)}## Quadrant-level log loss
 
 {_quadrant_table(report)}
 

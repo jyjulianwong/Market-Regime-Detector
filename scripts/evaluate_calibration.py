@@ -207,7 +207,7 @@ def main() -> None:
     }
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    (args.output_dir / "calibration_evaluation.json").write_text(json.dumps(report, indent=2))
+    (args.output_dir / "evaluation.json").write_text(json.dumps(report, indent=2))
     logger.info("calibration evaluation written to %s", args.output_dir)
 
     for axis_name, axis_report in report.items():

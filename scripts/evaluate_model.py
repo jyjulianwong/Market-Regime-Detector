@@ -5,11 +5,11 @@ writing `evaluation.json` and `evaluation.md` to `--output-dir`.
 
 Usage:
     uv run python scripts/evaluate_model.py --start 2000-01-01 \
-        --output-dir ./evaluation/allweather-hmm2naive-us/baseline-v1
+        --output-dir ./evaluation/allweather-hmm2naive-us/v1-baseline
     uv run python scripts/evaluate_model.py --start 2000-01-01 \
         --output-dir ./evaluation/allweather-hmm2naive-us/dev --dev-end 2018-12-31 --dev-only
     uv run python scripts/evaluate_model.py --start 2000-01-01 \
-        --output-dir ./evaluation/allweather-hmm2naive-us/v2 --feature-config v2
+        --output-dir ./evaluation/allweather-hmm2naive-us/v3 --feature-config v3
 
 A thin wrapper around `market_regime_detector.training` — no scoring logic of its
 own. This never changes features, hyperparameters, or the model itself; it only
@@ -19,9 +19,10 @@ measures what's already there.
 import argparse
 import json
 import logging
+import math
 from datetime import date
 from pathlib import Path
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING, Any, cast
 
 import pandas as pd
 
@@ -87,6 +88,25 @@ def _label_series(s3: "S3Client", bucket: str, series_id: str) -> pd.Series:
     return result
 
 
+def _json_safe(value: Any) -> Any:
+    """`json.dumps` writes the bare literals `NaN`/`Infinity` by default, which
+    are not valid JSON — `training/scoring.py` legitimately produces
+    `float("nan")` for a split/model with no data to score (e.g. an empty
+    calibration table), so this isn't a bug to fix upstream, just a value
+    `run_evaluation`'s in-memory report (and `render_evaluation_markdown`,
+    which prints `nan` as text just fine) can carry but `evaluation.json`
+    can't. Recurses through dicts/lists only; `run_evaluation`'s report never
+    contains any other container type.
+    """
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    if isinstance(value, dict):
+        return {key: _json_safe(v) for key, v in value.items()}
+    if isinstance(value, list):
+        return [_json_safe(v) for v in value]
+    return value
+
+
 def main() -> None:
     settings = get_settings()
     configure_logging(settings.log_level)
@@ -133,7 +153,9 @@ def main() -> None:
     }
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    (args.output_dir / "evaluation.json").write_text(json.dumps(report, indent=2, default=str))
+    (args.output_dir / "evaluation.json").write_text(
+        json.dumps(_json_safe(report), indent=2, default=str)
+    )
     (args.output_dir / "evaluation.md").write_text(render_evaluation_markdown(report, metadata))
     logger.info("evaluation written to %s", args.output_dir)
 

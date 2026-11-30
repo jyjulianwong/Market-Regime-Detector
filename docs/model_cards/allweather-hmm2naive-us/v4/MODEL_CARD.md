@@ -83,7 +83,7 @@ evaluated window (2019-03 to 2026-10, 92 months), the HMM's own states are
 over the *identical* window is **35.6%** (last 24 months: 33.3%).
 
 **This resolves F3/H2 — v3 has no unexplained DOWN-lean bug.** F3's "DOWN
-occupancy rose to 70%" figure was from `v1`/`phase1-robust-scaling`, a
+occupancy rose to 70%" figure was from `v1`/`v1-robust-scaling`, a
 different feature set and window; it never applied to `v3`. On `v3`'s actual
 window, the model's occupancy is *less* skewed toward DOWN than the ground
 truth itself is. E5 ("investigate the DOWN lean") is therefore not pursued —
@@ -91,8 +91,8 @@ there's nothing here to fix.
 
 ### D3. Regenerated the `v3` evaluation
 
-`evaluation/allweather-hmm2naive-us/v3/` (previously missing — only `evaluation/allweather-hmm2naive-us/baseline-v1/` and
-`evaluation/allweather-hmm2naive-us/phase1-robust-scaling/` existed). `scripts/evaluate_model.py
+`evaluation/allweather-hmm2naive-us/v3/` (previously missing — only `evaluation/allweather-hmm2naive-us/v1-baseline/` and
+`evaluation/allweather-hmm2naive-us/v1-robust-scaling/` existed). `scripts/evaluate_model.py
 --feature-config v3 --start 2000-01-01` (scored through `2026-10-31`):
 
 | axis | split | n | log loss | AUC | skill vs. climatology [95% CI] | ECE |

@@ -122,9 +122,16 @@ def test_run_evaluation_report_structure() -> None:
                     assert key in m
         assert set(axis_report["coverage"]) == set(MODEL_NAMES)
         assert set(axis_report["detection_lag_months"]) == set(MODEL_NAMES)
+        assert set(axis_report["occupancy"]) == {"hmm_current"}
+        assert set(axis_report["occupancy"]["hmm_current"]) == {"overall", "by_fold"}
     assert set(report["quadrant_log_loss"]) == {"dev", "holdout", "all"}
     for split_quadrant in report["quadrant_log_loss"].values():
         assert set(split_quadrant) == set(MODEL_NAMES)
+    assert set(report["overall"]) == {"dev", "holdout", "all"}
+    for split_overall in report["overall"].values():
+        assert set(split_overall) == set(MODEL_NAMES)
+        for model_metrics in split_overall.values():
+            assert set(model_metrics) == {"log_loss", "brier", "auc", "accuracy"}
 
 
 def test_run_evaluation_intersection_is_shared_across_models_in_a_split() -> None:
@@ -171,10 +178,11 @@ def test_run_evaluation_include_holdout_false_omits_holdout_entirely() -> None:
         include_holdout=False,
     )
 
-    assert report["include_holdout"] is False
+    assert report["include_holdout_split"] is False
     for axis_name in AXES:
         assert set(report["axes"][axis_name]["splits"]) == {"dev", "all"}
     assert set(report["quadrant_log_loss"]) == {"dev", "all"}
+    assert set(report["overall"]) == {"dev", "all"}
 
 
 def test_render_evaluation_markdown_smoke_test() -> None:
@@ -204,6 +212,7 @@ def test_render_evaluation_markdown_smoke_test() -> None:
     assert "# Evaluation report" in markdown
     assert "## Growth axis" in markdown
     assert "## Inflation axis" in markdown
+    assert "## Overall (growth + inflation pooled)" in markdown
     assert "## Quadrant-level log loss" in markdown
     assert "## Recession detection lag" in markdown
     assert "## Walk-forward coverage gaps" in markdown
