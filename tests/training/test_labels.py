@@ -2,9 +2,12 @@ import numpy as np
 import pandas as pd
 
 from market_regime_detector.training.labels import (
-    build_label_set,
+    build_fred_label_set,
+    build_stock_indices_label_set,
     growth_label,
+    growth_label_stock_indices,
     inflation_label,
+    inflation_label_stock_indices,
     recession_label,
 )
 
@@ -54,13 +57,13 @@ def test_inflation_label_detects_accelerating_inflation() -> None:
     """
     base = [100.0 * (1.01**i) for i in range(12)]
     accelerated = [base[-1] * (1.02**i) for i in range(1, 5)]
-    cpi = _monthly_series("2023-01-01", base + accelerated)
+    cpiaucsl = _monthly_series("2023-01-01", base + accelerated)
 
-    label = inflation_label(cpi)
+    label = inflation_label(cpiaucsl)
 
-    # infl_3m_ann at Apr24 = (cpi[Apr24]/cpi[Jan24])**4 - 1 = (1.02**3)**4 - 1
+    # infl_3m_ann at Apr24 = (cpiaucsl[Apr24]/cpiaucsl[Jan24])**4 - 1 = (1.02**3)**4 - 1
     expected_3m_ann = (1.02**3) ** 4 - 1
-    # infl_yoy_lagged at Apr24 = cpi.pct_change(12) measured at Jan24 = cpi[Jan24]/cpi[Jan23] - 1
+    # infl_yoy_lagged at Apr24 = cpiaucsl.pct_change(12) measured at Jan24 = cpiaucsl[Jan24]/cpiaucsl[Jan23] - 1
     expected_yoy_lagged = (base[-1] * 1.02) / base[0] - 1
     assert expected_3m_ann > expected_yoy_lagged  # sanity check on the hand-computation itself
 
@@ -72,25 +75,117 @@ def test_inflation_label_is_nan_before_enough_history_exists() -> None:
     month — must come back as `NaN`, never silently `False` (pandas' `>` would
     otherwise treat the comparison as "not accelerating," which misrepresents
     "unknown" as a real answer)."""
-    cpi = _monthly_series("2023-01-01", [100.0 * (1.01**i) for i in range(10)])
+    cpiaucsl = _monthly_series("2023-01-01", [100.0 * (1.01**i) for i in range(10)])
 
-    label = inflation_label(cpi)
+    label = inflation_label(cpiaucsl)
 
     assert label.isna().all()
 
 
-def test_build_label_set_stores_lag_without_shifting_the_series() -> None:
+def test_build_fred_label_set_stores_lag_without_shifting_the_series() -> None:
     """`label_lag_months` is metadata the scoring harness applies later — building
-    a `LabelSet` must not itself shift any series, whatever lag is passed."""
+    a `FredLabelSet` must not itself shift any series, whatever lag is passed."""
     cfnai_ma3 = _monthly_series("2020-01-01", [0.5, -0.2])
     usrec = _monthly_series("2020-01-01", [0.0, 1.0])
-    cpi = _monthly_series("2020-01-01", [100.0, 101.0])
+    cpiaucsl = _monthly_series("2020-01-01", [100.0, 101.0])
 
-    default_lag = build_label_set(cfnai_ma3, usrec, cpi)
-    custom_lag = build_label_set(cfnai_ma3, usrec, cpi, label_lag_months=3)
+    default_lag = build_fred_label_set(cfnai_ma3, usrec, cpiaucsl)
+    custom_lag = build_fred_label_set(cfnai_ma3, usrec, cpiaucsl, label_lag_months=3)
 
     assert default_lag.label_lag_months == 1
     assert custom_lag.label_lag_months == 3
     pd.testing.assert_series_equal(default_lag.growth, custom_lag.growth)
     pd.testing.assert_series_equal(default_lag.growth_recession, custom_lag.growth_recession)
     pd.testing.assert_series_equal(default_lag.inflation, custom_lag.inflation)
+
+
+def _price_series(start: str, base_price: float, monthly_pct_changes: list[float]) -> pd.Series:
+    """Builds a monthly, month-start-dated price level series by compounding
+    `monthly_pct_changes` onto `base_price` — the raw-price shape
+    `_asset_monthly_return` expects (mirrors `_monthly_series` above, which
+    builds already-a-rate FRED series instead).
+    """
+    prices = [base_price]
+    for pct in monthly_pct_changes:
+        prices.append(prices[-1] * (1 + pct))
+    dates = pd.date_range(start, periods=len(prices), freq="MS")
+    return pd.Series(prices, index=dates)
+
+
+def _warm_up_pct_changes(n: int, seed: int = 0) -> list[float]:
+    """Small-amplitude noise, just large enough to give every asset's expanding
+    std a real (non-zero) value so `_signed_composite_label`'s z-score is
+    defined — `MIN_OBSERVATIONS=24` months of this precede the single decisive
+    month each test below actually cares about.
+    """
+    rng = np.random.default_rng(seed)
+    result: list[float] = rng.normal(loc=0.0, scale=0.01, size=n).tolist()
+    return result
+
+
+def test_growth_label_stock_indices_is_up_when_equities_and_credit_outperform_bonds() -> None:
+    """24 months of quiet noise (warm-up for the expanding z-score), then one
+    month where equities/credit jump sharply positive and treasuries jump
+    sharply negative — unambiguously "risk-on," so the sign-weighted composite
+    must be positive and the label `1.0`.
+    """
+    warm_up = _warm_up_pct_changes(24)
+    equities = _price_series("2020-01-01", 100.0, [*warm_up, 0.20])
+    credit = _price_series("2020-01-01", 100.0, [*warm_up, 0.20])
+    treasuries = _price_series("2020-01-01", 100.0, [*warm_up, -0.20])
+
+    label = growth_label_stock_indices(equities, treasuries, credit)
+
+    assert label.iloc[-1] == 1.0
+
+
+def test_growth_label_stock_indices_is_down_when_bonds_outperform_equities_and_credit() -> None:
+    """The mirror image of the above: equities/credit sell off, treasuries
+    rally — the flight-to-safety signal, so the label must be `0.0`."""
+    warm_up = _warm_up_pct_changes(24)
+    equities = _price_series("2020-01-01", 100.0, [*warm_up, -0.20])
+    credit = _price_series("2020-01-01", 100.0, [*warm_up, -0.20])
+    treasuries = _price_series("2020-01-01", 100.0, [*warm_up, 0.20])
+
+    label = growth_label_stock_indices(equities, treasuries, credit)
+
+    assert label.iloc[-1] == 0.0
+
+
+def test_inflation_label_stock_indices_is_up_when_gold_and_commodities_outperform_bonds() -> None:
+    warm_up = _warm_up_pct_changes(24)
+    gold = _price_series("2020-01-01", 100.0, [*warm_up, 0.20])
+    commodities = _price_series("2020-01-01", 100.0, [*warm_up, 0.20])
+    treasuries = _price_series("2020-01-01", 100.0, [*warm_up, -0.20])
+
+    label = inflation_label_stock_indices(gold, commodities, treasuries)
+
+    assert label.iloc[-1] == 1.0
+
+
+def test_inflation_label_stock_indices_is_down_when_bonds_outperform_gold_and_commodities() -> None:
+    warm_up = _warm_up_pct_changes(24)
+    gold = _price_series("2020-01-01", 100.0, [*warm_up, -0.20])
+    commodities = _price_series("2020-01-01", 100.0, [*warm_up, -0.20])
+    treasuries = _price_series("2020-01-01", 100.0, [*warm_up, 0.20])
+
+    label = inflation_label_stock_indices(gold, commodities, treasuries)
+
+    assert label.iloc[-1] == 0.0
+
+
+def test_build_stock_indices_label_set_defaults_to_no_label_lag() -> None:
+    """Unlike `FredLabelSet` (`label_lag_months=1`, CFNAI/CPI publish a month
+    behind), market closes are same-day knowledge — no lag to apply."""
+    warm_up = _warm_up_pct_changes(24)
+    equities = _price_series("2020-01-01", 100.0, [*warm_up, 0.20])
+    treasuries = _price_series("2020-01-01", 100.0, [*warm_up, -0.20])
+    gold = _price_series("2020-01-01", 100.0, [*warm_up, 0.20])
+    commodities = _price_series("2020-01-01", 100.0, [*warm_up, 0.20])
+    credit = _price_series("2020-01-01", 100.0, [*warm_up, 0.20])
+
+    label_set = build_stock_indices_label_set(equities, treasuries, gold, commodities, credit)
+
+    assert label_set.label_lag_months == 0
+    assert label_set.growth.iloc[-1] == 1.0
+    assert label_set.inflation.iloc[-1] == 1.0

@@ -10,11 +10,31 @@ from market_regime_detector.common.feature_config import (
 from market_regime_detector.training.build_model import HMMHyperparameters
 from market_regime_detector.training.harness import (
     AXES,
+    LABEL_SETS,
     MODEL_NAMES,
     render_evaluation_markdown,
     run_evaluation,
 )
-from market_regime_detector.training.labels import LabelSet
+from market_regime_detector.training.labels import FredLabelSet, StockIndicesLabelSet
+
+# Every metric `_model_metrics` (harness.py) produces per model/split — each
+# gets a `_fred`/`_stock_indices` twin in the final report (see
+# `run_evaluation`'s module docstring on why even label-independent-looking
+# metrics like `flip_rate_per_year` still get suffixed for every model).
+_SPLIT_METRIC_NAMES = (
+    "n_months",
+    "log_loss",
+    "brier",
+    "skill_vs_climatology",
+    "skill_vs_climatology_ci_low",
+    "skill_vs_climatology_ci_high",
+    "auc",
+    "accuracy",
+    "expected_calibration_error",
+    "calibration_table",
+    "flip_rate_per_year",
+    "mean_regime_duration_months",
+)
 
 
 def _feature(name: str, axis: Axis, sign: int) -> FeatureDefinition:
@@ -74,8 +94,8 @@ def _hyperparameters() -> HMMHyperparameters:
     )
 
 
-def _label_set(growth_label: pd.Series, inflation_label: pd.Series) -> LabelSet:
-    return LabelSet(
+def _fred_label_set(growth_label: pd.Series, inflation_label: pd.Series) -> FredLabelSet:
+    return FredLabelSet(
         growth=growth_label,
         growth_recession=growth_label,  # reused for the test; semantics don't matter here
         inflation=inflation_label,
@@ -83,20 +103,47 @@ def _label_set(growth_label: pd.Series, inflation_label: pd.Series) -> LabelSet:
     )
 
 
+def _synthetic_binary_label(index: pd.Index, seed: int) -> pd.Series:
+    """An independent random 0.0/1.0 label aligned to `index`, deliberately
+    uncorrelated with whatever label `_fred_label_set` is built from in the
+    same test — so a test asserting the two label sets' metrics actually
+    differ isn't just checking two copies of the same number.
+    """
+    rng = np.random.default_rng(seed)
+    values = rng.integers(0, 2, size=len(index)).astype(float)
+    return pd.Series(values, index=index)
+
+
+def _stock_indices_label_set(index: pd.Index) -> StockIndicesLabelSet:
+    return StockIndicesLabelSet(
+        growth=_synthetic_binary_label(index, seed=10),
+        inflation=_synthetic_binary_label(index, seed=11),
+        label_lag_months=0,
+    )
+
+
 def test_run_evaluation_report_structure() -> None:
     growth_df, growth_label = _synthetic_two_regime_df(seed=0)
     inflation_df, inflation_label = _synthetic_two_regime_df(seed=1)
-    labels = _label_set(growth_label, inflation_label)
+    fred_labels = _fred_label_set(growth_label, inflation_label)
+    stock_indices_labels = _stock_indices_label_set(growth_df.index)
 
     report = run_evaluation(
         growth_df,
         inflation_df,
-        labels,
+        fred_labels,
+        stock_indices_labels,
         _feature_config(),
         _hyperparameters(),
         dev_end=growth_df.index[60],
     )
 
+    assert report["label_lag_months_fred"] == 1
+    assert report["label_lag_months_stock_indices"] == 0
+
+    expected_split_metric_keys = {
+        f"{metric}_{label_set}" for metric in _SPLIT_METRIC_NAMES for label_set in LABEL_SETS
+    }
     assert set(report["axes"]) == set(AXES)
     for axis_name in AXES:
         axis_report = report["axes"][axis_name]
@@ -105,73 +152,102 @@ def test_run_evaluation_report_structure() -> None:
             split_metrics = axis_report["splits"][split]
             assert set(split_metrics) == set(MODEL_NAMES)
             for model in MODEL_NAMES:
-                m = split_metrics[model]
-                for key in (
-                    "n_months",
-                    "log_loss",
-                    "brier",
-                    "skill_vs_climatology",
-                    "skill_vs_climatology_ci_low",
-                    "skill_vs_climatology_ci_high",
-                    "accuracy",
-                    "expected_calibration_error",
-                    "calibration_table",
-                    "flip_rate_per_year",
-                    "mean_regime_duration_months",
-                ):
-                    assert key in m
-        assert set(axis_report["coverage"]) == set(MODEL_NAMES)
+                assert set(split_metrics[model]) == expected_split_metric_keys
+        for label_set in LABEL_SETS:
+            assert set(axis_report[f"coverage_{label_set}"]) == set(MODEL_NAMES)
+            assert set(axis_report[f"skipped_folds_{label_set}"]) == set(MODEL_NAMES)
         assert set(axis_report["detection_lag_months"]) == set(MODEL_NAMES)
         assert set(axis_report["occupancy"]) == {"hmm_current"}
         assert set(axis_report["occupancy"]["hmm_current"]) == {"overall", "by_fold"}
-    assert set(report["quadrant_log_loss"]) == {"dev", "holdout", "all"}
-    for split_quadrant in report["quadrant_log_loss"].values():
-        assert set(split_quadrant) == set(MODEL_NAMES)
+    for label_set in LABEL_SETS:
+        assert set(report[f"quadrant_log_loss_{label_set}"]) == {"dev", "holdout", "all"}
+        for split_quadrant in report[f"quadrant_log_loss_{label_set}"].values():
+            assert set(split_quadrant) == set(MODEL_NAMES)
+
+    expected_overall_keys = {
+        f"{metric}_{label_set}"
+        for metric in ("log_loss", "brier", "auc", "accuracy")
+        for label_set in LABEL_SETS
+    }
     assert set(report["overall"]) == {"dev", "holdout", "all"}
     for split_overall in report["overall"].values():
         assert set(split_overall) == set(MODEL_NAMES)
         for model_metrics in split_overall.values():
-            assert set(model_metrics) == {"log_loss", "brier", "auc", "accuracy"}
+            assert set(model_metrics) == expected_overall_keys
 
 
-def test_run_evaluation_intersection_is_shared_across_models_in_a_split() -> None:
-    """Every model's `n_months_in_comparison` for a given axis must be identical —
-    it is, by construction, the same intersection index for every model, not a
-    per-model figure. `n_months_available` can legitimately differ (e.g. a model
-    with skipped folds)."""
+def test_run_evaluation_fred_and_stock_indices_scores_genuinely_differ() -> None:
+    """A regression check against the easiest way this kind of suffixing code
+    breaks: accidentally reusing one label set's numbers for both suffixes.
+    `rule`/`hmm_current` share one prediction between label sets, so if their
+    `_fred`/`_stock_indices` log loss ever come out equal here, the two label
+    sets' ground truth stopped being threaded through independently.
+    """
     growth_df, growth_label = _synthetic_two_regime_df(seed=0)
     inflation_df, inflation_label = _synthetic_two_regime_df(seed=1)
-    labels = _label_set(growth_label, inflation_label)
+    fred_labels = _fred_label_set(growth_label, inflation_label)
+    stock_indices_labels = _stock_indices_label_set(growth_df.index)
 
     report = run_evaluation(
         growth_df,
         inflation_df,
-        labels,
+        fred_labels,
+        stock_indices_labels,
+        _feature_config(),
+        _hyperparameters(),
+        dev_end=growth_df.index[60],
+    )
+
+    m = report["axes"]["growth"]["splits"]["all"]["hmm_current"]
+    assert m["log_loss_fred"] != m["log_loss_stock_indices"]
+
+
+def test_run_evaluation_intersection_is_shared_across_models_in_a_split() -> None:
+    """Every model's `n_months_in_comparison` for a given axis **and label set**
+    must be identical — it is, by construction, the same intersection index for
+    every model within that label set, not a per-model figure.
+    `n_months_available` can legitimately differ (e.g. a model with skipped
+    folds), and the intersection itself can legitimately differ *between* label
+    sets (different labels, different NaN patterns)."""
+    growth_df, growth_label = _synthetic_two_regime_df(seed=0)
+    inflation_df, inflation_label = _synthetic_two_regime_df(seed=1)
+    fred_labels = _fred_label_set(growth_label, inflation_label)
+    stock_indices_labels = _stock_indices_label_set(growth_df.index)
+
+    report = run_evaluation(
+        growth_df,
+        inflation_df,
+        fred_labels,
+        stock_indices_labels,
         _feature_config(),
         _hyperparameters(),
         dev_end=growth_df.index[60],
     )
 
     for axis_name in AXES:
-        coverage = report["axes"][axis_name]["coverage"]
-        n_in_comparison = {coverage[model]["n_months_in_comparison"] for model in MODEL_NAMES}
-        assert len(n_in_comparison) == 1
-        # And every split's n_months must be <= that shared intersection size.
-        shared = next(iter(n_in_comparison))
-        for split in ("dev", "holdout", "all"):
-            for model in MODEL_NAMES:
-                assert report["axes"][axis_name]["splits"][split][model]["n_months"] <= shared
+        for label_set in LABEL_SETS:
+            coverage = report["axes"][axis_name][f"coverage_{label_set}"]
+            n_in_comparison = {coverage[model]["n_months_in_comparison"] for model in MODEL_NAMES}
+            assert len(n_in_comparison) == 1
+            # And every split's n_months must be <= that shared intersection size.
+            shared = next(iter(n_in_comparison))
+            for split in ("dev", "holdout", "all"):
+                for model in MODEL_NAMES:
+                    m = report["axes"][axis_name]["splits"][split][model]
+                    assert m[f"n_months_{label_set}"] <= shared
 
 
 def test_run_evaluation_include_holdout_false_omits_holdout_entirely() -> None:
     growth_df, growth_label = _synthetic_two_regime_df(seed=0)
     inflation_df, inflation_label = _synthetic_two_regime_df(seed=1)
-    labels = _label_set(growth_label, inflation_label)
+    fred_labels = _fred_label_set(growth_label, inflation_label)
+    stock_indices_labels = _stock_indices_label_set(growth_df.index)
 
     report = run_evaluation(
         growth_df,
         inflation_df,
-        labels,
+        fred_labels,
+        stock_indices_labels,
         _feature_config(),
         _hyperparameters(),
         dev_end=growth_df.index[60],
@@ -181,19 +257,22 @@ def test_run_evaluation_include_holdout_false_omits_holdout_entirely() -> None:
     assert report["include_holdout_split"] is False
     for axis_name in AXES:
         assert set(report["axes"][axis_name]["splits"]) == {"dev", "all"}
-    assert set(report["quadrant_log_loss"]) == {"dev", "all"}
+    for label_set in LABEL_SETS:
+        assert set(report[f"quadrant_log_loss_{label_set}"]) == {"dev", "all"}
     assert set(report["overall"]) == {"dev", "all"}
 
 
 def test_render_evaluation_markdown_smoke_test() -> None:
     growth_df, growth_label = _synthetic_two_regime_df(seed=0)
     inflation_df, inflation_label = _synthetic_two_regime_df(seed=1)
-    labels = _label_set(growth_label, inflation_label)
+    fred_labels = _fred_label_set(growth_label, inflation_label)
+    stock_indices_labels = _stock_indices_label_set(growth_df.index)
 
     report = run_evaluation(
         growth_df,
         inflation_df,
-        labels,
+        fred_labels,
+        stock_indices_labels,
         _feature_config(),
         _hyperparameters(),
         dev_end=growth_df.index[60],
@@ -216,6 +295,8 @@ def test_render_evaluation_markdown_smoke_test() -> None:
     assert "## Quadrant-level log loss" in markdown
     assert "## Recession detection lag" in markdown
     assert "## Walk-forward coverage gaps" in markdown
+    assert "Scored against FRED ground truth" in markdown
+    assert "Scored against Stock-indices ground truth" in markdown
     for model in MODEL_NAMES:
         assert model in markdown
 
@@ -223,12 +304,14 @@ def test_render_evaluation_markdown_smoke_test() -> None:
 def test_render_evaluation_markdown_without_holdout() -> None:
     growth_df, growth_label = _synthetic_two_regime_df(seed=0)
     inflation_df, inflation_label = _synthetic_two_regime_df(seed=1)
-    labels = _label_set(growth_label, inflation_label)
+    fred_labels = _fred_label_set(growth_label, inflation_label)
+    stock_indices_labels = _stock_indices_label_set(growth_df.index)
 
     report = run_evaluation(
         growth_df,
         inflation_df,
-        labels,
+        fred_labels,
+        stock_indices_labels,
         _feature_config(),
         _hyperparameters(),
         dev_end=growth_df.index[60],

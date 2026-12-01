@@ -127,4 +127,16 @@ EVALUATION_SERIES = [
         "Consumer Price Index for All Urban Consumers (headline CPI)",
     ),  # headline CPI, SA
     SeriesSpec("USREC", "fred", "growth", "NBER-based Recession Indicator"),  # 0/1, monthly
+    # Stock-indices ground truth (`training/labels.py`'s `StockIndicesLabelSet`):
+    # Bridgewater All Weather asset-class proxies, scored the same "never fed to
+    # a model as a feature" way as the FRED labels above. SPY/GC=F/DCOILWTICO
+    # (equities/gold/commodities) already exist in FIRST_PASS_SERIES as feature
+    # inputs — reused here deliberately (see `training/labels.py`'s module
+    # docstring on the resulting circularity trade-off) rather than duplicated.
+    # TLT/LQD (government/credit) are new and evaluation-only, so they belong
+    # here, not in FIRST_PASS_SERIES.
+    SeriesSpec("TLT", "yfinance", "growth", "iShares 20+ Year Treasury Bond ETF price"),
+    SeriesSpec(
+        "LQD", "yfinance", "growth", "iShares iBoxx $ Investment Grade Corporate Bond ETF price"
+    ),
 ]

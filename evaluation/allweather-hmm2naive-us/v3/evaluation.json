@@ -1,419 +1,453 @@
 {
-  "label_lag_months": 1,
-  "dev_end": "2016-12-31",
-  "include_holdout": true,
+  "label_lag_months_fred": 1,
+  "label_lag_months_stock_indices": 0,
+  "dev_split_end_date": "2016-12-31",
+  "include_holdout_split": true,
   "axes": {
     "growth": {
-      "coverage": {
-        "climatology": {
-          "n_months_available": 92,
-          "n_months_in_comparison": 90
-        },
-        "persistence": {
-          "n_months_available": 92,
-          "n_months_in_comparison": 90
-        },
-        "rule": {
-          "n_months_available": 92,
-          "n_months_in_comparison": 90
-        },
-        "logistic": {
-          "n_months_available": 92,
-          "n_months_in_comparison": 90
-        },
-        "hmm_current": {
-          "n_months_available": 92,
-          "n_months_in_comparison": 90
-        }
-      },
-      "skipped_folds": {
-        "climatology": [],
-        "persistence": [],
-        "rule": [],
-        "logistic": [],
-        "hmm_current": []
-      },
       "occupancy": {
-        "overall": {
-          "DOWN": {
-            "n_months": 53,
-            "fraction": 0.5760869565217391,
-            "first_date": "2019-03-31",
-            "last_date": "2026-10-31"
-          },
-          "UP": {
-            "n_months": 39,
-            "fraction": 0.42391304347826086,
-            "first_date": "2020-09-30",
-            "last_date": "2026-08-31"
-          }
-        },
-        "by_fold": [
-          {
-            "fold_id": 0,
-            "test_start": "2019-03-31",
-            "test_end": "2020-02-29",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 12,
-                "fraction": 1.0,
-                "first_date": "2019-03-31",
-                "last_date": "2020-02-29"
-              }
+        "hmm_current": {
+          "overall": {
+            "DOWN": {
+              "n_months": 54,
+              "fraction": 0.5806451612903226,
+              "first_date": "2019-03-31",
+              "last_date": "2026-11-30"
             },
-            "state_means": {
-              "UP": {
-                "indpro_3m_change": -0.2927427566123194,
-                "payems_3m_change": 0.7844108887158582,
-                "icsa_4wk_avg_change": 0.04980406181730586,
-                "t10y2y_level": 0.8929837902024191,
-                "copper_gold_3m_momentum": -0.22084011386526145,
-                "empire_state_level": -0.4293053283206663
-              },
-              "DOWN": {
-                "indpro_3m_change": 0.16214321470096402,
-                "payems_3m_change": -0.4319424567596116,
-                "icsa_4wk_avg_change": 0.1483214724878457,
-                "t10y2y_level": -0.5785347841130676,
-                "copper_gold_3m_momentum": 0.48204760034135524,
-                "empire_state_level": 0.2889728728661672
-              }
+            "UP": {
+              "n_months": 39,
+              "fraction": 0.41935483870967744,
+              "first_date": "2020-09-30",
+              "last_date": "2026-08-31"
             }
           },
-          {
-            "fold_id": 1,
-            "test_start": "2020-03-31",
-            "test_end": "2021-02-28",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 6,
-                "fraction": 0.5,
-                "first_date": "2020-03-31",
-                "last_date": "2020-08-31"
+          "by_fold": [
+            {
+              "fold_id": 0,
+              "test_start": "2019-03-31",
+              "test_end": "2020-02-29",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 12,
+                  "fraction": 1.0,
+                  "first_date": "2019-03-31",
+                  "last_date": "2020-02-29"
+                }
               },
-              "UP": {
-                "n_months": 6,
-                "fraction": 0.5,
-                "first_date": "2020-09-30",
-                "last_date": "2021-02-28"
+              "state_means": {
+                "UP": {
+                  "indpro_3m_change": -0.2927427566123194,
+                  "payems_3m_change": 0.7844108887158582,
+                  "icsa_4wk_avg_change": 0.04980406181730586,
+                  "t10y2y_level": 0.8929837902024191,
+                  "copper_gold_3m_momentum": -0.22084011386526145,
+                  "empire_state_level": -0.4293053283206663
+                },
+                "DOWN": {
+                  "indpro_3m_change": 0.16214321470096402,
+                  "payems_3m_change": -0.4319424567596116,
+                  "icsa_4wk_avg_change": 0.1483214724878457,
+                  "t10y2y_level": -0.5785347841130676,
+                  "copper_gold_3m_momentum": 0.48204760034135524,
+                  "empire_state_level": 0.2889728728661672
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "indpro_3m_change": -0.12611184214773022,
-                "payems_3m_change": 0.3767275948007645,
-                "icsa_4wk_avg_change": -0.006827264900457681,
-                "t10y2y_level": 0.5122264208247697,
-                "copper_gold_3m_momentum": 0.2732427894485941,
-                "empire_state_level": -0.12414945079358658
+            {
+              "fold_id": 1,
+              "test_start": "2020-03-31",
+              "test_end": "2021-02-28",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 6,
+                  "fraction": 0.5,
+                  "first_date": "2020-03-31",
+                  "last_date": "2020-08-31"
+                },
+                "UP": {
+                  "n_months": 6,
+                  "fraction": 0.5,
+                  "first_date": "2020-09-30",
+                  "last_date": "2021-02-28"
+                }
               },
-              "DOWN": {
-                "indpro_3m_change": 0.2042780289268915,
-                "payems_3m_change": -0.24194537918677975,
-                "icsa_4wk_avg_change": 0.10002789291608095,
-                "t10y2y_level": -0.836769379199758,
-                "copper_gold_3m_momentum": -0.012886076641035969,
-                "empire_state_level": 0.4447696493738522
-              }
-            }
-          },
-          {
-            "fold_id": 2,
-            "test_start": "2021-03-31",
-            "test_end": "2022-02-28",
-            "occupancy": {
-              "UP": {
-                "n_months": 12,
-                "fraction": 1.0,
-                "first_date": "2021-03-31",
-                "last_date": "2022-02-28"
+              "state_means": {
+                "UP": {
+                  "indpro_3m_change": -0.12611184214773022,
+                  "payems_3m_change": 0.3767275948007645,
+                  "icsa_4wk_avg_change": -0.006827264900457681,
+                  "t10y2y_level": 0.5122264208247697,
+                  "copper_gold_3m_momentum": 0.2732427894485941,
+                  "empire_state_level": -0.12414945079358658
+                },
+                "DOWN": {
+                  "indpro_3m_change": 0.2042780289268915,
+                  "payems_3m_change": -0.24194537918677975,
+                  "icsa_4wk_avg_change": 0.10002789291608095,
+                  "t10y2y_level": -0.836769379199758,
+                  "copper_gold_3m_momentum": -0.012886076641035969,
+                  "empire_state_level": 0.4447696493738522
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "indpro_3m_change": -0.06073854431344052,
-                "payems_3m_change": 0.5401287247596904,
-                "icsa_4wk_avg_change": -0.1819180052546218,
-                "t10y2y_level": 0.6967909897699264,
-                "copper_gold_3m_momentum": 0.37208376461084397,
-                "empire_state_level": -0.3553151677771887
+            {
+              "fold_id": 2,
+              "test_start": "2021-03-31",
+              "test_end": "2022-02-28",
+              "occupancy": {
+                "UP": {
+                  "n_months": 12,
+                  "fraction": 1.0,
+                  "first_date": "2021-03-31",
+                  "last_date": "2022-02-28"
+                }
               },
-              "DOWN": {
-                "indpro_3m_change": 0.08680112999268644,
-                "payems_3m_change": -0.31124142849962966,
-                "icsa_4wk_avg_change": 0.1332238826977384,
-                "t10y2y_level": -0.4618582443893943,
-                "copper_gold_3m_momentum": 0.02655453076481497,
-                "empire_state_level": 0.4196456533467215
-              }
-            }
-          },
-          {
-            "fold_id": 3,
-            "test_start": "2022-03-31",
-            "test_end": "2023-02-28",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 7,
-                "fraction": 0.5833333333333334,
-                "first_date": "2022-08-31",
-                "last_date": "2023-02-28"
-              },
-              "UP": {
-                "n_months": 5,
-                "fraction": 0.4166666666666667,
-                "first_date": "2022-03-31",
-                "last_date": "2022-07-31"
+              "state_means": {
+                "UP": {
+                  "indpro_3m_change": -0.06073854431344052,
+                  "payems_3m_change": 0.5401287247596904,
+                  "icsa_4wk_avg_change": -0.1819180052546218,
+                  "t10y2y_level": 0.6967909897699264,
+                  "copper_gold_3m_momentum": 0.37208376461084397,
+                  "empire_state_level": -0.3553151677771887
+                },
+                "DOWN": {
+                  "indpro_3m_change": 0.08680112999268644,
+                  "payems_3m_change": -0.31124142849962966,
+                  "icsa_4wk_avg_change": 0.1332238826977384,
+                  "t10y2y_level": -0.4618582443893943,
+                  "copper_gold_3m_momentum": 0.02655453076481497,
+                  "empire_state_level": 0.4196456533467215
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "indpro_3m_change": 1.0940881235801303,
-                "payems_3m_change": 2.991990366358351,
-                "icsa_4wk_avg_change": -0.9194554771676401,
-                "t10y2y_level": 0.008528482363553599,
-                "copper_gold_3m_momentum": 0.8003513650450108,
-                "empire_state_level": 0.7256384342296754
+            {
+              "fold_id": 3,
+              "test_start": "2022-03-31",
+              "test_end": "2023-02-28",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 7,
+                  "fraction": 0.5833333333333334,
+                  "first_date": "2022-08-31",
+                  "last_date": "2023-02-28"
+                },
+                "UP": {
+                  "n_months": 5,
+                  "fraction": 0.4166666666666667,
+                  "first_date": "2022-03-31",
+                  "last_date": "2022-07-31"
+                }
               },
-              "DOWN": {
-                "indpro_3m_change": -0.14714329143561605,
-                "payems_3m_change": -0.22501836073648762,
-                "icsa_4wk_avg_change": 0.0050975502394103025,
-                "t10y2y_level": -0.002842445859993881,
-                "copper_gold_3m_momentum": 0.05723351551840642,
-                "empire_state_level": -0.11789774851374232
-              }
-            }
-          },
-          {
-            "fold_id": 4,
-            "test_start": "2023-03-31",
-            "test_end": "2024-02-29",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 3,
-                "fraction": 0.25,
-                "first_date": "2023-11-30",
-                "last_date": "2024-01-31"
-              },
-              "UP": {
-                "n_months": 9,
-                "fraction": 0.75,
-                "first_date": "2023-03-31",
-                "last_date": "2024-02-29"
+              "state_means": {
+                "UP": {
+                  "indpro_3m_change": 1.0940881235801303,
+                  "payems_3m_change": 2.991990366358351,
+                  "icsa_4wk_avg_change": -0.9194554771676401,
+                  "t10y2y_level": 0.008528482363553599,
+                  "copper_gold_3m_momentum": 0.8003513650450108,
+                  "empire_state_level": 0.7256384342296754
+                },
+                "DOWN": {
+                  "indpro_3m_change": -0.14714329143561605,
+                  "payems_3m_change": -0.22501836073648762,
+                  "icsa_4wk_avg_change": 0.0050975502394103025,
+                  "t10y2y_level": -0.002842445859993881,
+                  "copper_gold_3m_momentum": 0.05723351551840642,
+                  "empire_state_level": -0.11789774851374232
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "indpro_3m_change": 0.3351458364776215,
-                "payems_3m_change": 1.299685731060468,
-                "icsa_4wk_avg_change": -0.36380562416376777,
-                "t10y2y_level": 0.06793881365479221,
-                "copper_gold_3m_momentum": 0.2175262113384747,
-                "empire_state_level": 0.005942732572595174
+            {
+              "fold_id": 4,
+              "test_start": "2023-03-31",
+              "test_end": "2024-02-29",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 3,
+                  "fraction": 0.25,
+                  "first_date": "2023-11-30",
+                  "last_date": "2024-01-31"
+                },
+                "UP": {
+                  "n_months": 9,
+                  "fraction": 0.75,
+                  "first_date": "2023-03-31",
+                  "last_date": "2024-02-29"
+                }
               },
-              "DOWN": {
-                "indpro_3m_change": -0.1598071352289045,
-                "payems_3m_change": -0.3397470606965222,
-                "icsa_4wk_avg_change": 0.06267902181325964,
-                "t10y2y_level": -0.09412980938902744,
-                "copper_gold_3m_momentum": -0.040159778895524426,
-                "empire_state_level": 0.05926740266989189
-              }
-            }
-          },
-          {
-            "fold_id": 5,
-            "test_start": "2024-03-31",
-            "test_end": "2025-02-28",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 12,
-                "fraction": 1.0,
-                "first_date": "2024-03-31",
-                "last_date": "2025-02-28"
+              "state_means": {
+                "UP": {
+                  "indpro_3m_change": 0.3351458364776215,
+                  "payems_3m_change": 1.299685731060468,
+                  "icsa_4wk_avg_change": -0.36380562416376777,
+                  "t10y2y_level": 0.06793881365479221,
+                  "copper_gold_3m_momentum": 0.2175262113384747,
+                  "empire_state_level": 0.005942732572595174
+                },
+                "DOWN": {
+                  "indpro_3m_change": -0.1598071352289045,
+                  "payems_3m_change": -0.3397470606965222,
+                  "icsa_4wk_avg_change": 0.06267902181325964,
+                  "t10y2y_level": -0.09412980938902744,
+                  "copper_gold_3m_momentum": -0.040159778895524426,
+                  "empire_state_level": 0.05926740266989189
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "indpro_3m_change": 0.4785511855032657,
-                "payems_3m_change": 1.610171674053014,
-                "icsa_4wk_avg_change": -0.46923408071853223,
-                "t10y2y_level": 0.08807484462422543,
-                "copper_gold_3m_momentum": 0.2607496955162132,
-                "empire_state_level": 0.06990129633171561
+            {
+              "fold_id": 5,
+              "test_start": "2024-03-31",
+              "test_end": "2025-02-28",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 12,
+                  "fraction": 1.0,
+                  "first_date": "2024-03-31",
+                  "last_date": "2025-02-28"
+                }
               },
-              "DOWN": {
-                "indpro_3m_change": -0.14278776688963157,
-                "payems_3m_change": -0.12220449377473425,
-                "icsa_4wk_avg_change": -0.012627720846558636,
-                "t10y2y_level": -0.012096899791094358,
-                "copper_gold_3m_momentum": -0.05505086572561019,
-                "empire_state_level": -0.04606334605350733
-              }
-            }
-          },
-          {
-            "fold_id": 6,
-            "test_start": "2025-03-31",
-            "test_end": "2026-02-28",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 9,
-                "fraction": 0.75,
-                "first_date": "2025-03-31",
-                "last_date": "2025-11-30"
-              },
-              "UP": {
-                "n_months": 3,
-                "fraction": 0.25,
-                "first_date": "2025-12-31",
-                "last_date": "2026-02-28"
+              "state_means": {
+                "UP": {
+                  "indpro_3m_change": 0.4785511855032657,
+                  "payems_3m_change": 1.610171674053014,
+                  "icsa_4wk_avg_change": -0.46923408071853223,
+                  "t10y2y_level": 0.08807484462422543,
+                  "copper_gold_3m_momentum": 0.2607496955162132,
+                  "empire_state_level": 0.06990129633171561
+                },
+                "DOWN": {
+                  "indpro_3m_change": -0.14278776688963157,
+                  "payems_3m_change": -0.12220449377473425,
+                  "icsa_4wk_avg_change": -0.012627720846558636,
+                  "t10y2y_level": -0.012096899791094358,
+                  "copper_gold_3m_momentum": -0.05505086572561019,
+                  "empire_state_level": -0.04606334605350733
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "indpro_3m_change": 0.5000345653486641,
-                "payems_3m_change": 1.3134228960640946,
-                "icsa_4wk_avg_change": -0.405625506304505,
-                "t10y2y_level": 0.6181114065980797,
-                "copper_gold_3m_momentum": 0.28638500519011356,
-                "empire_state_level": 0.17620177608987053
+            {
+              "fold_id": 6,
+              "test_start": "2025-03-31",
+              "test_end": "2026-02-28",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 9,
+                  "fraction": 0.75,
+                  "first_date": "2025-03-31",
+                  "last_date": "2025-11-30"
+                },
+                "UP": {
+                  "n_months": 3,
+                  "fraction": 0.25,
+                  "first_date": "2025-12-31",
+                  "last_date": "2026-02-28"
+                }
               },
-              "DOWN": {
-                "indpro_3m_change": -0.1715488704002989,
-                "payems_3m_change": -0.21688107178144603,
-                "icsa_4wk_avg_change": 0.035178736355971574,
-                "t10y2y_level": -0.17423356018627956,
-                "copper_gold_3m_momentum": -0.03343508393686557,
-                "empire_state_level": -0.1382073705814459
-              }
-            }
-          },
-          {
-            "fold_id": 7,
-            "test_start": "2026-03-31",
-            "test_end": "2026-10-31",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 4,
-                "fraction": 0.5,
-                "first_date": "2026-03-31",
-                "last_date": "2026-10-31"
-              },
-              "UP": {
-                "n_months": 4,
-                "fraction": 0.5,
-                "first_date": "2026-05-31",
-                "last_date": "2026-08-31"
+              "state_means": {
+                "UP": {
+                  "indpro_3m_change": 0.5000345653486641,
+                  "payems_3m_change": 1.3134228960640946,
+                  "icsa_4wk_avg_change": -0.405625506304505,
+                  "t10y2y_level": 0.6181114065980797,
+                  "copper_gold_3m_momentum": 0.28638500519011356,
+                  "empire_state_level": 0.17620177608987053
+                },
+                "DOWN": {
+                  "indpro_3m_change": -0.1715488704002989,
+                  "payems_3m_change": -0.21688107178144603,
+                  "icsa_4wk_avg_change": 0.035178736355971574,
+                  "t10y2y_level": -0.17423356018627956,
+                  "copper_gold_3m_momentum": -0.03343508393686557,
+                  "empire_state_level": -0.1382073705814459
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "indpro_3m_change": 0.3181966275379721,
-                "payems_3m_change": 1.213850209527751,
-                "icsa_4wk_avg_change": -0.3293334001536831,
-                "t10y2y_level": 0.44205756244604083,
-                "copper_gold_3m_momentum": 0.511594560853561,
-                "empire_state_level": 0.052896322205673384
+            {
+              "fold_id": 7,
+              "test_start": "2026-03-31",
+              "test_end": "2026-11-30",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 5,
+                  "fraction": 0.5555555555555556,
+                  "first_date": "2026-03-31",
+                  "last_date": "2026-11-30"
+                },
+                "UP": {
+                  "n_months": 4,
+                  "fraction": 0.4444444444444444,
+                  "first_date": "2026-05-31",
+                  "last_date": "2026-08-31"
+                }
               },
-              "DOWN": {
-                "indpro_3m_change": -0.056994272291126746,
-                "payems_3m_change": -0.38171234988139335,
-                "icsa_4wk_avg_change": 0.03786323267059193,
-                "t10y2y_level": -0.17590457129882997,
-                "copper_gold_3m_momentum": -0.1287042573568097,
-                "empire_state_level": -0.12073137800394167
+              "state_means": {
+                "UP": {
+                  "indpro_3m_change": 0.3181966275379721,
+                  "payems_3m_change": 1.213850209527751,
+                  "icsa_4wk_avg_change": -0.3293334001536831,
+                  "t10y2y_level": 0.44205756244604083,
+                  "copper_gold_3m_momentum": 0.511594560853561,
+                  "empire_state_level": 0.052896322205673384
+                },
+                "DOWN": {
+                  "indpro_3m_change": -0.056994272291126746,
+                  "payems_3m_change": -0.38171234988139335,
+                  "icsa_4wk_avg_change": 0.03786323267059193,
+                  "t10y2y_level": -0.17590457129882997,
+                  "copper_gold_3m_momentum": -0.1287042573568097,
+                  "empire_state_level": -0.12073137800394167
+                }
               }
             }
-          }
-        ]
+          ]
+        }
       },
       "splits": {
         "dev": {
           "climatology": {
-            "n_months": 0,
-            "log_loss": null,
-            "brier": null,
-            "skill_vs_climatology": null,
-            "skill_vs_climatology_ci_low": null,
-            "skill_vs_climatology_ci_high": null,
-            "auc": null,
-            "accuracy": null,
-            "expected_calibration_error": null,
-            "calibration_table": [],
-            "flip_rate_per_year": 0.0,
-            "mean_regime_duration_months": null
+            "n_months_fred": 0,
+            "log_loss_fred": null,
+            "brier_fred": null,
+            "skill_vs_climatology_fred": null,
+            "skill_vs_climatology_ci_low_fred": null,
+            "skill_vs_climatology_ci_high_fred": null,
+            "auc_fred": null,
+            "accuracy_fred": null,
+            "expected_calibration_error_fred": null,
+            "calibration_table_fred": [],
+            "flip_rate_per_year_fred": 0.0,
+            "mean_regime_duration_months_fred": null,
+            "n_months_stock_indices": 0,
+            "log_loss_stock_indices": null,
+            "brier_stock_indices": null,
+            "skill_vs_climatology_stock_indices": null,
+            "skill_vs_climatology_ci_low_stock_indices": null,
+            "skill_vs_climatology_ci_high_stock_indices": null,
+            "auc_stock_indices": null,
+            "accuracy_stock_indices": null,
+            "expected_calibration_error_stock_indices": null,
+            "calibration_table_stock_indices": [],
+            "flip_rate_per_year_stock_indices": 0.0,
+            "mean_regime_duration_months_stock_indices": null
           },
           "persistence": {
-            "n_months": 0,
-            "log_loss": null,
-            "brier": null,
-            "skill_vs_climatology": null,
-            "skill_vs_climatology_ci_low": null,
-            "skill_vs_climatology_ci_high": null,
-            "auc": null,
-            "accuracy": null,
-            "expected_calibration_error": null,
-            "calibration_table": [],
-            "flip_rate_per_year": 0.0,
-            "mean_regime_duration_months": null
+            "n_months_fred": 0,
+            "log_loss_fred": null,
+            "brier_fred": null,
+            "skill_vs_climatology_fred": null,
+            "skill_vs_climatology_ci_low_fred": null,
+            "skill_vs_climatology_ci_high_fred": null,
+            "auc_fred": null,
+            "accuracy_fred": null,
+            "expected_calibration_error_fred": null,
+            "calibration_table_fred": [],
+            "flip_rate_per_year_fred": 0.0,
+            "mean_regime_duration_months_fred": null,
+            "n_months_stock_indices": 0,
+            "log_loss_stock_indices": null,
+            "brier_stock_indices": null,
+            "skill_vs_climatology_stock_indices": null,
+            "skill_vs_climatology_ci_low_stock_indices": null,
+            "skill_vs_climatology_ci_high_stock_indices": null,
+            "auc_stock_indices": null,
+            "accuracy_stock_indices": null,
+            "expected_calibration_error_stock_indices": null,
+            "calibration_table_stock_indices": [],
+            "flip_rate_per_year_stock_indices": 0.0,
+            "mean_regime_duration_months_stock_indices": null
           },
           "rule": {
-            "n_months": 0,
-            "log_loss": null,
-            "brier": null,
-            "skill_vs_climatology": null,
-            "skill_vs_climatology_ci_low": null,
-            "skill_vs_climatology_ci_high": null,
-            "auc": null,
-            "accuracy": null,
-            "expected_calibration_error": null,
-            "calibration_table": [],
-            "flip_rate_per_year": 0.0,
-            "mean_regime_duration_months": null
+            "n_months_fred": 0,
+            "log_loss_fred": null,
+            "brier_fred": null,
+            "skill_vs_climatology_fred": null,
+            "skill_vs_climatology_ci_low_fred": null,
+            "skill_vs_climatology_ci_high_fred": null,
+            "auc_fred": null,
+            "accuracy_fred": null,
+            "expected_calibration_error_fred": null,
+            "calibration_table_fred": [],
+            "flip_rate_per_year_fred": 0.0,
+            "mean_regime_duration_months_fred": null,
+            "n_months_stock_indices": 0,
+            "log_loss_stock_indices": null,
+            "brier_stock_indices": null,
+            "skill_vs_climatology_stock_indices": null,
+            "skill_vs_climatology_ci_low_stock_indices": null,
+            "skill_vs_climatology_ci_high_stock_indices": null,
+            "auc_stock_indices": null,
+            "accuracy_stock_indices": null,
+            "expected_calibration_error_stock_indices": null,
+            "calibration_table_stock_indices": [],
+            "flip_rate_per_year_stock_indices": 0.0,
+            "mean_regime_duration_months_stock_indices": null
           },
           "logistic": {
-            "n_months": 0,
-            "log_loss": null,
-            "brier": null,
-            "skill_vs_climatology": null,
-            "skill_vs_climatology_ci_low": null,
-            "skill_vs_climatology_ci_high": null,
-            "auc": null,
-            "accuracy": null,
-            "expected_calibration_error": null,
-            "calibration_table": [],
-            "flip_rate_per_year": 0.0,
-            "mean_regime_duration_months": null
+            "n_months_fred": 0,
+            "log_loss_fred": null,
+            "brier_fred": null,
+            "skill_vs_climatology_fred": null,
+            "skill_vs_climatology_ci_low_fred": null,
+            "skill_vs_climatology_ci_high_fred": null,
+            "auc_fred": null,
+            "accuracy_fred": null,
+            "expected_calibration_error_fred": null,
+            "calibration_table_fred": [],
+            "flip_rate_per_year_fred": 0.0,
+            "mean_regime_duration_months_fred": null,
+            "n_months_stock_indices": 0,
+            "log_loss_stock_indices": null,
+            "brier_stock_indices": null,
+            "skill_vs_climatology_stock_indices": null,
+            "skill_vs_climatology_ci_low_stock_indices": null,
+            "skill_vs_climatology_ci_high_stock_indices": null,
+            "auc_stock_indices": null,
+            "accuracy_stock_indices": null,
+            "expected_calibration_error_stock_indices": null,
+            "calibration_table_stock_indices": [],
+            "flip_rate_per_year_stock_indices": 0.0,
+            "mean_regime_duration_months_stock_indices": null
           },
           "hmm_current": {
-            "n_months": 0,
-            "log_loss": null,
-            "brier": null,
-            "skill_vs_climatology": null,
-            "skill_vs_climatology_ci_low": null,
-            "skill_vs_climatology_ci_high": null,
-            "auc": null,
-            "accuracy": null,
-            "expected_calibration_error": null,
-            "calibration_table": [],
-            "flip_rate_per_year": 0.0,
-            "mean_regime_duration_months": null
+            "n_months_fred": 0,
+            "log_loss_fred": null,
+            "brier_fred": null,
+            "skill_vs_climatology_fred": null,
+            "skill_vs_climatology_ci_low_fred": null,
+            "skill_vs_climatology_ci_high_fred": null,
+            "auc_fred": null,
+            "accuracy_fred": null,
+            "expected_calibration_error_fred": null,
+            "calibration_table_fred": [],
+            "flip_rate_per_year_fred": 0.0,
+            "mean_regime_duration_months_fred": null,
+            "n_months_stock_indices": 0,
+            "log_loss_stock_indices": null,
+            "brier_stock_indices": null,
+            "skill_vs_climatology_stock_indices": null,
+            "skill_vs_climatology_ci_low_stock_indices": null,
+            "skill_vs_climatology_ci_high_stock_indices": null,
+            "auc_stock_indices": null,
+            "accuracy_stock_indices": null,
+            "expected_calibration_error_stock_indices": null,
+            "calibration_table_stock_indices": [],
+            "flip_rate_per_year_stock_indices": 0.0,
+            "mean_regime_duration_months_stock_indices": null
           }
         },
         "holdout": {
           "climatology": {
-            "n_months": 90,
-            "log_loss": 0.6770721206665056,
-            "brier": 0.24198155631007792,
-            "skill_vs_climatology": 0.0,
-            "skill_vs_climatology_ci_low": 0.0,
-            "skill_vs_climatology_ci_high": 0.0,
-            "auc": 0.4873383620689655,
-            "accuracy": 0.6,
-            "expected_calibration_error": 0.10652845469361763,
-            "calibration_table": [
+            "n_months_fred": 90,
+            "log_loss_fred": 0.6770721206665056,
+            "brier_fred": 0.24198155631007792,
+            "skill_vs_climatology_fred": 0.0,
+            "skill_vs_climatology_ci_low_fred": 0.0,
+            "skill_vs_climatology_ci_high_fred": 0.0,
+            "auc_fred": 0.4873383620689655,
+            "accuracy_fred": 0.6,
+            "expected_calibration_error_fred": 0.10652845469361763,
+            "calibration_table_fred": [
               {
                 "bin": "(0.4, 0.5]",
                 "n": 71,
@@ -427,20 +461,39 @@
                 "mean_y": 0.42105263157894735
               }
             ],
-            "flip_rate_per_year": 0.4,
-            "mean_regime_duration_months": 22.5
+            "flip_rate_per_year_fred": 0.4,
+            "mean_regime_duration_months_fred": 22.5,
+            "n_months_stock_indices": 93,
+            "log_loss_stock_indices": 0.6730504834952373,
+            "brier_stock_indices": 0.24001448865783248,
+            "skill_vs_climatology_stock_indices": 0.0,
+            "skill_vs_climatology_ci_low_stock_indices": 0.0,
+            "skill_vs_climatology_ci_high_stock_indices": 0.0,
+            "auc_stock_indices": 0.5658783783783783,
+            "accuracy_stock_indices": 0.6021505376344086,
+            "expected_calibration_error_stock_indices": 0.03815215731091892,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 93,
+                "mean_p": 0.5639983803234897,
+                "mean_y": 0.6021505376344086
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 0.0,
+            "mean_regime_duration_months_stock_indices": 93.0
           },
           "persistence": {
-            "n_months": 90,
-            "log_loss": 0.4192793829126118,
-            "brier": 0.12499796078095911,
-            "skill_vs_climatology": 0.3807463487052519,
-            "skill_vs_climatology_ci_low": 0.20398407035665825,
-            "skill_vs_climatology_ci_high": 0.6228116732526485,
-            "auc": 0.792834051724138,
-            "accuracy": 0.8555555555555555,
-            "expected_calibration_error": 0.018252145076785704,
-            "calibration_table": [
+            "n_months_fred": 90,
+            "log_loss_fred": 0.4192793829126118,
+            "brier_fred": 0.12499796078095911,
+            "skill_vs_climatology_fred": 0.3807463487052519,
+            "skill_vs_climatology_ci_low_fred": 0.20398407035665825,
+            "skill_vs_climatology_ci_high_fred": 0.6228116732526485,
+            "auc_fred": 0.792834051724138,
+            "accuracy_fred": 0.8555555555555555,
+            "expected_calibration_error_fred": 0.018252145076785704,
+            "calibration_table_fred": [
               {
                 "bin": "(0.1, 0.2]",
                 "n": 59,
@@ -454,20 +507,45 @@
                 "mean_y": 0.8064516129032258
               }
             ],
-            "flip_rate_per_year": 1.6,
-            "mean_regime_duration_months": 6.923076923076923
+            "flip_rate_per_year_fred": 1.6,
+            "mean_regime_duration_months_fred": 6.923076923076923,
+            "n_months_stock_indices": 93,
+            "log_loss_stock_indices": 0.6845087446954459,
+            "brier_stock_indices": 0.24557251822370493,
+            "skill_vs_climatology_stock_indices": -0.0170243711002247,
+            "skill_vs_climatology_ci_low_stock_indices": -0.047519011762461025,
+            "skill_vs_climatology_ci_high_stock_indices": 0.014946336566716612,
+            "auc_stock_indices": 0.3762065637065637,
+            "accuracy_stock_indices": 0.6021505376344086,
+            "expected_calibration_error_stock_indices": 0.0865776117872323,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 84,
+                "mean_p": 0.5644938664230414,
+                "mean_y": 0.6309523809523809
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 9,
+                "mean_p": 0.607689186194232,
+                "mean_y": 0.3333333333333333
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 0.0,
+            "mean_regime_duration_months_stock_indices": 93.0
           },
           "rule": {
-            "n_months": 90,
-            "log_loss": 0.47579719023567024,
-            "brier": 0.15144781323070924,
-            "skill_vs_climatology": 0.2972725124654395,
-            "skill_vs_climatology_ci_low": 0.18225404938404147,
-            "skill_vs_climatology_ci_high": 0.4214226129086386,
-            "auc": 0.8658405172413793,
-            "accuracy": 0.8222222222222222,
-            "expected_calibration_error": 0.1459926509608651,
-            "calibration_table": [
+            "n_months_fred": 90,
+            "log_loss_fred": 0.47579719023567024,
+            "brier_fred": 0.15144781323070924,
+            "skill_vs_climatology_fred": 0.2972725124654395,
+            "skill_vs_climatology_ci_low_fred": 0.18225404938404147,
+            "skill_vs_climatology_ci_high_fred": 0.4214226129086386,
+            "auc_fred": 0.8658405172413793,
+            "accuracy_fred": 0.8222222222222222,
+            "expected_calibration_error_fred": 0.1459926509608651,
+            "calibration_table_fred": [
               {
                 "bin": "(-0.001, 0.1]",
                 "n": 4,
@@ -529,20 +607,93 @@
                 "mean_y": 1.0
               }
             ],
-            "flip_rate_per_year": 1.4666666666666666,
-            "mean_regime_duration_months": 7.5
+            "flip_rate_per_year_fred": 1.4666666666666666,
+            "mean_regime_duration_months_fred": 7.5,
+            "n_months_stock_indices": 93,
+            "log_loss_stock_indices": 0.9530977345424743,
+            "brier_stock_indices": 0.333112487764761,
+            "skill_vs_climatology_stock_indices": -0.41608654612788576,
+            "skill_vs_climatology_ci_low_stock_indices": -0.8160118590758745,
+            "skill_vs_climatology_ci_high_stock_indices": -0.13319420290666545,
+            "auc_stock_indices": 0.4565637065637066,
+            "accuracy_stock_indices": 0.44086021505376344,
+            "expected_calibration_error_stock_indices": 0.2806016281919701,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(-0.001, 0.1]",
+                "n": 4,
+                "mean_p": 0.016108298821736294,
+                "mean_y": 0.75
+              },
+              {
+                "bin": "(0.1, 0.2]",
+                "n": 7,
+                "mean_p": 0.14855094861475232,
+                "mean_y": 0.5714285714285714
+              },
+              {
+                "bin": "(0.2, 0.3]",
+                "n": 18,
+                "mean_p": 0.2567597303143079,
+                "mean_y": 0.6111111111111112
+              },
+              {
+                "bin": "(0.3, 0.4]",
+                "n": 24,
+                "mean_p": 0.34187123853570284,
+                "mean_y": 0.7083333333333334
+              },
+              {
+                "bin": "(0.4, 0.5]",
+                "n": 12,
+                "mean_p": 0.46187884572478016,
+                "mean_y": 0.4166666666666667
+              },
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 8,
+                "mean_p": 0.5415755974155697,
+                "mean_y": 0.625
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 6,
+                "mean_p": 0.653789455452615,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.7, 0.8]",
+                "n": 11,
+                "mean_p": 0.7336554748785246,
+                "mean_y": 0.5454545454545454
+              },
+              {
+                "bin": "(0.8, 0.9]",
+                "n": 2,
+                "mean_p": 0.8714429580384755,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.9, 1.0]",
+                "n": 1,
+                "mean_p": 0.9189481138713809,
+                "mean_y": 1.0
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 1.5483870967741935,
+            "mean_regime_duration_months_stock_indices": 7.153846153846154
           },
           "logistic": {
-            "n_months": 90,
-            "log_loss": 0.5597659243122176,
-            "brier": 0.16457995346412135,
-            "skill_vs_climatology": 0.17325509760882263,
-            "skill_vs_climatology_ci_low": -0.17478381052219233,
-            "skill_vs_climatology_ci_high": 0.5051824056040045,
-            "auc": 0.8248922413793103,
-            "accuracy": 0.7666666666666667,
-            "expected_calibration_error": 0.12020691798789081,
-            "calibration_table": [
+            "n_months_fred": 90,
+            "log_loss_fred": 0.5597659243122176,
+            "brier_fred": 0.16457995346412135,
+            "skill_vs_climatology_fred": 0.17325509760882263,
+            "skill_vs_climatology_ci_low_fred": -0.17478381052219233,
+            "skill_vs_climatology_ci_high_fred": 0.5051824056040045,
+            "auc_fred": 0.8248922413793103,
+            "accuracy_fred": 0.7666666666666667,
+            "expected_calibration_error_fred": 0.12020691798789081,
+            "calibration_table_fred": [
               {
                 "bin": "(-0.001, 0.1]",
                 "n": 35,
@@ -604,20 +755,87 @@
                 "mean_y": 0.9166666666666666
               }
             ],
-            "flip_rate_per_year": 1.6,
-            "mean_regime_duration_months": 6.923076923076923
+            "flip_rate_per_year_fred": 1.6,
+            "mean_regime_duration_months_fred": 6.923076923076923,
+            "n_months_stock_indices": 93,
+            "log_loss_stock_indices": 0.7408714060857146,
+            "brier_stock_indices": 0.2657333259726725,
+            "skill_vs_climatology_stock_indices": -0.10076647183770593,
+            "skill_vs_climatology_ci_low_stock_indices": -0.21040251396958315,
+            "skill_vs_climatology_ci_high_stock_indices": 0.022906649656667038,
+            "auc_stock_indices": 0.542953667953668,
+            "accuracy_stock_indices": 0.5483870967741935,
+            "expected_calibration_error_stock_indices": 0.2118025018967313,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(0.1, 0.2]",
+                "n": 2,
+                "mean_p": 0.1632301101171513,
+                "mean_y": 0.0
+              },
+              {
+                "bin": "(0.2, 0.3]",
+                "n": 11,
+                "mean_p": 0.25775813418058485,
+                "mean_y": 0.45454545454545453
+              },
+              {
+                "bin": "(0.3, 0.4]",
+                "n": 14,
+                "mean_p": 0.3482633083532297,
+                "mean_y": 0.5714285714285714
+              },
+              {
+                "bin": "(0.4, 0.5]",
+                "n": 8,
+                "mean_p": 0.4590830308443007,
+                "mean_y": 0.875
+              },
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 10,
+                "mean_p": 0.5633353845871183,
+                "mean_y": 0.6
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 18,
+                "mean_p": 0.6473569243387894,
+                "mean_y": 0.7777777777777778
+              },
+              {
+                "bin": "(0.7, 0.8]",
+                "n": 17,
+                "mean_p": 0.7486194004635625,
+                "mean_y": 0.4117647058823529
+              },
+              {
+                "bin": "(0.8, 0.9]",
+                "n": 9,
+                "mean_p": 0.8427232095836096,
+                "mean_y": 0.7777777777777778
+              },
+              {
+                "bin": "(0.9, 1.0]",
+                "n": 4,
+                "mean_p": 0.9324005714210273,
+                "mean_y": 0.5
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 2.3225806451612905,
+            "mean_regime_duration_months_stock_indices": 4.894736842105263
           },
           "hmm_current": {
-            "n_months": 90,
-            "log_loss": 1.448518085640293,
-            "brier": 0.25415283381493936,
-            "skill_vs_climatology": -1.1393852167689031,
-            "skill_vs_climatology_ci_low": -2.379369160286223,
-            "skill_vs_climatology_ci_high": -0.14517745940740587,
-            "auc": 0.8146551724137931,
-            "accuracy": 0.7222222222222222,
-            "expected_calibration_error": 0.2663779596151493,
-            "calibration_table": [
+            "n_months_fred": 90,
+            "log_loss_fred": 1.448518085640293,
+            "brier_fred": 0.25415283381493936,
+            "skill_vs_climatology_fred": -1.1393852167689031,
+            "skill_vs_climatology_ci_low_fred": -2.379369160286223,
+            "skill_vs_climatology_ci_high_fred": -0.14517745940740587,
+            "auc_fred": 0.8146551724137931,
+            "accuracy_fred": 0.7222222222222222,
+            "expected_calibration_error_fred": 0.2663779596151493,
+            "calibration_table_fred": [
               {
                 "bin": "(-0.001, 0.1]",
                 "n": 46,
@@ -679,22 +897,95 @@
                 "mean_y": 0.6451612903225806
               }
             ],
-            "flip_rate_per_year": 1.2,
-            "mean_regime_duration_months": 9.0
+            "flip_rate_per_year_fred": 1.2,
+            "mean_regime_duration_months_fred": 9.0,
+            "n_months_stock_indices": 93,
+            "log_loss_stock_indices": 3.7116749805098284,
+            "brier_stock_indices": 0.5175743542687896,
+            "skill_vs_climatology_stock_indices": -4.51470516926847,
+            "skill_vs_climatology_ci_low_stock_indices": -5.963003577849319,
+            "skill_vs_climatology_ci_high_stock_indices": -3.266541462561094,
+            "auc_stock_indices": 0.46138996138996136,
+            "accuracy_stock_indices": 0.45161290322580644,
+            "expected_calibration_error_stock_indices": 0.5266059088820955,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(-0.001, 0.1]",
+                "n": 48,
+                "mean_p": 0.00714849535743262,
+                "mean_y": 0.625
+              },
+              {
+                "bin": "(0.1, 0.2]",
+                "n": 2,
+                "mean_p": 0.1752919773969428,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.2, 0.3]",
+                "n": 1,
+                "mean_p": 0.21365614183863615,
+                "mean_y": 1.0
+              },
+              {
+                "bin": "(0.3, 0.4]",
+                "n": 2,
+                "mean_p": 0.3655549020553616,
+                "mean_y": 1.0
+              },
+              {
+                "bin": "(0.4, 0.5]",
+                "n": 1,
+                "mean_p": 0.44579331359614366,
+                "mean_y": 0.0
+              },
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 1,
+                "mean_p": 0.5036746307162332,
+                "mean_y": 1.0
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 2,
+                "mean_p": 0.628012409607924,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.7, 0.8]",
+                "n": 1,
+                "mean_p": 0.7530931312548147,
+                "mean_y": 1.0
+              },
+              {
+                "bin": "(0.8, 0.9]",
+                "n": 4,
+                "mean_p": 0.8440431824789905,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.9, 1.0]",
+                "n": 31,
+                "mean_p": 0.9932775517154186,
+                "mean_y": 0.5483870967741935
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 1.2903225806451613,
+            "mean_regime_duration_months_stock_indices": 8.454545454545455
           }
         },
         "all": {
           "climatology": {
-            "n_months": 90,
-            "log_loss": 0.6770721206665056,
-            "brier": 0.24198155631007792,
-            "skill_vs_climatology": 0.0,
-            "skill_vs_climatology_ci_low": 0.0,
-            "skill_vs_climatology_ci_high": 0.0,
-            "auc": 0.4873383620689655,
-            "accuracy": 0.6,
-            "expected_calibration_error": 0.10652845469361763,
-            "calibration_table": [
+            "n_months_fred": 90,
+            "log_loss_fred": 0.6770721206665056,
+            "brier_fred": 0.24198155631007792,
+            "skill_vs_climatology_fred": 0.0,
+            "skill_vs_climatology_ci_low_fred": 0.0,
+            "skill_vs_climatology_ci_high_fred": 0.0,
+            "auc_fred": 0.4873383620689655,
+            "accuracy_fred": 0.6,
+            "expected_calibration_error_fred": 0.10652845469361763,
+            "calibration_table_fred": [
               {
                 "bin": "(0.4, 0.5]",
                 "n": 71,
@@ -708,20 +999,39 @@
                 "mean_y": 0.42105263157894735
               }
             ],
-            "flip_rate_per_year": 0.4,
-            "mean_regime_duration_months": 22.5
+            "flip_rate_per_year_fred": 0.4,
+            "mean_regime_duration_months_fred": 22.5,
+            "n_months_stock_indices": 93,
+            "log_loss_stock_indices": 0.6730504834952373,
+            "brier_stock_indices": 0.24001448865783248,
+            "skill_vs_climatology_stock_indices": 0.0,
+            "skill_vs_climatology_ci_low_stock_indices": 0.0,
+            "skill_vs_climatology_ci_high_stock_indices": 0.0,
+            "auc_stock_indices": 0.5658783783783783,
+            "accuracy_stock_indices": 0.6021505376344086,
+            "expected_calibration_error_stock_indices": 0.03815215731091892,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 93,
+                "mean_p": 0.5639983803234897,
+                "mean_y": 0.6021505376344086
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 0.0,
+            "mean_regime_duration_months_stock_indices": 93.0
           },
           "persistence": {
-            "n_months": 90,
-            "log_loss": 0.4192793829126118,
-            "brier": 0.12499796078095911,
-            "skill_vs_climatology": 0.3807463487052519,
-            "skill_vs_climatology_ci_low": 0.20398407035665825,
-            "skill_vs_climatology_ci_high": 0.6228116732526485,
-            "auc": 0.792834051724138,
-            "accuracy": 0.8555555555555555,
-            "expected_calibration_error": 0.018252145076785704,
-            "calibration_table": [
+            "n_months_fred": 90,
+            "log_loss_fred": 0.4192793829126118,
+            "brier_fred": 0.12499796078095911,
+            "skill_vs_climatology_fred": 0.3807463487052519,
+            "skill_vs_climatology_ci_low_fred": 0.20398407035665825,
+            "skill_vs_climatology_ci_high_fred": 0.6228116732526485,
+            "auc_fred": 0.792834051724138,
+            "accuracy_fred": 0.8555555555555555,
+            "expected_calibration_error_fred": 0.018252145076785704,
+            "calibration_table_fred": [
               {
                 "bin": "(0.1, 0.2]",
                 "n": 59,
@@ -735,20 +1045,45 @@
                 "mean_y": 0.8064516129032258
               }
             ],
-            "flip_rate_per_year": 1.6,
-            "mean_regime_duration_months": 6.923076923076923
+            "flip_rate_per_year_fred": 1.6,
+            "mean_regime_duration_months_fred": 6.923076923076923,
+            "n_months_stock_indices": 93,
+            "log_loss_stock_indices": 0.6845087446954459,
+            "brier_stock_indices": 0.24557251822370493,
+            "skill_vs_climatology_stock_indices": -0.0170243711002247,
+            "skill_vs_climatology_ci_low_stock_indices": -0.047519011762461025,
+            "skill_vs_climatology_ci_high_stock_indices": 0.014946336566716612,
+            "auc_stock_indices": 0.3762065637065637,
+            "accuracy_stock_indices": 0.6021505376344086,
+            "expected_calibration_error_stock_indices": 0.0865776117872323,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 84,
+                "mean_p": 0.5644938664230414,
+                "mean_y": 0.6309523809523809
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 9,
+                "mean_p": 0.607689186194232,
+                "mean_y": 0.3333333333333333
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 0.0,
+            "mean_regime_duration_months_stock_indices": 93.0
           },
           "rule": {
-            "n_months": 90,
-            "log_loss": 0.47579719023567024,
-            "brier": 0.15144781323070924,
-            "skill_vs_climatology": 0.2972725124654395,
-            "skill_vs_climatology_ci_low": 0.18225404938404147,
-            "skill_vs_climatology_ci_high": 0.4214226129086386,
-            "auc": 0.8658405172413793,
-            "accuracy": 0.8222222222222222,
-            "expected_calibration_error": 0.1459926509608651,
-            "calibration_table": [
+            "n_months_fred": 90,
+            "log_loss_fred": 0.47579719023567024,
+            "brier_fred": 0.15144781323070924,
+            "skill_vs_climatology_fred": 0.2972725124654395,
+            "skill_vs_climatology_ci_low_fred": 0.18225404938404147,
+            "skill_vs_climatology_ci_high_fred": 0.4214226129086386,
+            "auc_fred": 0.8658405172413793,
+            "accuracy_fred": 0.8222222222222222,
+            "expected_calibration_error_fred": 0.1459926509608651,
+            "calibration_table_fred": [
               {
                 "bin": "(-0.001, 0.1]",
                 "n": 4,
@@ -810,20 +1145,93 @@
                 "mean_y": 1.0
               }
             ],
-            "flip_rate_per_year": 1.4666666666666666,
-            "mean_regime_duration_months": 7.5
+            "flip_rate_per_year_fred": 1.4666666666666666,
+            "mean_regime_duration_months_fred": 7.5,
+            "n_months_stock_indices": 93,
+            "log_loss_stock_indices": 0.9530977345424743,
+            "brier_stock_indices": 0.333112487764761,
+            "skill_vs_climatology_stock_indices": -0.41608654612788576,
+            "skill_vs_climatology_ci_low_stock_indices": -0.8160118590758745,
+            "skill_vs_climatology_ci_high_stock_indices": -0.13319420290666545,
+            "auc_stock_indices": 0.4565637065637066,
+            "accuracy_stock_indices": 0.44086021505376344,
+            "expected_calibration_error_stock_indices": 0.2806016281919701,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(-0.001, 0.1]",
+                "n": 4,
+                "mean_p": 0.016108298821736294,
+                "mean_y": 0.75
+              },
+              {
+                "bin": "(0.1, 0.2]",
+                "n": 7,
+                "mean_p": 0.14855094861475232,
+                "mean_y": 0.5714285714285714
+              },
+              {
+                "bin": "(0.2, 0.3]",
+                "n": 18,
+                "mean_p": 0.2567597303143079,
+                "mean_y": 0.6111111111111112
+              },
+              {
+                "bin": "(0.3, 0.4]",
+                "n": 24,
+                "mean_p": 0.34187123853570284,
+                "mean_y": 0.7083333333333334
+              },
+              {
+                "bin": "(0.4, 0.5]",
+                "n": 12,
+                "mean_p": 0.46187884572478016,
+                "mean_y": 0.4166666666666667
+              },
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 8,
+                "mean_p": 0.5415755974155697,
+                "mean_y": 0.625
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 6,
+                "mean_p": 0.653789455452615,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.7, 0.8]",
+                "n": 11,
+                "mean_p": 0.7336554748785246,
+                "mean_y": 0.5454545454545454
+              },
+              {
+                "bin": "(0.8, 0.9]",
+                "n": 2,
+                "mean_p": 0.8714429580384755,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.9, 1.0]",
+                "n": 1,
+                "mean_p": 0.9189481138713809,
+                "mean_y": 1.0
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 1.5483870967741935,
+            "mean_regime_duration_months_stock_indices": 7.153846153846154
           },
           "logistic": {
-            "n_months": 90,
-            "log_loss": 0.5597659243122176,
-            "brier": 0.16457995346412135,
-            "skill_vs_climatology": 0.17325509760882263,
-            "skill_vs_climatology_ci_low": -0.17478381052219233,
-            "skill_vs_climatology_ci_high": 0.5051824056040045,
-            "auc": 0.8248922413793103,
-            "accuracy": 0.7666666666666667,
-            "expected_calibration_error": 0.12020691798789081,
-            "calibration_table": [
+            "n_months_fred": 90,
+            "log_loss_fred": 0.5597659243122176,
+            "brier_fred": 0.16457995346412135,
+            "skill_vs_climatology_fred": 0.17325509760882263,
+            "skill_vs_climatology_ci_low_fred": -0.17478381052219233,
+            "skill_vs_climatology_ci_high_fred": 0.5051824056040045,
+            "auc_fred": 0.8248922413793103,
+            "accuracy_fred": 0.7666666666666667,
+            "expected_calibration_error_fred": 0.12020691798789081,
+            "calibration_table_fred": [
               {
                 "bin": "(-0.001, 0.1]",
                 "n": 35,
@@ -885,20 +1293,87 @@
                 "mean_y": 0.9166666666666666
               }
             ],
-            "flip_rate_per_year": 1.6,
-            "mean_regime_duration_months": 6.923076923076923
+            "flip_rate_per_year_fred": 1.6,
+            "mean_regime_duration_months_fred": 6.923076923076923,
+            "n_months_stock_indices": 93,
+            "log_loss_stock_indices": 0.7408714060857146,
+            "brier_stock_indices": 0.2657333259726725,
+            "skill_vs_climatology_stock_indices": -0.10076647183770593,
+            "skill_vs_climatology_ci_low_stock_indices": -0.21040251396958315,
+            "skill_vs_climatology_ci_high_stock_indices": 0.022906649656667038,
+            "auc_stock_indices": 0.542953667953668,
+            "accuracy_stock_indices": 0.5483870967741935,
+            "expected_calibration_error_stock_indices": 0.2118025018967313,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(0.1, 0.2]",
+                "n": 2,
+                "mean_p": 0.1632301101171513,
+                "mean_y": 0.0
+              },
+              {
+                "bin": "(0.2, 0.3]",
+                "n": 11,
+                "mean_p": 0.25775813418058485,
+                "mean_y": 0.45454545454545453
+              },
+              {
+                "bin": "(0.3, 0.4]",
+                "n": 14,
+                "mean_p": 0.3482633083532297,
+                "mean_y": 0.5714285714285714
+              },
+              {
+                "bin": "(0.4, 0.5]",
+                "n": 8,
+                "mean_p": 0.4590830308443007,
+                "mean_y": 0.875
+              },
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 10,
+                "mean_p": 0.5633353845871183,
+                "mean_y": 0.6
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 18,
+                "mean_p": 0.6473569243387894,
+                "mean_y": 0.7777777777777778
+              },
+              {
+                "bin": "(0.7, 0.8]",
+                "n": 17,
+                "mean_p": 0.7486194004635625,
+                "mean_y": 0.4117647058823529
+              },
+              {
+                "bin": "(0.8, 0.9]",
+                "n": 9,
+                "mean_p": 0.8427232095836096,
+                "mean_y": 0.7777777777777778
+              },
+              {
+                "bin": "(0.9, 1.0]",
+                "n": 4,
+                "mean_p": 0.9324005714210273,
+                "mean_y": 0.5
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 2.3225806451612905,
+            "mean_regime_duration_months_stock_indices": 4.894736842105263
           },
           "hmm_current": {
-            "n_months": 90,
-            "log_loss": 1.448518085640293,
-            "brier": 0.25415283381493936,
-            "skill_vs_climatology": -1.1393852167689031,
-            "skill_vs_climatology_ci_low": -2.379369160286223,
-            "skill_vs_climatology_ci_high": -0.14517745940740587,
-            "auc": 0.8146551724137931,
-            "accuracy": 0.7222222222222222,
-            "expected_calibration_error": 0.2663779596151493,
-            "calibration_table": [
+            "n_months_fred": 90,
+            "log_loss_fred": 1.448518085640293,
+            "brier_fred": 0.25415283381493936,
+            "skill_vs_climatology_fred": -1.1393852167689031,
+            "skill_vs_climatology_ci_low_fred": -2.379369160286223,
+            "skill_vs_climatology_ci_high_fred": -0.14517745940740587,
+            "auc_fred": 0.8146551724137931,
+            "accuracy_fred": 0.7222222222222222,
+            "expected_calibration_error_fred": 0.2663779596151493,
+            "calibration_table_fred": [
               {
                 "bin": "(-0.001, 0.1]",
                 "n": 46,
@@ -960,10 +1435,141 @@
                 "mean_y": 0.6451612903225806
               }
             ],
-            "flip_rate_per_year": 1.2,
-            "mean_regime_duration_months": 9.0
+            "flip_rate_per_year_fred": 1.2,
+            "mean_regime_duration_months_fred": 9.0,
+            "n_months_stock_indices": 93,
+            "log_loss_stock_indices": 3.7116749805098284,
+            "brier_stock_indices": 0.5175743542687896,
+            "skill_vs_climatology_stock_indices": -4.51470516926847,
+            "skill_vs_climatology_ci_low_stock_indices": -5.963003577849319,
+            "skill_vs_climatology_ci_high_stock_indices": -3.266541462561094,
+            "auc_stock_indices": 0.46138996138996136,
+            "accuracy_stock_indices": 0.45161290322580644,
+            "expected_calibration_error_stock_indices": 0.5266059088820955,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(-0.001, 0.1]",
+                "n": 48,
+                "mean_p": 0.00714849535743262,
+                "mean_y": 0.625
+              },
+              {
+                "bin": "(0.1, 0.2]",
+                "n": 2,
+                "mean_p": 0.1752919773969428,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.2, 0.3]",
+                "n": 1,
+                "mean_p": 0.21365614183863615,
+                "mean_y": 1.0
+              },
+              {
+                "bin": "(0.3, 0.4]",
+                "n": 2,
+                "mean_p": 0.3655549020553616,
+                "mean_y": 1.0
+              },
+              {
+                "bin": "(0.4, 0.5]",
+                "n": 1,
+                "mean_p": 0.44579331359614366,
+                "mean_y": 0.0
+              },
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 1,
+                "mean_p": 0.5036746307162332,
+                "mean_y": 1.0
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 2,
+                "mean_p": 0.628012409607924,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.7, 0.8]",
+                "n": 1,
+                "mean_p": 0.7530931312548147,
+                "mean_y": 1.0
+              },
+              {
+                "bin": "(0.8, 0.9]",
+                "n": 4,
+                "mean_p": 0.8440431824789905,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.9, 1.0]",
+                "n": 31,
+                "mean_p": 0.9932775517154186,
+                "mean_y": 0.5483870967741935
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 1.2903225806451613,
+            "mean_regime_duration_months_stock_indices": 8.454545454545455
           }
         }
+      },
+      "coverage_fred": {
+        "climatology": {
+          "n_months_available": 93,
+          "n_months_in_comparison": 90
+        },
+        "persistence": {
+          "n_months_available": 93,
+          "n_months_in_comparison": 90
+        },
+        "rule": {
+          "n_months_available": 93,
+          "n_months_in_comparison": 90
+        },
+        "logistic": {
+          "n_months_available": 93,
+          "n_months_in_comparison": 90
+        },
+        "hmm_current": {
+          "n_months_available": 93,
+          "n_months_in_comparison": 90
+        }
+      },
+      "skipped_folds_fred": {
+        "climatology": [],
+        "persistence": [],
+        "logistic": [],
+        "rule": [],
+        "hmm_current": []
+      },
+      "coverage_stock_indices": {
+        "climatology": {
+          "n_months_available": 93,
+          "n_months_in_comparison": 93
+        },
+        "persistence": {
+          "n_months_available": 93,
+          "n_months_in_comparison": 93
+        },
+        "rule": {
+          "n_months_available": 93,
+          "n_months_in_comparison": 93
+        },
+        "logistic": {
+          "n_months_available": 93,
+          "n_months_in_comparison": 93
+        },
+        "hmm_current": {
+          "n_months_available": 93,
+          "n_months_in_comparison": 93
+        }
+      },
+      "skipped_folds_stock_indices": {
+        "climatology": [],
+        "persistence": [],
+        "logistic": [],
+        "rule": [],
+        "hmm_current": []
       },
       "detection_lag_months": {
         "climatology": [
@@ -984,751 +1590,724 @@
       }
     },
     "inflation": {
-      "coverage": {
-        "climatology": {
-          "n_months_available": 223,
-          "n_months_in_comparison": 221
-        },
-        "persistence": {
-          "n_months_available": 223,
-          "n_months_in_comparison": 221
-        },
-        "rule": {
-          "n_months_available": 223,
-          "n_months_in_comparison": 221
-        },
-        "logistic": {
-          "n_months_available": 223,
-          "n_months_in_comparison": 221
-        },
-        "hmm_current": {
-          "n_months_available": 223,
-          "n_months_in_comparison": 221
-        }
-      },
-      "skipped_folds": {
-        "climatology": [],
-        "persistence": [],
-        "rule": [],
-        "logistic": [],
-        "hmm_current": []
-      },
       "occupancy": {
-        "overall": {
-          "DOWN": {
-            "n_months": 70,
-            "fraction": 0.31390134529147984,
-            "first_date": "2008-08-31",
-            "last_date": "2026-08-31"
-          },
-          "UP": {
-            "n_months": 153,
-            "fraction": 0.6860986547085202,
-            "first_date": "2008-04-30",
-            "last_date": "2026-10-31"
-          }
-        },
-        "by_fold": [
-          {
-            "fold_id": 0,
-            "test_start": "2008-04-30",
-            "test_end": "2009-03-31",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 5,
-                "fraction": 0.4166666666666667,
-                "first_date": "2008-08-31",
-                "last_date": "2008-12-31"
-              },
-              "UP": {
-                "n_months": 7,
-                "fraction": 0.5833333333333334,
-                "first_date": "2008-04-30",
-                "last_date": "2009-03-31"
-              }
+        "hmm_current": {
+          "overall": {
+            "DOWN": {
+              "n_months": 71,
+              "fraction": 0.3169642857142857,
+              "first_date": "2008-08-31",
+              "last_date": "2026-11-30"
             },
-            "state_means": {
-              "UP": {
-                "cpilfesl_3m_annualized_change": -0.12702258292542543,
-                "t10yie_1m_change": 0.39031417975833077,
-                "t10yie_3m_change": 0.3078029865793102,
-                "dfii10_1m_change": 0.0017241876785911037,
-                "dcoilwtico_3m_change": 0.3129735970750982,
-                "gasregw_12wk_change": 0.46724164980018107
-              },
-              "DOWN": {
-                "cpilfesl_3m_annualized_change": -0.17586462151213791,
-                "t10yie_1m_change": -0.857221358015791,
-                "t10yie_3m_change": -1.1391832472696293,
-                "dfii10_1m_change": -0.15253474865868913,
-                "dcoilwtico_3m_change": -1.0241878724794307,
-                "gasregw_12wk_change": -1.1957533954396722
-              }
+            "UP": {
+              "n_months": 153,
+              "fraction": 0.6830357142857143,
+              "first_date": "2008-04-30",
+              "last_date": "2026-10-31"
             }
           },
-          {
-            "fold_id": 1,
-            "test_start": "2009-04-30",
-            "test_end": "2010-03-31",
-            "occupancy": {
-              "UP": {
-                "n_months": 12,
-                "fraction": 1.0,
-                "first_date": "2009-04-30",
-                "last_date": "2010-03-31"
+          "by_fold": [
+            {
+              "fold_id": 0,
+              "test_start": "2008-04-30",
+              "test_end": "2009-03-31",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 5,
+                  "fraction": 0.4166666666666667,
+                  "first_date": "2008-08-31",
+                  "last_date": "2008-12-31"
+                },
+                "UP": {
+                  "n_months": 7,
+                  "fraction": 0.5833333333333334,
+                  "first_date": "2008-04-30",
+                  "last_date": "2009-03-31"
+                }
+              },
+              "state_means": {
+                "UP": {
+                  "cpilfesl_3m_annualized_change": -0.12702258292542543,
+                  "t10yie_1m_change": 0.39031417975833077,
+                  "t10yie_3m_change": 0.3078029865793102,
+                  "dfii10_1m_change": 0.0017241876785911037,
+                  "dcoilwtico_3m_change": 0.3129735970750982,
+                  "gasregw_12wk_change": 0.46724164980018107
+                },
+                "DOWN": {
+                  "cpilfesl_3m_annualized_change": -0.17586462151213791,
+                  "t10yie_1m_change": -0.857221358015791,
+                  "t10yie_3m_change": -1.1391832472696293,
+                  "dfii10_1m_change": -0.15253474865868913,
+                  "dcoilwtico_3m_change": -1.0241878724794307,
+                  "gasregw_12wk_change": -1.1957533954396722
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "cpilfesl_3m_annualized_change": 0.03756824588243342,
-                "t10yie_1m_change": 0.3224036842442398,
-                "t10yie_3m_change": 0.139284264263804,
-                "dfii10_1m_change": -0.01977820718597447,
-                "dcoilwtico_3m_change": 0.2657075562256451,
-                "gasregw_12wk_change": 0.3330074131472267
+            {
+              "fold_id": 1,
+              "test_start": "2009-04-30",
+              "test_end": "2010-03-31",
+              "occupancy": {
+                "UP": {
+                  "n_months": 12,
+                  "fraction": 1.0,
+                  "first_date": "2009-04-30",
+                  "last_date": "2010-03-31"
+                }
               },
-              "DOWN": {
-                "cpilfesl_3m_annualized_change": -0.33302357060064725,
-                "t10yie_1m_change": -1.0528606597435717,
-                "t10yie_3m_change": -1.33462901847451,
-                "dfii10_1m_change": -0.021347210191091332,
-                "dcoilwtico_3m_change": -2.0079093524287996,
-                "gasregw_12wk_change": -1.715487455160015
-              }
-            }
-          },
-          {
-            "fold_id": 2,
-            "test_start": "2010-04-30",
-            "test_end": "2011-03-31",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 4,
-                "fraction": 0.3333333333333333,
-                "first_date": "2010-05-31",
-                "last_date": "2010-08-31"
-              },
-              "UP": {
-                "n_months": 8,
-                "fraction": 0.6666666666666666,
-                "first_date": "2010-04-30",
-                "last_date": "2011-03-31"
+              "state_means": {
+                "UP": {
+                  "cpilfesl_3m_annualized_change": 0.03756824588243342,
+                  "t10yie_1m_change": 0.3224036842442398,
+                  "t10yie_3m_change": 0.139284264263804,
+                  "dfii10_1m_change": -0.01977820718597447,
+                  "dcoilwtico_3m_change": 0.2657075562256451,
+                  "gasregw_12wk_change": 0.3330074131472267
+                },
+                "DOWN": {
+                  "cpilfesl_3m_annualized_change": -0.33302357060064725,
+                  "t10yie_1m_change": -1.0528606597435717,
+                  "t10yie_3m_change": -1.33462901847451,
+                  "dfii10_1m_change": -0.021347210191091332,
+                  "dcoilwtico_3m_change": -2.0079093524287996,
+                  "gasregw_12wk_change": -1.715487455160015
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "cpilfesl_3m_annualized_change": -0.016026340682728527,
-                "t10yie_1m_change": 0.255861263479864,
-                "t10yie_3m_change": 0.2258874731834926,
-                "dfii10_1m_change": 0.009493741358732707,
-                "dcoilwtico_3m_change": 0.3055527183043079,
-                "gasregw_12wk_change": 0.34693456679457135
+            {
+              "fold_id": 2,
+              "test_start": "2010-04-30",
+              "test_end": "2011-03-31",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 4,
+                  "fraction": 0.3333333333333333,
+                  "first_date": "2010-05-31",
+                  "last_date": "2010-08-31"
+                },
+                "UP": {
+                  "n_months": 8,
+                  "fraction": 0.6666666666666666,
+                  "first_date": "2010-04-30",
+                  "last_date": "2011-03-31"
+                }
               },
-              "DOWN": {
-                "cpilfesl_3m_annualized_change": -0.2689622020966062,
-                "t10yie_1m_change": -1.060820713433711,
-                "t10yie_3m_change": -1.3602819869987128,
-                "dfii10_1m_change": -0.022609729894712733,
-                "dcoilwtico_3m_change": -2.061255991568431,
-                "gasregw_12wk_change": -1.853479159955987
-              }
-            }
-          },
-          {
-            "fold_id": 3,
-            "test_start": "2011-04-30",
-            "test_end": "2012-03-31",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 4,
-                "fraction": 0.3333333333333333,
-                "first_date": "2011-07-31",
-                "last_date": "2011-10-31"
-              },
-              "UP": {
-                "n_months": 8,
-                "fraction": 0.6666666666666666,
-                "first_date": "2011-04-30",
-                "last_date": "2012-03-31"
+              "state_means": {
+                "UP": {
+                  "cpilfesl_3m_annualized_change": -0.016026340682728527,
+                  "t10yie_1m_change": 0.255861263479864,
+                  "t10yie_3m_change": 0.2258874731834926,
+                  "dfii10_1m_change": 0.009493741358732707,
+                  "dcoilwtico_3m_change": 0.3055527183043079,
+                  "gasregw_12wk_change": 0.34693456679457135
+                },
+                "DOWN": {
+                  "cpilfesl_3m_annualized_change": -0.2689622020966062,
+                  "t10yie_1m_change": -1.060820713433711,
+                  "t10yie_3m_change": -1.3602819869987128,
+                  "dfii10_1m_change": -0.022609729894712733,
+                  "dcoilwtico_3m_change": -2.061255991568431,
+                  "gasregw_12wk_change": -1.853479159955987
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "cpilfesl_3m_annualized_change": 0.04927398694841633,
-                "t10yie_1m_change": 0.34318420738610184,
-                "t10yie_3m_change": 0.25643002078831406,
-                "dfii10_1m_change": -0.005177891407369511,
-                "dcoilwtico_3m_change": 0.3270122776039737,
-                "gasregw_12wk_change": 0.387980339206417
+            {
+              "fold_id": 3,
+              "test_start": "2011-04-30",
+              "test_end": "2012-03-31",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 4,
+                  "fraction": 0.3333333333333333,
+                  "first_date": "2011-07-31",
+                  "last_date": "2011-10-31"
+                },
+                "UP": {
+                  "n_months": 8,
+                  "fraction": 0.6666666666666666,
+                  "first_date": "2011-04-30",
+                  "last_date": "2012-03-31"
+                }
               },
-              "DOWN": {
-                "cpilfesl_3m_annualized_change": -0.20563209118796735,
-                "t10yie_1m_change": -1.139194911151481,
-                "t10yie_3m_change": -1.4725087714970717,
-                "dfii10_1m_change": -0.09471821885756877,
-                "dcoilwtico_3m_change": -1.7672665805836891,
-                "gasregw_12wk_change": -1.585596072176468
-              }
-            }
-          },
-          {
-            "fold_id": 4,
-            "test_start": "2012-04-30",
-            "test_end": "2013-03-31",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 3,
-                "fraction": 0.25,
-                "first_date": "2012-05-31",
-                "last_date": "2012-07-31"
-              },
-              "UP": {
-                "n_months": 9,
-                "fraction": 0.75,
-                "first_date": "2012-04-30",
-                "last_date": "2013-03-31"
+              "state_means": {
+                "UP": {
+                  "cpilfesl_3m_annualized_change": 0.04927398694841633,
+                  "t10yie_1m_change": 0.34318420738610184,
+                  "t10yie_3m_change": 0.25643002078831406,
+                  "dfii10_1m_change": -0.005177891407369511,
+                  "dcoilwtico_3m_change": 0.3270122776039737,
+                  "gasregw_12wk_change": 0.387980339206417
+                },
+                "DOWN": {
+                  "cpilfesl_3m_annualized_change": -0.20563209118796735,
+                  "t10yie_1m_change": -1.139194911151481,
+                  "t10yie_3m_change": -1.4725087714970717,
+                  "dfii10_1m_change": -0.09471821885756877,
+                  "dcoilwtico_3m_change": -1.7672665805836891,
+                  "gasregw_12wk_change": -1.585596072176468
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "cpilfesl_3m_annualized_change": -0.021945444072612442,
-                "t10yie_1m_change": 0.33537092082861636,
-                "t10yie_3m_change": 0.31168779905530614,
-                "dfii10_1m_change": 0.02811054445211402,
-                "dcoilwtico_3m_change": 0.3684685916119363,
-                "gasregw_12wk_change": 0.40580314934915773
+            {
+              "fold_id": 4,
+              "test_start": "2012-04-30",
+              "test_end": "2013-03-31",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 3,
+                  "fraction": 0.25,
+                  "first_date": "2012-05-31",
+                  "last_date": "2012-07-31"
+                },
+                "UP": {
+                  "n_months": 9,
+                  "fraction": 0.75,
+                  "first_date": "2012-04-30",
+                  "last_date": "2013-03-31"
+                }
               },
-              "DOWN": {
-                "cpilfesl_3m_annualized_change": -0.03747577271582361,
-                "t10yie_1m_change": -1.0506738135403713,
-                "t10yie_3m_change": -1.4200673308784193,
-                "dfii10_1m_change": -0.17658583211559656,
-                "dcoilwtico_3m_change": -1.5656865415507666,
-                "gasregw_12wk_change": -1.3679524798426057
-              }
-            }
-          },
-          {
-            "fold_id": 5,
-            "test_start": "2013-04-30",
-            "test_end": "2014-03-31",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 2,
-                "fraction": 0.16666666666666666,
-                "first_date": "2013-05-31",
-                "last_date": "2013-06-30"
-              },
-              "UP": {
-                "n_months": 10,
-                "fraction": 0.8333333333333334,
-                "first_date": "2013-04-30",
-                "last_date": "2014-03-31"
+              "state_means": {
+                "UP": {
+                  "cpilfesl_3m_annualized_change": -0.021945444072612442,
+                  "t10yie_1m_change": 0.33537092082861636,
+                  "t10yie_3m_change": 0.31168779905530614,
+                  "dfii10_1m_change": 0.02811054445211402,
+                  "dcoilwtico_3m_change": 0.3684685916119363,
+                  "gasregw_12wk_change": 0.40580314934915773
+                },
+                "DOWN": {
+                  "cpilfesl_3m_annualized_change": -0.03747577271582361,
+                  "t10yie_1m_change": -1.0506738135403713,
+                  "t10yie_3m_change": -1.4200673308784193,
+                  "dfii10_1m_change": -0.17658583211559656,
+                  "dcoilwtico_3m_change": -1.5656865415507666,
+                  "gasregw_12wk_change": -1.3679524798426057
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "cpilfesl_3m_annualized_change": -0.09331697869832306,
-                "t10yie_1m_change": 0.2777389278319826,
-                "t10yie_3m_change": 0.32375912462835565,
-                "dfii10_1m_change": 0.014325234353278822,
-                "dcoilwtico_3m_change": 0.3353078022593573,
-                "gasregw_12wk_change": 0.39400614696451486
+            {
+              "fold_id": 5,
+              "test_start": "2013-04-30",
+              "test_end": "2014-03-31",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 2,
+                  "fraction": 0.16666666666666666,
+                  "first_date": "2013-05-31",
+                  "last_date": "2013-06-30"
+                },
+                "UP": {
+                  "n_months": 10,
+                  "fraction": 0.8333333333333334,
+                  "first_date": "2013-04-30",
+                  "last_date": "2014-03-31"
+                }
               },
-              "DOWN": {
-                "cpilfesl_3m_annualized_change": 0.05885683894664631,
-                "t10yie_1m_change": -0.9456487319399293,
-                "t10yie_3m_change": -1.530256591205071,
-                "dfii10_1m_change": -0.30914388112041746,
-                "dcoilwtico_3m_change": -1.5577849784654543,
-                "gasregw_12wk_change": -1.279117775141021
-              }
-            }
-          },
-          {
-            "fold_id": 6,
-            "test_start": "2014-04-30",
-            "test_end": "2015-03-31",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 6,
-                "fraction": 0.5,
-                "first_date": "2014-09-30",
-                "last_date": "2015-02-28"
-              },
-              "UP": {
-                "n_months": 6,
-                "fraction": 0.5,
-                "first_date": "2014-04-30",
-                "last_date": "2015-03-31"
+              "state_means": {
+                "UP": {
+                  "cpilfesl_3m_annualized_change": -0.09331697869832306,
+                  "t10yie_1m_change": 0.2777389278319826,
+                  "t10yie_3m_change": 0.32375912462835565,
+                  "dfii10_1m_change": 0.014325234353278822,
+                  "dcoilwtico_3m_change": 0.3353078022593573,
+                  "gasregw_12wk_change": 0.39400614696451486
+                },
+                "DOWN": {
+                  "cpilfesl_3m_annualized_change": 0.05885683894664631,
+                  "t10yie_1m_change": -0.9456487319399293,
+                  "t10yie_3m_change": -1.530256591205071,
+                  "dfii10_1m_change": -0.30914388112041746,
+                  "dcoilwtico_3m_change": -1.5577849784654543,
+                  "gasregw_12wk_change": -1.279117775141021
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "cpilfesl_3m_annualized_change": 0.009802583477013682,
-                "t10yie_1m_change": 0.31453739820879884,
-                "t10yie_3m_change": 0.2868881118150784,
-                "dfii10_1m_change": -0.018567230381745847,
-                "dcoilwtico_3m_change": 0.3217667022674059,
-                "gasregw_12wk_change": 0.4787972911098886
+            {
+              "fold_id": 6,
+              "test_start": "2014-04-30",
+              "test_end": "2015-03-31",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 6,
+                  "fraction": 0.5,
+                  "first_date": "2014-09-30",
+                  "last_date": "2015-02-28"
+                },
+                "UP": {
+                  "n_months": 6,
+                  "fraction": 0.5,
+                  "first_date": "2014-04-30",
+                  "last_date": "2015-03-31"
+                }
               },
-              "DOWN": {
-                "cpilfesl_3m_annualized_change": 0.0970850310369577,
-                "t10yie_1m_change": -0.9470397131245906,
-                "t10yie_3m_change": -1.3509070983132834,
-                "dfii10_1m_change": -0.021023656250949513,
-                "dcoilwtico_3m_change": -1.4684968758084793,
-                "gasregw_12wk_change": -1.181520192627536
-              }
-            }
-          },
-          {
-            "fold_id": 7,
-            "test_start": "2015-04-30",
-            "test_end": "2016-03-31",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 8,
-                "fraction": 0.6666666666666666,
-                "first_date": "2015-07-31",
-                "last_date": "2016-02-29"
-              },
-              "UP": {
-                "n_months": 4,
-                "fraction": 0.3333333333333333,
-                "first_date": "2015-04-30",
-                "last_date": "2016-03-31"
+              "state_means": {
+                "UP": {
+                  "cpilfesl_3m_annualized_change": 0.009802583477013682,
+                  "t10yie_1m_change": 0.31453739820879884,
+                  "t10yie_3m_change": 0.2868881118150784,
+                  "dfii10_1m_change": -0.018567230381745847,
+                  "dcoilwtico_3m_change": 0.3217667022674059,
+                  "gasregw_12wk_change": 0.4787972911098886
+                },
+                "DOWN": {
+                  "cpilfesl_3m_annualized_change": 0.0970850310369577,
+                  "t10yie_1m_change": -0.9470397131245906,
+                  "t10yie_3m_change": -1.3509070983132834,
+                  "dfii10_1m_change": -0.021023656250949513,
+                  "dcoilwtico_3m_change": -1.4684968758084793,
+                  "gasregw_12wk_change": -1.181520192627536
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "cpilfesl_3m_annualized_change": 0.059378209398408786,
-                "t10yie_1m_change": 0.28503673080677283,
-                "t10yie_3m_change": 0.33695486994508145,
-                "dfii10_1m_change": -0.019490936984072966,
-                "dcoilwtico_3m_change": 0.34066908079429836,
-                "gasregw_12wk_change": 0.4765968862201411
+            {
+              "fold_id": 7,
+              "test_start": "2015-04-30",
+              "test_end": "2016-03-31",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 8,
+                  "fraction": 0.6666666666666666,
+                  "first_date": "2015-07-31",
+                  "last_date": "2016-02-29"
+                },
+                "UP": {
+                  "n_months": 4,
+                  "fraction": 0.3333333333333333,
+                  "first_date": "2015-04-30",
+                  "last_date": "2016-03-31"
+                }
               },
-              "DOWN": {
-                "cpilfesl_3m_annualized_change": -0.015952438822179817,
-                "t10yie_1m_change": -0.877920058242111,
-                "t10yie_3m_change": -1.4487387358883126,
-                "dfii10_1m_change": -0.0731211228694746,
-                "dcoilwtico_3m_change": -1.484980349445845,
-                "gasregw_12wk_change": -1.2721248270192154
-              }
-            }
-          },
-          {
-            "fold_id": 8,
-            "test_start": "2016-04-30",
-            "test_end": "2017-03-31",
-            "occupancy": {
-              "UP": {
-                "n_months": 12,
-                "fraction": 1.0,
-                "first_date": "2016-04-30",
-                "last_date": "2017-03-31"
+              "state_means": {
+                "UP": {
+                  "cpilfesl_3m_annualized_change": 0.059378209398408786,
+                  "t10yie_1m_change": 0.28503673080677283,
+                  "t10yie_3m_change": 0.33695486994508145,
+                  "dfii10_1m_change": -0.019490936984072966,
+                  "dcoilwtico_3m_change": 0.34066908079429836,
+                  "gasregw_12wk_change": 0.4765968862201411
+                },
+                "DOWN": {
+                  "cpilfesl_3m_annualized_change": -0.015952438822179817,
+                  "t10yie_1m_change": -0.877920058242111,
+                  "t10yie_3m_change": -1.4487387358883126,
+                  "dfii10_1m_change": -0.0731211228694746,
+                  "dcoilwtico_3m_change": -1.484980349445845,
+                  "gasregw_12wk_change": -1.2721248270192154
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "cpilfesl_3m_annualized_change": 0.04891760055927329,
-                "t10yie_1m_change": 0.30188186920044274,
-                "t10yie_3m_change": 0.378714585255679,
-                "dfii10_1m_change": -0.012365110989545442,
-                "dcoilwtico_3m_change": 0.3734191163399998,
-                "gasregw_12wk_change": 0.4554150419905624
+            {
+              "fold_id": 8,
+              "test_start": "2016-04-30",
+              "test_end": "2017-03-31",
+              "occupancy": {
+                "UP": {
+                  "n_months": 12,
+                  "fraction": 1.0,
+                  "first_date": "2016-04-30",
+                  "last_date": "2017-03-31"
+                }
               },
-              "DOWN": {
-                "cpilfesl_3m_annualized_change": 0.002174746700077368,
-                "t10yie_1m_change": -0.7774766827440998,
-                "t10yie_3m_change": -1.2452958026130205,
-                "dfii10_1m_change": -0.06238018891574676,
-                "dcoilwtico_3m_change": -1.3080521598359858,
-                "gasregw_12wk_change": -1.0972819006544081
-              }
-            }
-          },
-          {
-            "fold_id": 9,
-            "test_start": "2017-04-30",
-            "test_end": "2018-03-31",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 1,
-                "fraction": 0.08333333333333333,
-                "first_date": "2017-06-30",
-                "last_date": "2017-06-30"
-              },
-              "UP": {
-                "n_months": 11,
-                "fraction": 0.9166666666666666,
-                "first_date": "2017-04-30",
-                "last_date": "2018-03-31"
+              "state_means": {
+                "UP": {
+                  "cpilfesl_3m_annualized_change": 0.04891760055927329,
+                  "t10yie_1m_change": 0.30188186920044274,
+                  "t10yie_3m_change": 0.378714585255679,
+                  "dfii10_1m_change": -0.012365110989545442,
+                  "dcoilwtico_3m_change": 0.3734191163399998,
+                  "gasregw_12wk_change": 0.4554150419905624
+                },
+                "DOWN": {
+                  "cpilfesl_3m_annualized_change": 0.002174746700077368,
+                  "t10yie_1m_change": -0.7774766827440998,
+                  "t10yie_3m_change": -1.2452958026130205,
+                  "dfii10_1m_change": -0.06238018891574676,
+                  "dcoilwtico_3m_change": -1.3080521598359858,
+                  "gasregw_12wk_change": -1.0972819006544081
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "cpilfesl_3m_annualized_change": 0.02022407079169524,
-                "t10yie_1m_change": 0.2916000746953491,
-                "t10yie_3m_change": 0.3349451095932448,
-                "dfii10_1m_change": 0.0068901267706781046,
-                "dcoilwtico_3m_change": 0.371998033462028,
-                "gasregw_12wk_change": 0.48113307091341945
+            {
+              "fold_id": 9,
+              "test_start": "2017-04-30",
+              "test_end": "2018-03-31",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 1,
+                  "fraction": 0.08333333333333333,
+                  "first_date": "2017-06-30",
+                  "last_date": "2017-06-30"
+                },
+                "UP": {
+                  "n_months": 11,
+                  "fraction": 0.9166666666666666,
+                  "first_date": "2017-04-30",
+                  "last_date": "2018-03-31"
+                }
               },
-              "DOWN": {
-                "cpilfesl_3m_annualized_change": -0.06772276916969247,
-                "t10yie_1m_change": -0.7732456708129163,
-                "t10yie_3m_change": -1.2611020454741977,
-                "dfii10_1m_change": -0.07799127493776999,
-                "dcoilwtico_3m_change": -1.3480023055437533,
-                "gasregw_12wk_change": -1.224035596487299
-              }
-            }
-          },
-          {
-            "fold_id": 10,
-            "test_start": "2018-04-30",
-            "test_end": "2019-03-31",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 3,
-                "fraction": 0.25,
-                "first_date": "2018-11-30",
-                "last_date": "2019-01-31"
-              },
-              "UP": {
-                "n_months": 9,
-                "fraction": 0.75,
-                "first_date": "2018-04-30",
-                "last_date": "2019-03-31"
+              "state_means": {
+                "UP": {
+                  "cpilfesl_3m_annualized_change": 0.02022407079169524,
+                  "t10yie_1m_change": 0.2916000746953491,
+                  "t10yie_3m_change": 0.3349451095932448,
+                  "dfii10_1m_change": 0.0068901267706781046,
+                  "dcoilwtico_3m_change": 0.371998033462028,
+                  "gasregw_12wk_change": 0.48113307091341945
+                },
+                "DOWN": {
+                  "cpilfesl_3m_annualized_change": -0.06772276916969247,
+                  "t10yie_1m_change": -0.7732456708129163,
+                  "t10yie_3m_change": -1.2611020454741977,
+                  "dfii10_1m_change": -0.07799127493776999,
+                  "dcoilwtico_3m_change": -1.3480023055437533,
+                  "gasregw_12wk_change": -1.224035596487299
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "cpilfesl_3m_annualized_change": 0.028071047689282005,
-                "t10yie_1m_change": 0.29095820646583903,
-                "t10yie_3m_change": 0.3182106601728742,
-                "dfii10_1m_change": 0.013529337343093436,
-                "dcoilwtico_3m_change": 0.3671022012708518,
-                "gasregw_12wk_change": 0.48078132812890406
+            {
+              "fold_id": 10,
+              "test_start": "2018-04-30",
+              "test_end": "2019-03-31",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 3,
+                  "fraction": 0.25,
+                  "first_date": "2018-11-30",
+                  "last_date": "2019-01-31"
+                },
+                "UP": {
+                  "n_months": 9,
+                  "fraction": 0.75,
+                  "first_date": "2018-04-30",
+                  "last_date": "2019-03-31"
+                }
               },
-              "DOWN": {
-                "cpilfesl_3m_annualized_change": -0.14823480035895267,
-                "t10yie_1m_change": -0.7543963048516099,
-                "t10yie_3m_change": -1.2868705665011995,
-                "dfii10_1m_change": -0.04757411875988422,
-                "dcoilwtico_3m_change": -1.340799236081116,
-                "gasregw_12wk_change": -1.2443092947883618
-              }
-            }
-          },
-          {
-            "fold_id": 11,
-            "test_start": "2019-04-30",
-            "test_end": "2020-03-31",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 5,
-                "fraction": 0.4166666666666667,
-                "first_date": "2019-08-31",
-                "last_date": "2020-03-31"
-              },
-              "UP": {
-                "n_months": 7,
-                "fraction": 0.5833333333333334,
-                "first_date": "2019-04-30",
-                "last_date": "2020-01-31"
+              "state_means": {
+                "UP": {
+                  "cpilfesl_3m_annualized_change": 0.028071047689282005,
+                  "t10yie_1m_change": 0.29095820646583903,
+                  "t10yie_3m_change": 0.3182106601728742,
+                  "dfii10_1m_change": 0.013529337343093436,
+                  "dcoilwtico_3m_change": 0.3671022012708518,
+                  "gasregw_12wk_change": 0.48078132812890406
+                },
+                "DOWN": {
+                  "cpilfesl_3m_annualized_change": -0.14823480035895267,
+                  "t10yie_1m_change": -0.7543963048516099,
+                  "t10yie_3m_change": -1.2868705665011995,
+                  "dfii10_1m_change": -0.04757411875988422,
+                  "dcoilwtico_3m_change": -1.340799236081116,
+                  "gasregw_12wk_change": -1.2443092947883618
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "cpilfesl_3m_annualized_change": 0.009795940175302104,
-                "t10yie_1m_change": 0.27399130859539933,
-                "t10yie_3m_change": 0.3642906597213312,
-                "dfii10_1m_change": 0.019340361383737962,
-                "dcoilwtico_3m_change": 0.3701319441641013,
-                "gasregw_12wk_change": 0.493859936812666
+            {
+              "fold_id": 11,
+              "test_start": "2019-04-30",
+              "test_end": "2020-03-31",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 5,
+                  "fraction": 0.4166666666666667,
+                  "first_date": "2019-08-31",
+                  "last_date": "2020-03-31"
+                },
+                "UP": {
+                  "n_months": 7,
+                  "fraction": 0.5833333333333334,
+                  "first_date": "2019-04-30",
+                  "last_date": "2020-01-31"
+                }
               },
-              "DOWN": {
-                "cpilfesl_3m_annualized_change": -0.17116294502370513,
-                "t10yie_1m_change": -0.7406007366189742,
-                "t10yie_3m_change": -1.259298538147075,
-                "dfii10_1m_change": -0.06740470909079217,
-                "dcoilwtico_3m_change": -1.3987727142679267,
-                "gasregw_12wk_change": -1.2522509712821541
-              }
-            }
-          },
-          {
-            "fold_id": 12,
-            "test_start": "2020-04-30",
-            "test_end": "2021-03-31",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 2,
-                "fraction": 0.16666666666666666,
-                "first_date": "2020-04-30",
-                "last_date": "2020-05-31"
-              },
-              "UP": {
-                "n_months": 10,
-                "fraction": 0.8333333333333334,
-                "first_date": "2020-06-30",
-                "last_date": "2021-03-31"
+              "state_means": {
+                "UP": {
+                  "cpilfesl_3m_annualized_change": 0.009795940175302104,
+                  "t10yie_1m_change": 0.27399130859539933,
+                  "t10yie_3m_change": 0.3642906597213312,
+                  "dfii10_1m_change": 0.019340361383737962,
+                  "dcoilwtico_3m_change": 0.3701319441641013,
+                  "gasregw_12wk_change": 0.493859936812666
+                },
+                "DOWN": {
+                  "cpilfesl_3m_annualized_change": -0.17116294502370513,
+                  "t10yie_1m_change": -0.7406007366189742,
+                  "t10yie_3m_change": -1.259298538147075,
+                  "dfii10_1m_change": -0.06740470909079217,
+                  "dcoilwtico_3m_change": -1.3987727142679267,
+                  "gasregw_12wk_change": -1.2522509712821541
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "cpilfesl_3m_annualized_change": -0.015752535920768623,
-                "t10yie_1m_change": 0.28138138545993535,
-                "t10yie_3m_change": 0.38388101359957894,
-                "dfii10_1m_change": 0.037727222016145534,
-                "dcoilwtico_3m_change": 0.4079619102725246,
-                "gasregw_12wk_change": 0.554280673195762
+            {
+              "fold_id": 12,
+              "test_start": "2020-04-30",
+              "test_end": "2021-03-31",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 2,
+                  "fraction": 0.16666666666666666,
+                  "first_date": "2020-04-30",
+                  "last_date": "2020-05-31"
+                },
+                "UP": {
+                  "n_months": 10,
+                  "fraction": 0.8333333333333334,
+                  "first_date": "2020-06-30",
+                  "last_date": "2021-03-31"
+                }
               },
-              "DOWN": {
-                "cpilfesl_3m_annualized_change": -0.07918634589935172,
-                "t10yie_1m_change": -0.7612128842510377,
-                "t10yie_3m_change": -1.1857672832959716,
-                "dfii10_1m_change": -0.07050764287237687,
-                "dcoilwtico_3m_change": -1.2954589820929694,
-                "gasregw_12wk_change": -1.1218121161306855
-              }
-            }
-          },
-          {
-            "fold_id": 13,
-            "test_start": "2021-04-30",
-            "test_end": "2022-03-31",
-            "occupancy": {
-              "UP": {
-                "n_months": 12,
-                "fraction": 1.0,
-                "first_date": "2021-04-30",
-                "last_date": "2022-03-31"
+              "state_means": {
+                "UP": {
+                  "cpilfesl_3m_annualized_change": -0.015752535920768623,
+                  "t10yie_1m_change": 0.28138138545993535,
+                  "t10yie_3m_change": 0.38388101359957894,
+                  "dfii10_1m_change": 0.037727222016145534,
+                  "dcoilwtico_3m_change": 0.4079619102725246,
+                  "gasregw_12wk_change": 0.554280673195762
+                },
+                "DOWN": {
+                  "cpilfesl_3m_annualized_change": -0.07918634589935172,
+                  "t10yie_1m_change": -0.7612128842510377,
+                  "t10yie_3m_change": -1.1857672832959716,
+                  "dfii10_1m_change": -0.07050764287237687,
+                  "dcoilwtico_3m_change": -1.2954589820929694,
+                  "gasregw_12wk_change": -1.1218121161306855
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "cpilfesl_3m_annualized_change": -0.015003799057208654,
-                "t10yie_1m_change": 0.2518620612631156,
-                "t10yie_3m_change": 0.3947264472845322,
-                "dfii10_1m_change": 0.06443735929129646,
-                "dcoilwtico_3m_change": 0.43082997756197233,
-                "gasregw_12wk_change": 0.5601092895590817
+            {
+              "fold_id": 13,
+              "test_start": "2021-04-30",
+              "test_end": "2022-03-31",
+              "occupancy": {
+                "UP": {
+                  "n_months": 12,
+                  "fraction": 1.0,
+                  "first_date": "2021-04-30",
+                  "last_date": "2022-03-31"
+                }
               },
-              "DOWN": {
-                "cpilfesl_3m_annualized_change": -0.11824711988452043,
-                "t10yie_1m_change": -0.7659208461080624,
-                "t10yie_3m_change": -1.1846443866434115,
-                "dfii10_1m_change": -0.061435634954876465,
-                "dcoilwtico_3m_change": -1.2814472262865135,
-                "gasregw_12wk_change": -1.1442762346039692
-              }
-            }
-          },
-          {
-            "fold_id": 14,
-            "test_start": "2022-04-30",
-            "test_end": "2023-03-31",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 8,
-                "fraction": 0.6666666666666666,
-                "first_date": "2022-06-30",
-                "last_date": "2023-01-31"
-              },
-              "UP": {
-                "n_months": 4,
-                "fraction": 0.3333333333333333,
-                "first_date": "2022-04-30",
-                "last_date": "2023-03-31"
+              "state_means": {
+                "UP": {
+                  "cpilfesl_3m_annualized_change": -0.015003799057208654,
+                  "t10yie_1m_change": 0.2518620612631156,
+                  "t10yie_3m_change": 0.3947264472845322,
+                  "dfii10_1m_change": 0.06443735929129646,
+                  "dcoilwtico_3m_change": 0.43082997756197233,
+                  "gasregw_12wk_change": 0.5601092895590817
+                },
+                "DOWN": {
+                  "cpilfesl_3m_annualized_change": -0.11824711988452043,
+                  "t10yie_1m_change": -0.7659208461080624,
+                  "t10yie_3m_change": -1.1846443866434115,
+                  "dfii10_1m_change": -0.061435634954876465,
+                  "dcoilwtico_3m_change": -1.2814472262865135,
+                  "gasregw_12wk_change": -1.1442762346039692
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "cpilfesl_3m_annualized_change": 0.13929081153164177,
-                "t10yie_1m_change": 0.2647238411642822,
-                "t10yie_3m_change": 0.3907053393504831,
-                "dfii10_1m_change": 0.07186590640232746,
-                "dcoilwtico_3m_change": 0.4521827881613512,
-                "gasregw_12wk_change": 0.5539123717878772
+            {
+              "fold_id": 14,
+              "test_start": "2022-04-30",
+              "test_end": "2023-03-31",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 8,
+                  "fraction": 0.6666666666666666,
+                  "first_date": "2022-06-30",
+                  "last_date": "2023-01-31"
+                },
+                "UP": {
+                  "n_months": 4,
+                  "fraction": 0.3333333333333333,
+                  "first_date": "2022-04-30",
+                  "last_date": "2023-03-31"
+                }
               },
-              "DOWN": {
-                "cpilfesl_3m_annualized_change": -0.1642081786964598,
-                "t10yie_1m_change": -0.7473107366583657,
-                "t10yie_3m_change": -1.2527241735127799,
-                "dfii10_1m_change": -0.05459312805955816,
-                "dcoilwtico_3m_change": -1.2561497282669463,
-                "gasregw_12wk_change": -1.1729381886371926
-              }
-            }
-          },
-          {
-            "fold_id": 15,
-            "test_start": "2023-04-30",
-            "test_end": "2024-03-31",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 5,
-                "fraction": 0.4166666666666667,
-                "first_date": "2023-05-31",
-                "last_date": "2024-01-31"
-              },
-              "UP": {
-                "n_months": 7,
-                "fraction": 0.5833333333333334,
-                "first_date": "2023-04-30",
-                "last_date": "2024-03-31"
-              }
-            },
-            "state_means": {
-              "UP": {
-                "cpilfesl_3m_annualized_change": 0.1353301279938483,
-                "t10yie_1m_change": 0.23961894886234875,
-                "t10yie_3m_change": 0.42747805035710673,
-                "dfii10_1m_change": 0.08683179905327593,
-                "dcoilwtico_3m_change": 0.45846768472192334,
-                "gasregw_12wk_change": 0.5465407650254782
-              },
-              "DOWN": {
-                "cpilfesl_3m_annualized_change": 0.15251532809547025,
-                "t10yie_1m_change": -0.713940612928788,
-                "t10yie_3m_change": -1.1409903994428257,
-                "dfii10_1m_change": 0.018208517609987984,
-                "dcoilwtico_3m_change": -1.1970767579956347,
-                "gasregw_12wk_change": -1.1079345974355146
-              }
-            }
-          },
-          {
-            "fold_id": 16,
-            "test_start": "2024-04-30",
-            "test_end": "2025-03-31",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 5,
-                "fraction": 0.4166666666666667,
-                "first_date": "2024-07-31",
-                "last_date": "2024-11-30"
-              },
-              "UP": {
-                "n_months": 7,
-                "fraction": 0.5833333333333334,
-                "first_date": "2024-04-30",
-                "last_date": "2025-03-31"
+              "state_means": {
+                "UP": {
+                  "cpilfesl_3m_annualized_change": 0.13929081153164177,
+                  "t10yie_1m_change": 0.2647238411642822,
+                  "t10yie_3m_change": 0.3907053393504831,
+                  "dfii10_1m_change": 0.07186590640232746,
+                  "dcoilwtico_3m_change": 0.4521827881613512,
+                  "gasregw_12wk_change": 0.5539123717878772
+                },
+                "DOWN": {
+                  "cpilfesl_3m_annualized_change": -0.1642081786964598,
+                  "t10yie_1m_change": -0.7473107366583657,
+                  "t10yie_3m_change": -1.2527241735127799,
+                  "dfii10_1m_change": -0.05459312805955816,
+                  "dcoilwtico_3m_change": -1.2561497282669463,
+                  "gasregw_12wk_change": -1.1729381886371926
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "cpilfesl_3m_annualized_change": 0.1268030470553581,
-                "t10yie_1m_change": 0.2527335351441923,
-                "t10yie_3m_change": 0.4406126287649782,
-                "dfii10_1m_change": 0.07435257076902983,
-                "dcoilwtico_3m_change": 0.4953303129060224,
-                "gasregw_12wk_change": 0.5392369463091676
+            {
+              "fold_id": 15,
+              "test_start": "2023-04-30",
+              "test_end": "2024-03-31",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 5,
+                  "fraction": 0.4166666666666667,
+                  "first_date": "2023-05-31",
+                  "last_date": "2024-01-31"
+                },
+                "UP": {
+                  "n_months": 7,
+                  "fraction": 0.5833333333333334,
+                  "first_date": "2023-04-30",
+                  "last_date": "2024-03-31"
+                }
               },
-              "DOWN": {
-                "cpilfesl_3m_annualized_change": 0.24039659428776075,
-                "t10yie_1m_change": -0.6763766385828394,
-                "t10yie_3m_change": -1.0714312605578011,
-                "dfii10_1m_change": -0.0572825515673141,
-                "dcoilwtico_3m_change": -1.1386955139705106,
-                "gasregw_12wk_change": -1.055464982016165
-              }
-            }
-          },
-          {
-            "fold_id": 17,
-            "test_start": "2025-04-30",
-            "test_end": "2026-03-31",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 6,
-                "fraction": 0.5,
-                "first_date": "2025-04-30",
-                "last_date": "2025-12-31"
-              },
-              "UP": {
-                "n_months": 6,
-                "fraction": 0.5,
-                "first_date": "2025-07-31",
-                "last_date": "2026-03-31"
-              }
-            },
-            "state_means": {
-              "UP": {
-                "cpilfesl_3m_annualized_change": 0.19720385274581728,
-                "t10yie_1m_change": 0.2666832286495646,
-                "t10yie_3m_change": 0.466545523901384,
-                "dfii10_1m_change": 0.10795108677384238,
-                "dcoilwtico_3m_change": 0.5379252315980204,
-                "gasregw_12wk_change": 0.5657127324001057
-              },
-              "DOWN": {
-                "cpilfesl_3m_annualized_change": 0.215739850426932,
-                "t10yie_1m_change": -0.6653950680252936,
-                "t10yie_3m_change": -1.1264737346708928,
-                "dfii10_1m_change": -0.038484671284693975,
-                "dcoilwtico_3m_change": -1.1234627430947481,
-                "gasregw_12wk_change": -0.9978814320379611
-              }
-            }
-          },
-          {
-            "fold_id": 18,
-            "test_start": "2026-04-30",
-            "test_end": "2026-10-31",
-            "occupancy": {
-              "DOWN": {
-                "n_months": 3,
-                "fraction": 0.42857142857142855,
-                "first_date": "2026-06-30",
-                "last_date": "2026-08-31"
-              },
-              "UP": {
-                "n_months": 4,
-                "fraction": 0.5714285714285714,
-                "first_date": "2026-04-30",
-                "last_date": "2026-10-31"
+              "state_means": {
+                "UP": {
+                  "cpilfesl_3m_annualized_change": 0.1353301279938483,
+                  "t10yie_1m_change": 0.23961894886234875,
+                  "t10yie_3m_change": 0.42747805035710673,
+                  "dfii10_1m_change": 0.08683179905327593,
+                  "dcoilwtico_3m_change": 0.45846768472192334,
+                  "gasregw_12wk_change": 0.5465407650254782
+                },
+                "DOWN": {
+                  "cpilfesl_3m_annualized_change": 0.15251532809547025,
+                  "t10yie_1m_change": -0.713940612928788,
+                  "t10yie_3m_change": -1.1409903994428257,
+                  "dfii10_1m_change": 0.018208517609987984,
+                  "dcoilwtico_3m_change": -1.1970767579956347,
+                  "gasregw_12wk_change": -1.1079345974355146
+                }
               }
             },
-            "state_means": {
-              "UP": {
-                "cpilfesl_3m_annualized_change": 0.18064279102423297,
-                "t10yie_1m_change": 0.28329598819884283,
-                "t10yie_3m_change": 0.5057782480749314,
-                "dfii10_1m_change": 0.10600468364443276,
-                "dcoilwtico_3m_change": 0.5252207049626775,
-                "gasregw_12wk_change": 0.6054850711823748
+            {
+              "fold_id": 16,
+              "test_start": "2024-04-30",
+              "test_end": "2025-03-31",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 5,
+                  "fraction": 0.4166666666666667,
+                  "first_date": "2024-07-31",
+                  "last_date": "2024-11-30"
+                },
+                "UP": {
+                  "n_months": 7,
+                  "fraction": 0.5833333333333334,
+                  "first_date": "2024-04-30",
+                  "last_date": "2025-03-31"
+                }
               },
-              "DOWN": {
-                "cpilfesl_3m_annualized_change": 0.23504269915736378,
-                "t10yie_1m_change": -0.6706233360181909,
-                "t10yie_3m_change": -1.0921664652527838,
-                "dfii10_1m_change": -0.017954199008531464,
-                "dcoilwtico_3m_change": -1.0287645116148922,
-                "gasregw_12wk_change": -0.9446870652653727
+              "state_means": {
+                "UP": {
+                  "cpilfesl_3m_annualized_change": 0.1268030470553581,
+                  "t10yie_1m_change": 0.2527335351441923,
+                  "t10yie_3m_change": 0.4406126287649782,
+                  "dfii10_1m_change": 0.07435257076902983,
+                  "dcoilwtico_3m_change": 0.4953303129060224,
+                  "gasregw_12wk_change": 0.5392369463091676
+                },
+                "DOWN": {
+                  "cpilfesl_3m_annualized_change": 0.24039659428776075,
+                  "t10yie_1m_change": -0.6763766385828394,
+                  "t10yie_3m_change": -1.0714312605578011,
+                  "dfii10_1m_change": -0.0572825515673141,
+                  "dcoilwtico_3m_change": -1.1386955139705106,
+                  "gasregw_12wk_change": -1.055464982016165
+                }
+              }
+            },
+            {
+              "fold_id": 17,
+              "test_start": "2025-04-30",
+              "test_end": "2026-03-31",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 6,
+                  "fraction": 0.5,
+                  "first_date": "2025-04-30",
+                  "last_date": "2025-12-31"
+                },
+                "UP": {
+                  "n_months": 6,
+                  "fraction": 0.5,
+                  "first_date": "2025-07-31",
+                  "last_date": "2026-03-31"
+                }
+              },
+              "state_means": {
+                "UP": {
+                  "cpilfesl_3m_annualized_change": 0.19720385274581728,
+                  "t10yie_1m_change": 0.2666832286495646,
+                  "t10yie_3m_change": 0.466545523901384,
+                  "dfii10_1m_change": 0.10795108677384238,
+                  "dcoilwtico_3m_change": 0.5379252315980204,
+                  "gasregw_12wk_change": 0.5657127324001057
+                },
+                "DOWN": {
+                  "cpilfesl_3m_annualized_change": 0.215739850426932,
+                  "t10yie_1m_change": -0.6653950680252936,
+                  "t10yie_3m_change": -1.1264737346708928,
+                  "dfii10_1m_change": -0.038484671284693975,
+                  "dcoilwtico_3m_change": -1.1234627430947481,
+                  "gasregw_12wk_change": -0.9978814320379611
+                }
+              }
+            },
+            {
+              "fold_id": 18,
+              "test_start": "2026-04-30",
+              "test_end": "2026-11-30",
+              "occupancy": {
+                "DOWN": {
+                  "n_months": 4,
+                  "fraction": 0.5,
+                  "first_date": "2026-06-30",
+                  "last_date": "2026-11-30"
+                },
+                "UP": {
+                  "n_months": 4,
+                  "fraction": 0.5,
+                  "first_date": "2026-04-30",
+                  "last_date": "2026-10-31"
+                }
+              },
+              "state_means": {
+                "UP": {
+                  "cpilfesl_3m_annualized_change": 0.18064279102423297,
+                  "t10yie_1m_change": 0.28329598819884283,
+                  "t10yie_3m_change": 0.5057782480749314,
+                  "dfii10_1m_change": 0.10600468364443276,
+                  "dcoilwtico_3m_change": 0.5252207049626775,
+                  "gasregw_12wk_change": 0.6054850711823748
+                },
+                "DOWN": {
+                  "cpilfesl_3m_annualized_change": 0.23504269915736378,
+                  "t10yie_1m_change": -0.6706233360181909,
+                  "t10yie_3m_change": -1.0921664652527838,
+                  "dfii10_1m_change": -0.017954199008531464,
+                  "dcoilwtico_3m_change": -1.0287645116148922,
+                  "gasregw_12wk_change": -0.9446870652653727
+                }
               }
             }
-          }
-        ]
+          ]
+        }
       },
       "splits": {
         "dev": {
           "climatology": {
-            "n_months": 105,
-            "log_loss": 0.6959877200527076,
-            "brier": 0.2513975399686316,
-            "skill_vs_climatology": 0.0,
-            "skill_vs_climatology_ci_low": 0.0,
-            "skill_vs_climatology_ci_high": 0.0,
-            "auc": 0.4291180758017493,
-            "accuracy": 0.5333333333333333,
-            "expected_calibration_error": 0.007875259626126674,
-            "calibration_table": [
+            "n_months_fred": 105,
+            "log_loss_fred": 0.6959877200527076,
+            "brier_fred": 0.2513975399686316,
+            "skill_vs_climatology_fred": 0.0,
+            "skill_vs_climatology_ci_low_fred": 0.0,
+            "skill_vs_climatology_ci_high_fred": 0.0,
+            "auc_fred": 0.4291180758017493,
+            "accuracy_fred": 0.5333333333333333,
+            "expected_calibration_error_fred": 0.007875259626126674,
+            "calibration_table_fred": [
               {
                 "bin": "(0.5, 0.6]",
                 "n": 105,
@@ -1736,20 +2315,45 @@
                 "mean_y": 0.5333333333333333
               }
             ],
-            "flip_rate_per_year": 0.0,
-            "mean_regime_duration_months": 105.0
+            "flip_rate_per_year_fred": 0.0,
+            "mean_regime_duration_months_fred": 105.0,
+            "n_months_stock_indices": 105,
+            "log_loss_stock_indices": 0.6927227844249841,
+            "brier_stock_indices": 0.24981214102413796,
+            "skill_vs_climatology_stock_indices": 0.0,
+            "skill_vs_climatology_ci_low_stock_indices": 0.0,
+            "skill_vs_climatology_ci_high_stock_indices": 0.0,
+            "auc_stock_indices": 0.6188316400580551,
+            "accuracy_stock_indices": 0.5047619047619047,
+            "expected_calibration_error_stock_indices": 0.06017580243251478,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 104,
+                "mean_p": 0.556938787101814,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 1,
+                "mean_p": 0.6031746031746031,
+                "mean_y": 1.0
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 0.0,
+            "mean_regime_duration_months_stock_indices": 105.0
           },
           "persistence": {
-            "n_months": 105,
-            "log_loss": 0.4917059759096225,
-            "brier": 0.15500029927037923,
-            "skill_vs_climatology": 0.2935134317134427,
-            "skill_vs_climatology_ci_low": 0.15645312951620513,
-            "skill_vs_climatology_ci_high": 0.4012096032739246,
-            "auc": 0.7561953352769679,
-            "accuracy": 0.819047619047619,
-            "expected_calibration_error": 0.065811364979035,
-            "calibration_table": [
+            "n_months_fred": 105,
+            "log_loss_fred": 0.4917059759096225,
+            "brier_fred": 0.15500029927037923,
+            "skill_vs_climatology_fred": 0.2935134317134427,
+            "skill_vs_climatology_ci_low_fred": 0.15645312951620513,
+            "skill_vs_climatology_ci_high_fred": 0.4012096032739246,
+            "auc_fred": 0.7561953352769679,
+            "accuracy_fred": 0.819047619047619,
+            "expected_calibration_error_fred": 0.065811364979035,
+            "calibration_table_fred": [
               {
                 "bin": "(0.2, 0.3]",
                 "n": 43,
@@ -1775,20 +2379,51 @@
                 "mean_y": 0.7142857142857143
               }
             ],
-            "flip_rate_per_year": 2.1714285714285713,
-            "mean_regime_duration_months": 5.25
+            "flip_rate_per_year_fred": 2.1714285714285713,
+            "mean_regime_duration_months_fred": 5.25,
+            "n_months_stock_indices": 105,
+            "log_loss_stock_indices": 0.7398804421451959,
+            "brier_stock_indices": 0.2728968902489493,
+            "skill_vs_climatology_stock_indices": -0.06807579998881708,
+            "skill_vs_climatology_ci_low_stock_indices": -0.08200662733769461,
+            "skill_vs_climatology_ci_high_stock_indices": -0.05245634360635082,
+            "auc_stock_indices": 0.14332365747460085,
+            "accuracy_stock_indices": 0.5047619047619047,
+            "expected_calibration_error_stock_indices": 0.0679341895468143,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(0.4, 0.5]",
+                "n": 1,
+                "mean_p": 0.5,
+                "mean_y": 1.0
+              },
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 97,
+                "mean_p": 0.5593581205149376,
+                "mean_y": 0.5360824742268041
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 7,
+                "mean_p": 0.6250503160666501,
+                "mean_y": 0.0
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 0.0,
+            "mean_regime_duration_months_stock_indices": 105.0
           },
           "rule": {
-            "n_months": 105,
-            "log_loss": 0.5269644096538753,
-            "brier": 0.17775418596619996,
-            "skill_vs_climatology": 0.24285386872347703,
-            "skill_vs_climatology_ci_low": 0.1340975171250518,
-            "skill_vs_climatology_ci_high": 0.3564887169353322,
-            "auc": 0.8316326530612245,
-            "accuracy": 0.7047619047619048,
-            "expected_calibration_error": 0.10796539148615586,
-            "calibration_table": [
+            "n_months_fred": 105,
+            "log_loss_fred": 0.5269644096538753,
+            "brier_fred": 0.17775418596619996,
+            "skill_vs_climatology_fred": 0.24285386872347703,
+            "skill_vs_climatology_ci_low_fred": 0.1340975171250518,
+            "skill_vs_climatology_ci_high_fred": 0.3564887169353322,
+            "auc_fred": 0.8316326530612245,
+            "accuracy_fred": 0.7047619047619048,
+            "expected_calibration_error_fred": 0.10796539148615586,
+            "calibration_table_fred": [
               {
                 "bin": "(-0.001, 0.1]",
                 "n": 5,
@@ -1850,20 +2485,93 @@
                 "mean_y": 1.0
               }
             ],
-            "flip_rate_per_year": 4.457142857142857,
-            "mean_regime_duration_months": 2.625
+            "flip_rate_per_year_fred": 4.457142857142857,
+            "mean_regime_duration_months_fred": 2.625,
+            "n_months_stock_indices": 105,
+            "log_loss_stock_indices": 0.5978340527878334,
+            "brier_stock_indices": 0.20567275278131,
+            "skill_vs_climatology_stock_indices": 0.13697937150416672,
+            "skill_vs_climatology_ci_low_stock_indices": 0.007517440563194292,
+            "skill_vs_climatology_ci_high_stock_indices": 0.26653469124223644,
+            "auc_stock_indices": 0.751088534107402,
+            "accuracy_stock_indices": 0.6952380952380952,
+            "expected_calibration_error_stock_indices": 0.07418458247968364,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(-0.001, 0.1]",
+                "n": 5,
+                "mean_p": 0.027492208801176442,
+                "mean_y": 0.0
+              },
+              {
+                "bin": "(0.1, 0.2]",
+                "n": 9,
+                "mean_p": 0.15080234841271614,
+                "mean_y": 0.2222222222222222
+              },
+              {
+                "bin": "(0.2, 0.3]",
+                "n": 10,
+                "mean_p": 0.2543500782901339,
+                "mean_y": 0.3
+              },
+              {
+                "bin": "(0.3, 0.4]",
+                "n": 19,
+                "mean_p": 0.35016777880537303,
+                "mean_y": 0.3684210526315789
+              },
+              {
+                "bin": "(0.4, 0.5]",
+                "n": 13,
+                "mean_p": 0.46146364476377794,
+                "mean_y": 0.46153846153846156
+              },
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 16,
+                "mean_p": 0.5526980330079063,
+                "mean_y": 0.6875
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 21,
+                "mean_p": 0.638623359118868,
+                "mean_y": 0.7142857142857143
+              },
+              {
+                "bin": "(0.7, 0.8]",
+                "n": 5,
+                "mean_p": 0.7533331917770751,
+                "mean_y": 0.6
+              },
+              {
+                "bin": "(0.8, 0.9]",
+                "n": 5,
+                "mean_p": 0.8336226323890756,
+                "mean_y": 1.0
+              },
+              {
+                "bin": "(0.9, 1.0]",
+                "n": 2,
+                "mean_p": 0.9302817434453085,
+                "mean_y": 0.5
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 4.457142857142857,
+            "mean_regime_duration_months_stock_indices": 2.625
           },
           "logistic": {
-            "n_months": 105,
-            "log_loss": 0.5222308121092767,
-            "brier": 0.1766999998951157,
-            "skill_vs_climatology": 0.24965513461972033,
-            "skill_vs_climatology_ci_low": 0.06951308292925241,
-            "skill_vs_climatology_ci_high": 0.3945529037649881,
-            "auc": 0.8210641399416909,
-            "accuracy": 0.7333333333333333,
-            "expected_calibration_error": 0.12772938957101107,
-            "calibration_table": [
+            "n_months_fred": 105,
+            "log_loss_fred": 0.5222308121092767,
+            "brier_fred": 0.1766999998951157,
+            "skill_vs_climatology_fred": 0.24965513461972033,
+            "skill_vs_climatology_ci_low_fred": 0.06951308292925241,
+            "skill_vs_climatology_ci_high_fred": 0.3945529037649881,
+            "auc_fred": 0.8210641399416909,
+            "accuracy_fred": 0.7333333333333333,
+            "expected_calibration_error_fred": 0.12772938957101107,
+            "calibration_table_fred": [
               {
                 "bin": "(-0.001, 0.1]",
                 "n": 12,
@@ -1925,20 +2633,93 @@
                 "mean_y": 0.9
               }
             ],
-            "flip_rate_per_year": 3.3142857142857145,
-            "mean_regime_duration_months": 3.5
+            "flip_rate_per_year_fred": 3.3142857142857145,
+            "mean_regime_duration_months_fred": 3.5,
+            "n_months_stock_indices": 105,
+            "log_loss_stock_indices": 0.49853441093297834,
+            "brier_stock_indices": 0.16155609521684536,
+            "skill_vs_climatology_stock_indices": 0.28032623995931916,
+            "skill_vs_climatology_ci_low_stock_indices": 0.10760572707990781,
+            "skill_vs_climatology_ci_high_stock_indices": 0.4077157115244518,
+            "auc_stock_indices": 0.8494194484760523,
+            "accuracy_stock_indices": 0.7619047619047619,
+            "expected_calibration_error_stock_indices": 0.08462770634461406,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(-0.001, 0.1]",
+                "n": 8,
+                "mean_p": 0.04540658158797462,
+                "mean_y": 0.125
+              },
+              {
+                "bin": "(0.1, 0.2]",
+                "n": 8,
+                "mean_p": 0.1476326965292002,
+                "mean_y": 0.125
+              },
+              {
+                "bin": "(0.2, 0.3]",
+                "n": 9,
+                "mean_p": 0.21950695286315586,
+                "mean_y": 0.2222222222222222
+              },
+              {
+                "bin": "(0.3, 0.4]",
+                "n": 6,
+                "mean_p": 0.35394410756152556,
+                "mean_y": 0.16666666666666666
+              },
+              {
+                "bin": "(0.4, 0.5]",
+                "n": 14,
+                "mean_p": 0.444989360887453,
+                "mean_y": 0.2857142857142857
+              },
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 8,
+                "mean_p": 0.5310378506915259,
+                "mean_y": 0.25
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 8,
+                "mean_p": 0.6556546082394077,
+                "mean_y": 0.625
+              },
+              {
+                "bin": "(0.7, 0.8]",
+                "n": 16,
+                "mean_p": 0.7433898956764412,
+                "mean_y": 0.8125
+              },
+              {
+                "bin": "(0.8, 0.9]",
+                "n": 16,
+                "mean_p": 0.8603399212992183,
+                "mean_y": 0.8125
+              },
+              {
+                "bin": "(0.9, 1.0]",
+                "n": 12,
+                "mean_p": 0.9437839202681397,
+                "mean_y": 0.9166666666666666
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 4.3428571428571425,
+            "mean_regime_duration_months_stock_indices": 2.6923076923076925
           },
           "hmm_current": {
-            "n_months": 105,
-            "log_loss": 1.1702262394864704,
-            "brier": 0.20488904858312873,
-            "skill_vs_climatology": -0.6813892052547255,
-            "skill_vs_climatology_ci_low": -1.745121414705768,
-            "skill_vs_climatology_ci_high": 0.2230161281840569,
-            "auc": 0.8531341107871719,
-            "accuracy": 0.7619047619047619,
-            "expected_calibration_error": 0.20257043177978112,
-            "calibration_table": [
+            "n_months_fred": 105,
+            "log_loss_fred": 1.1702262394864704,
+            "brier_fred": 0.20488904858312873,
+            "skill_vs_climatology_fred": -0.6813892052547255,
+            "skill_vs_climatology_ci_low_fred": -1.745121414705768,
+            "skill_vs_climatology_ci_high_fred": 0.2230161281840569,
+            "auc_fred": 0.8531341107871719,
+            "accuracy_fred": 0.7619047619047619,
+            "expected_calibration_error_fred": 0.20257043177978112,
+            "calibration_table_fred": [
               {
                 "bin": "(-0.001, 0.1]",
                 "n": 26,
@@ -1994,22 +2775,89 @@
                 "mean_y": 0.765625
               }
             ],
-            "flip_rate_per_year": 1.6,
-            "mean_regime_duration_months": 7.0
+            "flip_rate_per_year_fred": 1.6,
+            "mean_regime_duration_months_fred": 7.0,
+            "n_months_stock_indices": 105,
+            "log_loss_stock_indices": 1.7770973959372423,
+            "brier_stock_indices": 0.3004305883635836,
+            "skill_vs_climatology_stock_indices": -1.5653803164744704,
+            "skill_vs_climatology_ci_low_stock_indices": -2.461495615244637,
+            "skill_vs_climatology_ci_high_stock_indices": -0.8994456786944428,
+            "auc_stock_indices": 0.7485486211901307,
+            "accuracy_stock_indices": 0.6571428571428571,
+            "expected_calibration_error_stock_indices": 0.29585549489572266,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(-0.001, 0.1]",
+                "n": 26,
+                "mean_p": 0.012887313279123343,
+                "mean_y": 0.19230769230769232
+              },
+              {
+                "bin": "(0.1, 0.2]",
+                "n": 2,
+                "mean_p": 0.16820876189662504,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.2, 0.3]",
+                "n": 1,
+                "mean_p": 0.2661166626198197,
+                "mean_y": 1.0
+              },
+              {
+                "bin": "(0.3, 0.4]",
+                "n": 3,
+                "mean_p": 0.3525577637312627,
+                "mean_y": 0.3333333333333333
+              },
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 2,
+                "mean_p": 0.5226877197430426,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 1,
+                "mean_p": 0.6678433748682162,
+                "mean_y": 0.0
+              },
+              {
+                "bin": "(0.7, 0.8]",
+                "n": 4,
+                "mean_p": 0.7425711123481341,
+                "mean_y": 0.25
+              },
+              {
+                "bin": "(0.8, 0.9]",
+                "n": 2,
+                "mean_p": 0.8495514128908819,
+                "mean_y": 0.0
+              },
+              {
+                "bin": "(0.9, 1.0]",
+                "n": 64,
+                "mean_p": 0.9931586236718557,
+                "mean_y": 0.671875
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 1.6,
+            "mean_regime_duration_months_stock_indices": 7.0
           }
         },
         "holdout": {
           "climatology": {
-            "n_months": 116,
-            "log_loss": 0.691741184636011,
-            "brier": 0.24928867193095272,
-            "skill_vs_climatology": 0.0,
-            "skill_vs_climatology_ci_low": 0.0,
-            "skill_vs_climatology_ci_high": 0.0,
-            "auc": 0.43680742737346506,
-            "accuracy": 0.5431034482758621,
-            "expected_calibration_error": 0.0037089386474726815,
-            "calibration_table": [
+            "n_months_fred": 116,
+            "log_loss_fred": 0.691741184636011,
+            "brier_fred": 0.24928867193095272,
+            "skill_vs_climatology_fred": 0.0,
+            "skill_vs_climatology_ci_low_fred": 0.0,
+            "skill_vs_climatology_ci_high_fred": 0.0,
+            "auc_fred": 0.43680742737346506,
+            "accuracy_fred": 0.5431034482758621,
+            "expected_calibration_error_fred": 0.0037089386474726815,
+            "calibration_table_fred": [
               {
                 "bin": "(0.5, 0.6]",
                 "n": 116,
@@ -2017,20 +2865,39 @@
                 "mean_y": 0.5431034482758621
               }
             ],
-            "flip_rate_per_year": 0.0,
-            "mean_regime_duration_months": 116.0
+            "flip_rate_per_year_fred": 0.0,
+            "mean_regime_duration_months_fred": 116.0,
+            "n_months_stock_indices": 119,
+            "log_loss_stock_indices": 0.6806427384188504,
+            "brier_stock_indices": 0.24376614017093431,
+            "skill_vs_climatology_stock_indices": 0.0,
+            "skill_vs_climatology_ci_low_stock_indices": 0.0,
+            "skill_vs_climatology_ci_high_stock_indices": 0.0,
+            "auc_stock_indices": 0.6098550724637681,
+            "accuracy_stock_indices": 0.5798319327731093,
+            "expected_calibration_error_stock_indices": 0.03983296436957917,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 119,
+                "mean_p": 0.5399989684035301,
+                "mean_y": 0.5798319327731093
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 0.0,
+            "mean_regime_duration_months_stock_indices": 119.0
           },
           "persistence": {
-            "n_months": 116,
-            "log_loss": 0.490726832405309,
-            "brier": 0.15534105565014347,
-            "skill_vs_climatology": 0.29059185240860597,
-            "skill_vs_climatology_ci_low": 0.1886054023191104,
-            "skill_vs_climatology_ci_high": 0.4092830988918628,
-            "auc": 0.7484276729559749,
-            "accuracy": 0.8103448275862069,
-            "expected_calibration_error": 0.014992443825171188,
-            "calibration_table": [
+            "n_months_fred": 116,
+            "log_loss_fred": 0.490726832405309,
+            "brier_fred": 0.15534105565014347,
+            "skill_vs_climatology_fred": 0.29059185240860597,
+            "skill_vs_climatology_ci_low_fred": 0.1886054023191104,
+            "skill_vs_climatology_ci_high_fred": 0.4092830988918628,
+            "auc_fred": 0.7484276729559749,
+            "accuracy_fred": 0.8103448275862069,
+            "expected_calibration_error_fred": 0.014992443825171188,
+            "calibration_table_fred": [
               {
                 "bin": "(0.2, 0.3]",
                 "n": 53,
@@ -2050,20 +2917,39 @@
                 "mean_y": 0.8166666666666667
               }
             ],
-            "flip_rate_per_year": 2.1724137931034484,
-            "mean_regime_duration_months": 5.2727272727272725
+            "flip_rate_per_year_fred": 2.1724137931034484,
+            "mean_regime_duration_months_fred": 5.2727272727272725,
+            "n_months_stock_indices": 119,
+            "log_loss_stock_indices": 0.6665452875385447,
+            "brier_stock_indices": 0.23678783297546527,
+            "skill_vs_climatology_stock_indices": 0.02071196838602052,
+            "skill_vs_climatology_ci_low_stock_indices": 0.009018745551536084,
+            "skill_vs_climatology_ci_high_stock_indices": 0.03265836159346756,
+            "auc_stock_indices": 0.8002898550724639,
+            "accuracy_stock_indices": 0.5798319327731093,
+            "expected_calibration_error_stock_indices": 0.03761915906046165,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 119,
+                "mean_p": 0.5422127737126476,
+                "mean_y": 0.5798319327731093
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 0.0,
+            "mean_regime_duration_months_stock_indices": 119.0
           },
           "rule": {
-            "n_months": 116,
-            "log_loss": 0.5179432440044186,
-            "brier": 0.17287586498063479,
-            "skill_vs_climatology": 0.2512470624732913,
-            "skill_vs_climatology_ci_low": 0.1586789441409682,
-            "skill_vs_climatology_ci_high": 0.33462331696812236,
-            "auc": 0.8373764600179694,
-            "accuracy": 0.7413793103448276,
-            "expected_calibration_error": 0.08772115108439688,
-            "calibration_table": [
+            "n_months_fred": 116,
+            "log_loss_fred": 0.5179432440044186,
+            "brier_fred": 0.17287586498063479,
+            "skill_vs_climatology_fred": 0.2512470624732913,
+            "skill_vs_climatology_ci_low_fred": 0.1586789441409682,
+            "skill_vs_climatology_ci_high_fred": 0.33462331696812236,
+            "auc_fred": 0.8373764600179694,
+            "accuracy_fred": 0.7413793103448276,
+            "expected_calibration_error_fred": 0.08772115108439688,
+            "calibration_table_fred": [
               {
                 "bin": "(-0.001, 0.1]",
                 "n": 3,
@@ -2125,20 +3011,93 @@
                 "mean_y": 1.0
               }
             ],
-            "flip_rate_per_year": 3.103448275862069,
-            "mean_regime_duration_months": 3.7419354838709675
+            "flip_rate_per_year_fred": 3.103448275862069,
+            "mean_regime_duration_months_fred": 3.7419354838709675,
+            "n_months_stock_indices": 119,
+            "log_loss_stock_indices": 0.6910406755343897,
+            "brier_stock_indices": 0.23758071104493453,
+            "skill_vs_climatology_stock_indices": -0.015276644454760513,
+            "skill_vs_climatology_ci_low_stock_indices": -0.1726075198651352,
+            "skill_vs_climatology_ci_high_stock_indices": 0.11072333976469341,
+            "auc_stock_indices": 0.6495652173913044,
+            "accuracy_stock_indices": 0.6554621848739496,
+            "expected_calibration_error_stock_indices": 0.12003200362740066,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(-0.001, 0.1]",
+                "n": 3,
+                "mean_p": 0.06555332073983683,
+                "mean_y": 0.6666666666666666
+              },
+              {
+                "bin": "(0.1, 0.2]",
+                "n": 3,
+                "mean_p": 0.12960073300909006,
+                "mean_y": 0.3333333333333333
+              },
+              {
+                "bin": "(0.2, 0.3]",
+                "n": 10,
+                "mean_p": 0.26310945161066013,
+                "mean_y": 0.2
+              },
+              {
+                "bin": "(0.3, 0.4]",
+                "n": 7,
+                "mean_p": 0.3764260344791274,
+                "mean_y": 0.2857142857142857
+              },
+              {
+                "bin": "(0.4, 0.5]",
+                "n": 24,
+                "mean_p": 0.4377408931571918,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 22,
+                "mean_p": 0.5510782271492358,
+                "mean_y": 0.7272727272727273
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 20,
+                "mean_p": 0.6533011287057592,
+                "mean_y": 0.7
+              },
+              {
+                "bin": "(0.7, 0.8]",
+                "n": 18,
+                "mean_p": 0.7500780104560854,
+                "mean_y": 0.7222222222222222
+              },
+              {
+                "bin": "(0.8, 0.9]",
+                "n": 5,
+                "mean_p": 0.8600726626975739,
+                "mean_y": 0.4
+              },
+              {
+                "bin": "(0.9, 1.0]",
+                "n": 7,
+                "mean_p": 0.9281359058457905,
+                "mean_y": 0.7142857142857143
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 3.1260504201680672,
+            "mean_regime_duration_months_stock_indices": 3.71875
           },
           "logistic": {
-            "n_months": 116,
-            "log_loss": 0.5309073811513294,
-            "brier": 0.17856349473489408,
-            "skill_vs_climatology": 0.23250575078786306,
-            "skill_vs_climatology_ci_low": -0.0006829600592828094,
-            "skill_vs_climatology_ci_high": 0.4098191259220406,
-            "auc": 0.81581311769991,
-            "accuracy": 0.75,
-            "expected_calibration_error": 0.07272843940867951,
-            "calibration_table": [
+            "n_months_fred": 116,
+            "log_loss_fred": 0.5309073811513294,
+            "brier_fred": 0.17856349473489408,
+            "skill_vs_climatology_fred": 0.23250575078786306,
+            "skill_vs_climatology_ci_low_fred": -0.0006829600592828094,
+            "skill_vs_climatology_ci_high_fred": 0.4098191259220406,
+            "auc_fred": 0.81581311769991,
+            "accuracy_fred": 0.75,
+            "expected_calibration_error_fred": 0.07272843940867951,
+            "calibration_table_fred": [
               {
                 "bin": "(-0.001, 0.1]",
                 "n": 5,
@@ -2200,20 +3159,93 @@
                 "mean_y": 0.9130434782608695
               }
             ],
-            "flip_rate_per_year": 2.689655172413793,
-            "mean_regime_duration_months": 4.296296296296297
+            "flip_rate_per_year_fred": 2.689655172413793,
+            "mean_regime_duration_months_fred": 4.296296296296297,
+            "n_months_stock_indices": 119,
+            "log_loss_stock_indices": 0.45359744653261297,
+            "brier_stock_indices": 0.1440381973066193,
+            "skill_vs_climatology_stock_indices": 0.3335748390024246,
+            "skill_vs_climatology_ci_low_stock_indices": 0.17890970324343639,
+            "skill_vs_climatology_ci_high_stock_indices": 0.46744895064748704,
+            "auc_stock_indices": 0.8860869565217392,
+            "accuracy_stock_indices": 0.8067226890756303,
+            "expected_calibration_error_stock_indices": 0.08308284980595394,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(-0.001, 0.1]",
+                "n": 11,
+                "mean_p": 0.0389716770374166,
+                "mean_y": 0.09090909090909091
+              },
+              {
+                "bin": "(0.1, 0.2]",
+                "n": 10,
+                "mean_p": 0.13738038227531296,
+                "mean_y": 0.2
+              },
+              {
+                "bin": "(0.2, 0.3]",
+                "n": 16,
+                "mean_p": 0.2611258387416464,
+                "mean_y": 0.25
+              },
+              {
+                "bin": "(0.3, 0.4]",
+                "n": 9,
+                "mean_p": 0.342055601544758,
+                "mean_y": 0.2222222222222222
+              },
+              {
+                "bin": "(0.4, 0.5]",
+                "n": 11,
+                "mean_p": 0.4416098948560585,
+                "mean_y": 0.5454545454545454
+              },
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 7,
+                "mean_p": 0.5627147497112363,
+                "mean_y": 0.8571428571428571
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 18,
+                "mean_p": 0.6458120576952369,
+                "mean_y": 0.6666666666666666
+              },
+              {
+                "bin": "(0.7, 0.8]",
+                "n": 11,
+                "mean_p": 0.7535229048499528,
+                "mean_y": 1.0
+              },
+              {
+                "bin": "(0.8, 0.9]",
+                "n": 10,
+                "mean_p": 0.8555537517444728,
+                "mean_y": 0.9
+              },
+              {
+                "bin": "(0.9, 1.0]",
+                "n": 16,
+                "mean_p": 0.9563464897495102,
+                "mean_y": 1.0
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 5.546218487394958,
+            "mean_regime_duration_months_stock_indices": 2.125
           },
           "hmm_current": {
-            "n_months": 116,
-            "log_loss": 1.013781096078125,
-            "brier": 0.22761046548805897,
-            "skill_vs_climatology": -0.4655497151171779,
-            "skill_vs_climatology_ci_low": -1.2120359283172244,
-            "skill_vs_climatology_ci_high": 0.09538368529039212,
-            "auc": 0.8358790056903264,
-            "accuracy": 0.7241379310344828,
-            "expected_calibration_error": 0.22470975426965753,
-            "calibration_table": [
+            "n_months_fred": 116,
+            "log_loss_fred": 1.013781096078125,
+            "brier_fred": 0.22761046548805897,
+            "skill_vs_climatology_fred": -0.4655497151171779,
+            "skill_vs_climatology_ci_low_fred": -1.2120359283172244,
+            "skill_vs_climatology_ci_high_fred": 0.09538368529039212,
+            "auc_fred": 0.8358790056903264,
+            "accuracy_fred": 0.7241379310344828,
+            "expected_calibration_error_fred": 0.22470975426965753,
+            "calibration_table_fred": [
               {
                 "bin": "(-0.001, 0.1]",
                 "n": 25,
@@ -2275,22 +3307,95 @@
                 "mean_y": 0.7681159420289855
               }
             ],
-            "flip_rate_per_year": 2.2758620689655173,
-            "mean_regime_duration_months": 5.043478260869565
+            "flip_rate_per_year_fred": 2.2758620689655173,
+            "mean_regime_duration_months_fred": 5.043478260869565,
+            "n_months_stock_indices": 119,
+            "log_loss_stock_indices": 1.5704029424725379,
+            "brier_stock_indices": 0.30108094854162426,
+            "skill_vs_climatology_stock_indices": -1.307235284872975,
+            "skill_vs_climatology_ci_low_stock_indices": -2.0388445053737283,
+            "skill_vs_climatology_ci_high_stock_indices": -0.6112207651294698,
+            "auc_stock_indices": 0.7153623188405797,
+            "accuracy_stock_indices": 0.6722689075630253,
+            "expected_calibration_error_stock_indices": 0.29415361508404014,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(-0.001, 0.1]",
+                "n": 26,
+                "mean_p": 0.031248731230960537,
+                "mean_y": 0.34615384615384615
+              },
+              {
+                "bin": "(0.1, 0.2]",
+                "n": 5,
+                "mean_p": 0.1582121833266777,
+                "mean_y": 0.6
+              },
+              {
+                "bin": "(0.2, 0.3]",
+                "n": 3,
+                "mean_p": 0.26629982332363156,
+                "mean_y": 0.3333333333333333
+              },
+              {
+                "bin": "(0.3, 0.4]",
+                "n": 3,
+                "mean_p": 0.3393841315752118,
+                "mean_y": 0.0
+              },
+              {
+                "bin": "(0.4, 0.5]",
+                "n": 2,
+                "mean_p": 0.45778086173227495,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 2,
+                "mean_p": 0.5330815236021542,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 1,
+                "mean_p": 0.6772723350046772,
+                "mean_y": 1.0
+              },
+              {
+                "bin": "(0.7, 0.8]",
+                "n": 2,
+                "mean_p": 0.7424794936276207,
+                "mean_y": 1.0
+              },
+              {
+                "bin": "(0.8, 0.9]",
+                "n": 5,
+                "mean_p": 0.8700069976698372,
+                "mean_y": 0.6
+              },
+              {
+                "bin": "(0.9, 1.0]",
+                "n": 70,
+                "mean_p": 0.9864307172722196,
+                "mean_y": 0.6857142857142857
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 2.319327731092437,
+            "mean_regime_duration_months_stock_indices": 4.958333333333333
           }
         },
         "all": {
           "climatology": {
-            "n_months": 221,
-            "log_loss": 0.6937587693362514,
-            "brier": 0.25029062280858294,
-            "skill_vs_climatology": 0.0,
-            "skill_vs_climatology_ci_low": 0.0,
-            "skill_vs_climatology_ci_high": 0.0,
-            "auc": 0.44480144999176147,
-            "accuracy": 0.5384615384615384,
-            "expected_calibration_error": 0.005688412415611467,
-            "calibration_table": [
+            "n_months_fred": 221,
+            "log_loss_fred": 0.6937587693362514,
+            "brier_fred": 0.25029062280858294,
+            "skill_vs_climatology_fred": 0.0,
+            "skill_vs_climatology_ci_low_fred": 0.0,
+            "skill_vs_climatology_ci_high_fred": 0.0,
+            "auc_fred": 0.44480144999176147,
+            "accuracy_fred": 0.5384615384615384,
+            "expected_calibration_error_fred": 0.005688412415611467,
+            "calibration_table_fred": [
               {
                 "bin": "(0.5, 0.6]",
                 "n": 221,
@@ -2298,20 +3403,45 @@
                 "mean_y": 0.5384615384615384
               }
             ],
-            "flip_rate_per_year": 0.0,
-            "mean_regime_duration_months": 221.0
+            "flip_rate_per_year_fred": 0.0,
+            "mean_regime_duration_months_fred": 221.0,
+            "n_months_stock_indices": 224,
+            "log_loss_stock_indices": 0.6863052599842258,
+            "brier_stock_indices": 0.24660020307087355,
+            "skill_vs_climatology_stock_indices": 0.0,
+            "skill_vs_climatology_ci_low_stock_indices": 0.0,
+            "skill_vs_climatology_ci_high_stock_indices": 0.0,
+            "auc_stock_indices": 0.5559707489553198,
+            "accuracy_stock_indices": 0.5446428571428571,
+            "expected_calibration_error_stock_indices": 0.007046145068902407,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 223,
+                "mean_p": 0.5478991529085594,
+                "mean_y": 0.5426008968609866
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 1,
+                "mean_p": 0.6031746031746031,
+                "mean_y": 1.0
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 0.0,
+            "mean_regime_duration_months_stock_indices": 224.0
           },
           "persistence": {
-            "n_months": 221,
-            "log_loss": 0.49119203633269776,
-            "brier": 0.1551791578226537,
-            "skill_vs_climatology": 0.2919843927844802,
-            "skill_vs_climatology_ci_low": 0.2155259058664227,
-            "skill_vs_climatology_ci_high": 0.38054082844496345,
-            "auc": 0.7682896688086999,
-            "accuracy": 0.8144796380090498,
-            "expected_calibration_error": 0.03795284607196643,
-            "calibration_table": [
+            "n_months_fred": 221,
+            "log_loss_fred": 0.49119203633269776,
+            "brier_fred": 0.1551791578226537,
+            "skill_vs_climatology_fred": 0.2919843927844802,
+            "skill_vs_climatology_ci_low_fred": 0.2155259058664227,
+            "skill_vs_climatology_ci_high_fred": 0.38054082844496345,
+            "auc_fred": 0.7682896688086999,
+            "accuracy_fred": 0.8144796380090498,
+            "expected_calibration_error_fred": 0.03795284607196643,
+            "calibration_table_fred": [
               {
                 "bin": "(0.2, 0.3]",
                 "n": 96,
@@ -2337,20 +3467,51 @@
                 "mean_y": 0.8059701492537313
               }
             ],
-            "flip_rate_per_year": 2.171945701357466,
-            "mean_regime_duration_months": 5.390243902439025
+            "flip_rate_per_year_fred": 2.171945701357466,
+            "mean_regime_duration_months_fred": 5.390243902439025,
+            "n_months_stock_indices": 224,
+            "log_loss_stock_indices": 0.7009211412604125,
+            "brier_stock_indices": 0.25371395357241094,
+            "skill_vs_climatology_stock_indices": -0.02129647276275093,
+            "skill_vs_climatology_ci_low_stock_indices": -0.037794599819047085,
+            "skill_vs_climatology_ci_high_stock_indices": -0.0043141451448586695,
+            "auc_stock_indices": 0.4410559305689489,
+            "accuracy_stock_indices": 0.5446428571428571,
+            "expected_calibration_error_stock_indices": 0.03167095736925243,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(0.4, 0.5]",
+                "n": 1,
+                "mean_p": 0.5,
+                "mean_y": 1.0
+              },
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 216,
+                "mean_p": 0.5499123044525649,
+                "mean_y": 0.5601851851851852
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 7,
+                "mean_p": 0.6250503160666501,
+                "mean_y": 0.0
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 0.0,
+            "mean_regime_duration_months_stock_indices": 224.0
           },
           "rule": {
-            "n_months": 221,
-            "log_loss": 0.5222293181817623,
-            "brier": 0.1751936192950436,
-            "skill_vs_climatology": 0.24724653400575902,
-            "skill_vs_climatology_ci_low": 0.18003850834611296,
-            "skill_vs_climatology_ci_high": 0.3185844668940355,
-            "auc": 0.8257538309441423,
-            "accuracy": 0.7239819004524887,
-            "expected_calibration_error": 0.07206537090153779,
-            "calibration_table": [
+            "n_months_fred": 221,
+            "log_loss_fred": 0.5222293181817623,
+            "brier_fred": 0.1751936192950436,
+            "skill_vs_climatology_fred": 0.24724653400575902,
+            "skill_vs_climatology_ci_low_fred": 0.18003850834611296,
+            "skill_vs_climatology_ci_high_fred": 0.3185844668940355,
+            "auc_fred": 0.8257538309441423,
+            "accuracy_fred": 0.7239819004524887,
+            "expected_calibration_error_fred": 0.07206537090153779,
+            "calibration_table_fred": [
               {
                 "bin": "(-0.001, 0.1]",
                 "n": 8,
@@ -2412,20 +3573,93 @@
                 "mean_y": 1.0
               }
             ],
-            "flip_rate_per_year": 3.746606334841629,
-            "mean_regime_duration_months": 3.157142857142857
+            "flip_rate_per_year_fred": 3.746606334841629,
+            "mean_regime_duration_months_fred": 3.157142857142857,
+            "n_months_stock_indices": 224,
+            "log_loss_stock_indices": 0.6473500711219415,
+            "brier_stock_indices": 0.2226238556088605,
+            "skill_vs_climatology_stock_indices": 0.05676073189819286,
+            "skill_vs_climatology_ci_low_stock_indices": -0.043737334207817065,
+            "skill_vs_climatology_ci_high_stock_indices": 0.15188909022371108,
+            "auc_stock_indices": 0.7001767920282868,
+            "accuracy_stock_indices": 0.6741071428571429,
+            "expected_calibration_error_stock_indices": 0.08271370976925585,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(-0.001, 0.1]",
+                "n": 8,
+                "mean_p": 0.04176512577817409,
+                "mean_y": 0.25
+              },
+              {
+                "bin": "(0.1, 0.2]",
+                "n": 12,
+                "mean_p": 0.14550194456180962,
+                "mean_y": 0.25
+              },
+              {
+                "bin": "(0.2, 0.3]",
+                "n": 20,
+                "mean_p": 0.258729764950397,
+                "mean_y": 0.25
+              },
+              {
+                "bin": "(0.3, 0.4]",
+                "n": 26,
+                "mean_p": 0.3572373091790761,
+                "mean_y": 0.34615384615384615
+              },
+              {
+                "bin": "(0.4, 0.5]",
+                "n": 37,
+                "mean_p": 0.44607591399193824,
+                "mean_y": 0.4864864864864865
+              },
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 38,
+                "mean_p": 0.5517602506686761,
+                "mean_y": 0.7105263157894737
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 41,
+                "mean_p": 0.6457832467222295,
+                "mean_y": 0.7073170731707317
+              },
+              {
+                "bin": "(0.7, 0.8]",
+                "n": 23,
+                "mean_p": 0.7507856585693441,
+                "mean_y": 0.6956521739130435
+              },
+              {
+                "bin": "(0.8, 0.9]",
+                "n": 10,
+                "mean_p": 0.8468476475433248,
+                "mean_y": 0.7
+              },
+              {
+                "bin": "(0.9, 1.0]",
+                "n": 9,
+                "mean_p": 0.9286127586456835,
+                "mean_y": 0.6666666666666666
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 3.75,
+            "mean_regime_duration_months_stock_indices": 3.1549295774647885
           },
           "logistic": {
-            "n_months": 221,
-            "log_loss": 0.5267850293440193,
-            "brier": 0.17767812388341567,
-            "skill_vs_climatology": 0.24067982614761463,
-            "skill_vs_climatology_ci_low": 0.09782102020161082,
-            "skill_vs_climatology_ci_high": 0.3582802138597871,
-            "auc": 0.8064755313890263,
-            "accuracy": 0.7420814479638009,
-            "expected_calibration_error": 0.05170235981744835,
-            "calibration_table": [
+            "n_months_fred": 221,
+            "log_loss_fred": 0.5267850293440193,
+            "brier_fred": 0.17767812388341567,
+            "skill_vs_climatology_fred": 0.24067982614761463,
+            "skill_vs_climatology_ci_low_fred": 0.09782102020161082,
+            "skill_vs_climatology_ci_high_fred": 0.3582802138597871,
+            "auc_fred": 0.8064755313890263,
+            "accuracy_fred": 0.7420814479638009,
+            "expected_calibration_error_fred": 0.05170235981744835,
+            "calibration_table_fred": [
               {
                 "bin": "(-0.001, 0.1]",
                 "n": 17,
@@ -2487,20 +3721,93 @@
                 "mean_y": 0.9090909090909091
               }
             ],
-            "flip_rate_per_year": 2.986425339366516,
-            "mean_regime_duration_months": 3.9464285714285716
+            "flip_rate_per_year_fred": 2.986425339366516,
+            "mean_regime_duration_months_fred": 3.9464285714285716,
+            "n_months_stock_indices": 224,
+            "log_loss_stock_indices": 0.47466164859528426,
+            "brier_stock_indices": 0.15224971195203776,
+            "skill_vs_climatology_stock_indices": 0.30838115883565564,
+            "skill_vs_climatology_ci_low_stock_indices": 0.19425573621586406,
+            "skill_vs_climatology_ci_high_stock_indices": 0.4009407310473449,
+            "auc_stock_indices": 0.8619414979106396,
+            "accuracy_stock_indices": 0.7857142857142857,
+            "expected_calibration_error_stock_indices": 0.04430795401596773,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(-0.001, 0.1]",
+                "n": 19,
+                "mean_p": 0.0416811105323884,
+                "mean_y": 0.10526315789473684
+              },
+              {
+                "bin": "(0.1, 0.2]",
+                "n": 18,
+                "mean_p": 0.14193696638815173,
+                "mean_y": 0.16666666666666666
+              },
+              {
+                "bin": "(0.2, 0.3]",
+                "n": 25,
+                "mean_p": 0.24614303982538985,
+                "mean_y": 0.24
+              },
+              {
+                "bin": "(0.3, 0.4]",
+                "n": 15,
+                "mean_p": 0.346811003951465,
+                "mean_y": 0.2
+              },
+              {
+                "bin": "(0.4, 0.5]",
+                "n": 25,
+                "mean_p": 0.44350239583363943,
+                "mean_y": 0.4
+              },
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 15,
+                "mean_p": 0.5458204035673907,
+                "mean_y": 0.5333333333333333
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 26,
+                "mean_p": 0.6488405347857509,
+                "mean_y": 0.6538461538461539
+              },
+              {
+                "bin": "(0.7, 0.8]",
+                "n": 27,
+                "mean_p": 0.747518158673057,
+                "mean_y": 0.8888888888888888
+              },
+              {
+                "bin": "(0.8, 0.9]",
+                "n": 26,
+                "mean_p": 0.8584990868550855,
+                "mean_y": 0.8461538461538461
+              },
+              {
+                "bin": "(0.9, 1.0]",
+                "n": 28,
+                "mean_p": 0.9509625314003515,
+                "mean_y": 0.9642857142857143
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 4.982142857142857,
+            "mean_regime_duration_months_stock_indices": 2.382978723404255
           },
           "hmm_current": {
-            "n_months": 221,
-            "log_loss": 1.0881102366115019,
-            "brier": 0.21681522216218713,
-            "skill_vs_climatology": -0.5684273622264169,
-            "skill_vs_climatology_ci_low": -1.181836629969028,
-            "skill_vs_climatology_ci_high": -0.009775860012091362,
-            "auc": 0.8464326907233481,
-            "accuracy": 0.7420814479638009,
-            "expected_calibration_error": 0.20932665486204796,
-            "calibration_table": [
+            "n_months_fred": 221,
+            "log_loss_fred": 1.0881102366115019,
+            "brier_fred": 0.21681522216218713,
+            "skill_vs_climatology_fred": -0.5684273622264169,
+            "skill_vs_climatology_ci_low_fred": -1.181836629969028,
+            "skill_vs_climatology_ci_high_fred": -0.009775860012091362,
+            "auc_fred": 0.8464326907233481,
+            "accuracy_fred": 0.7420814479638009,
+            "expected_calibration_error_fred": 0.20932665486204796,
+            "calibration_table_fred": [
               {
                 "bin": "(-0.001, 0.1]",
                 "n": 51,
@@ -2562,10 +3869,141 @@
                 "mean_y": 0.7669172932330827
               }
             ],
-            "flip_rate_per_year": 1.9547511312217194,
-            "mean_regime_duration_months": 5.972972972972973
+            "flip_rate_per_year_fred": 1.9547511312217194,
+            "mean_regime_duration_months_fred": 5.972972972972973,
+            "n_months_stock_indices": 224,
+            "log_loss_stock_indices": 1.667290967534118,
+            "brier_stock_indices": 0.3007760922081677,
+            "skill_vs_climatology_stock_indices": -1.4293722702525105,
+            "skill_vs_climatology_ci_low_stock_indices": -2.018393797961228,
+            "skill_vs_climatology_ci_high_stock_indices": -0.9056120336979773,
+            "auc_stock_indices": 0.7288653166184506,
+            "accuracy_stock_indices": 0.6651785714285714,
+            "expected_calibration_error_stock_indices": 0.28747129376594416,
+            "calibration_table_stock_indices": [
+              {
+                "bin": "(-0.001, 0.1]",
+                "n": 52,
+                "mean_p": 0.02206802225504194,
+                "mean_y": 0.2692307692307692
+              },
+              {
+                "bin": "(0.1, 0.2]",
+                "n": 7,
+                "mean_p": 0.16106834863237693,
+                "mean_y": 0.5714285714285714
+              },
+              {
+                "bin": "(0.2, 0.3]",
+                "n": 4,
+                "mean_p": 0.2662540331476786,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.3, 0.4]",
+                "n": 6,
+                "mean_p": 0.34597094765323727,
+                "mean_y": 0.16666666666666666
+              },
+              {
+                "bin": "(0.4, 0.5]",
+                "n": 2,
+                "mean_p": 0.45778086173227495,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.5, 0.6]",
+                "n": 4,
+                "mean_p": 0.5278846216725984,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.6, 0.7]",
+                "n": 2,
+                "mean_p": 0.6725578549364467,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.7, 0.8]",
+                "n": 6,
+                "mean_p": 0.7425405727746296,
+                "mean_y": 0.5
+              },
+              {
+                "bin": "(0.8, 0.9]",
+                "n": 7,
+                "mean_p": 0.86416254487585,
+                "mean_y": 0.42857142857142855
+              },
+              {
+                "bin": "(0.9, 1.0]",
+                "n": 134,
+                "mean_p": 0.9896440457018966,
+                "mean_y": 0.6791044776119403
+              }
+            ],
+            "flip_rate_per_year_stock_indices": 1.9821428571428572,
+            "mean_regime_duration_months_stock_indices": 5.894736842105263
           }
         }
+      },
+      "coverage_fred": {
+        "climatology": {
+          "n_months_available": 224,
+          "n_months_in_comparison": 221
+        },
+        "persistence": {
+          "n_months_available": 224,
+          "n_months_in_comparison": 221
+        },
+        "rule": {
+          "n_months_available": 224,
+          "n_months_in_comparison": 221
+        },
+        "logistic": {
+          "n_months_available": 224,
+          "n_months_in_comparison": 221
+        },
+        "hmm_current": {
+          "n_months_available": 224,
+          "n_months_in_comparison": 221
+        }
+      },
+      "skipped_folds_fred": {
+        "climatology": [],
+        "persistence": [],
+        "logistic": [],
+        "rule": [],
+        "hmm_current": []
+      },
+      "coverage_stock_indices": {
+        "climatology": {
+          "n_months_available": 224,
+          "n_months_in_comparison": 224
+        },
+        "persistence": {
+          "n_months_available": 224,
+          "n_months_in_comparison": 224
+        },
+        "rule": {
+          "n_months_available": 224,
+          "n_months_in_comparison": 224
+        },
+        "logistic": {
+          "n_months_available": 224,
+          "n_months_in_comparison": 224
+        },
+        "hmm_current": {
+          "n_months_available": 224,
+          "n_months_in_comparison": 224
+        }
+      },
+      "skipped_folds_stock_indices": {
+        "climatology": [],
+        "persistence": [],
+        "logistic": [],
+        "rule": [],
+        "hmm_current": []
       },
       "detection_lag_months": {
         "climatology": [
@@ -2586,7 +4024,7 @@
       }
     }
   },
-  "quadrant_log_loss": {
+  "quadrant_log_loss_fred": {
     "dev": {
       "climatology": null,
       "persistence": null,
@@ -2607,6 +4045,187 @@
       "rule": 0.9923036019509809,
       "logistic": 1.118881013482758,
       "hmm_current": 2.301455372373248
+    }
+  },
+  "quadrant_log_loss_stock_indices": {
+    "dev": {
+      "climatology": null,
+      "persistence": null,
+      "rule": null,
+      "logistic": null,
+      "hmm_current": null
+    },
+    "holdout": {
+      "climatology": 1.3504501633035648,
+      "persistence": 1.343088949086253,
+      "rule": 1.6878097883408432,
+      "logistic": 1.2164677697930748,
+      "hmm_current": 5.1749833324681855
+    },
+    "all": {
+      "climatology": 1.3504501633035648,
+      "persistence": 1.343088949086253,
+      "rule": 1.6878097883408432,
+      "logistic": 1.2164677697930748,
+      "hmm_current": 5.1749833324681855
+    }
+  },
+  "overall": {
+    "dev": {
+      "climatology": {
+        "log_loss_fred": 0.6959877200527076,
+        "brier_fred": 0.2513975399686316,
+        "auc_fred": 0.4291180758017493,
+        "accuracy_fred": 0.5333333333333333,
+        "log_loss_stock_indices": 0.6927227844249841,
+        "brier_stock_indices": 0.24981214102413796,
+        "auc_stock_indices": 0.6188316400580551,
+        "accuracy_stock_indices": 0.5047619047619047
+      },
+      "persistence": {
+        "log_loss_fred": 0.4917059759096225,
+        "brier_fred": 0.15500029927037923,
+        "auc_fred": 0.7561953352769679,
+        "accuracy_fred": 0.819047619047619,
+        "log_loss_stock_indices": 0.7398804421451959,
+        "brier_stock_indices": 0.2728968902489493,
+        "auc_stock_indices": 0.14332365747460085,
+        "accuracy_stock_indices": 0.5047619047619047
+      },
+      "rule": {
+        "log_loss_fred": 0.5269644096538753,
+        "brier_fred": 0.17775418596619996,
+        "auc_fred": 0.8316326530612245,
+        "accuracy_fred": 0.7047619047619048,
+        "log_loss_stock_indices": 0.5978340527878334,
+        "brier_stock_indices": 0.20567275278131,
+        "auc_stock_indices": 0.751088534107402,
+        "accuracy_stock_indices": 0.6952380952380952
+      },
+      "logistic": {
+        "log_loss_fred": 0.5222308121092767,
+        "brier_fred": 0.1766999998951157,
+        "auc_fred": 0.8210641399416909,
+        "accuracy_fred": 0.7333333333333333,
+        "log_loss_stock_indices": 0.49853441093297834,
+        "brier_stock_indices": 0.16155609521684536,
+        "auc_stock_indices": 0.8494194484760523,
+        "accuracy_stock_indices": 0.7619047619047619
+      },
+      "hmm_current": {
+        "log_loss_fred": 1.1702262394864704,
+        "brier_fred": 0.20488904858312873,
+        "auc_fred": 0.8531341107871719,
+        "accuracy_fred": 0.7619047619047619,
+        "log_loss_stock_indices": 1.7770973959372423,
+        "brier_stock_indices": 0.3004305883635836,
+        "auc_stock_indices": 0.7485486211901307,
+        "accuracy_stock_indices": 0.6571428571428571
+      }
+    },
+    "holdout": {
+      "climatology": {
+        "log_loss_fred": 0.6853323702804018,
+        "brier_fred": 0.24609624277620165,
+        "auc_fred": 0.5693219535324797,
+        "accuracy_fred": 0.5679611650485437,
+        "log_loss_stock_indices": 0.6773121737589635,
+        "brier_stock_indices": 0.2421203685166019,
+        "auc_stock_indices": 0.5615172413793104,
+        "accuracy_stock_indices": 0.589622641509434
+      },
+      "persistence": {
+        "log_loss_fred": 0.4595119272871403,
+        "brier_fred": 0.1420843637170047,
+        "auc_fred": 0.8119962067330488,
+        "accuracy_fred": 0.8300970873786407,
+        "log_loss_stock_indices": 0.6744254833668081,
+        "brier_stock_indices": 0.2406414920702119,
+        "auc_stock_indices": 0.6297011494252873,
+        "accuracy_stock_indices": 0.589622641509434
+      },
+      "rule": {
+        "log_loss_fred": 0.4995299195423441,
+        "brier_fred": 0.1635140947986285,
+        "auc_fred": 0.858226647700332,
+        "accuracy_fred": 0.7766990291262136,
+        "log_loss_stock_indices": 0.8059996684011438,
+        "brier_stock_indices": 0.27948851875693387,
+        "auc_stock_indices": 0.5577011494252875,
+        "accuracy_stock_indices": 0.5613207547169812
+      },
+      "logistic": {
+        "log_loss_fred": 0.5435154825322999,
+        "brier_fred": 0.17245418058746909,
+        "auc_fred": 0.8272166903745852,
+        "accuracy_fred": 0.7572815533980582,
+        "log_loss_stock_indices": 0.579618570298832,
+        "brier_stock_indices": 0.19742332450446337,
+        "auc_stock_indices": 0.7613793103448276,
+        "accuracy_stock_indices": 0.6933962264150944
+      },
+      "hmm_current": {
+        "log_loss_fred": 1.2037147322946062,
+        "brier_fred": 0.23920664582504556,
+        "auc_fred": 0.8295874822190611,
+        "accuracy_fred": 0.7233009708737864,
+        "log_loss_stock_indices": 2.5097345440643677,
+        "brier_stock_indices": 0.39605211237476756,
+        "auc_stock_indices": 0.5768275862068966,
+        "accuracy_stock_indices": 0.5754716981132075
+      }
+    },
+    "all": {
+      "climatology": {
+        "log_loss_fred": 0.6889298356376112,
+        "brier_fred": 0.24788606980258474,
+        "auc_fred": 0.5428600993377484,
+        "accuracy_fred": 0.5562700964630225,
+        "log_loss_stock_indices": 0.6824166347051218,
+        "brier_stock_indices": 0.2446681165080571,
+        "auc_stock_indices": 0.5605852396734298,
+        "accuracy_stock_indices": 0.5615141955835962
+      },
+      "persistence": {
+        "log_loss_fred": 0.47038130061627415,
+        "brier_fred": 0.1464450493539961,
+        "auc_fred": 0.8081953642384105,
+        "accuracy_fred": 0.8263665594855305,
+        "log_loss_stock_indices": 0.6961061479464002,
+        "brier_stock_indices": 0.25132545676663914,
+        "auc_stock_indices": 0.44024331096920216,
+        "accuracy_stock_indices": 0.5615141955835962
+      },
+      "rule": {
+        "log_loss_fred": 0.5087923679722822,
+        "brier_fred": 0.16832184262047736,
+        "auc_fred": 0.8452814569536423,
+        "accuracy_fred": 0.752411575562701,
+        "log_loss_stock_indices": 0.7370489124408991,
+        "brier_stock_indices": 0.25503850163567043,
+        "auc_stock_indices": 0.6227871635276049,
+        "accuracy_stock_indices": 0.6056782334384858
+      },
+      "logistic": {
+        "log_loss_fred": 0.536329339784977,
+        "brier_fred": 0.17388765655950408,
+        "auc_fred": 0.8238824503311258,
+        "accuracy_fred": 0.7491961414790996,
+        "log_loss_stock_indices": 0.5527610411713411,
+        "brier_stock_indices": 0.1855430119644006,
+        "auc_stock_indices": 0.7896693880850375,
+        "accuracy_stock_indices": 0.7160883280757098
+      },
+      "hmm_current": {
+        "log_loss_fred": 1.192408327970316,
+        "brier_fred": 0.22762031878195466,
+        "auc_fred": 0.8415976821192053,
+        "accuracy_fred": 0.7363344051446945,
+        "log_loss_stock_indices": 2.2670629334859824,
+        "brier_stock_indices": 0.36437936782847635,
+        "auc_stock_indices": 0.6282434726376203,
+        "accuracy_stock_indices": 0.6025236593059937
+      }
     }
   }
 }

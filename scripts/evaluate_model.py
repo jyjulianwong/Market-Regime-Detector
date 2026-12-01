@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Score a named `FeatureConfig` (default `v1`, see `common.feature_config.FEATURE_CONFIGS`)
 with `training.build_model.DEFAULT_HYPERPARAMETERS` against four causal baselines,
-writing `evaluation.json` and `evaluation.md` to `--output-dir`.
+scored against two independent ground truths (FRED macro data and a Bridgewater
+All Weather stock-indices composite — see `training/labels.py`), writing
+`evaluation.json` and `evaluation.md` to `--output-dir`.
 
 Usage:
     uv run python scripts/evaluate_model.py --start 2000-01-01 \
@@ -35,7 +37,10 @@ from market_regime_detector.ingestion.lake import read_series
 from market_regime_detector.training.build_model import DEFAULT_HYPERPARAMETERS
 from market_regime_detector.training.dataset import build_dataset
 from market_regime_detector.training.harness import render_evaluation_markdown, run_evaluation
-from market_regime_detector.training.labels import build_label_set
+from market_regime_detector.training.labels import (
+    build_fred_label_set,
+    build_stock_indices_label_set,
+)
 
 if TYPE_CHECKING:
     # boto3-stubs is dev-only (see pyproject.toml) — never installed in a deployed
@@ -78,8 +83,10 @@ def _parse_args() -> argparse.Namespace:
 
 
 def _label_series(s3: "S3Client", bucket: str, series_id: str) -> pd.Series:
-    """Reads one evaluation-only series from the lake and collapses it to a plain
-    date-indexed `pd.Series`. These are non-vintage (brief's evaluation series),
+    """Reads one ground-truth-label input series from the lake (FRED's
+    CFNAIMA3/USREC/CPIAUCSL, or a stock-indices asset proxy — some of which,
+    e.g. SPY/GC=F/DCOILWTICO, double as HMM feature inputs elsewhere) and
+    collapses it to a plain date-indexed `pd.Series`. These are all non-vintage,
     so "take the last value per date" is a defensive dedupe, not a real vintage
     resolution — `realtime_start` already equals `date` for every row.
     """
@@ -129,14 +136,29 @@ def main() -> None:
         logger.warning(warning)
 
     cfnai = _label_series(s3, settings.s3_bucket_name, "CFNAIMA3")
-    cpi = _label_series(s3, settings.s3_bucket_name, "CPIAUCSL")
+    cpiaucsl = _label_series(s3, settings.s3_bucket_name, "CPIAUCSL")
     usrec = _label_series(s3, settings.s3_bucket_name, "USREC")
-    labels = build_label_set(cfnai, usrec, cpi)
+    fred_labels = build_fred_label_set(cfnai, usrec, cpiaucsl)
+
+    # Stock-indices ground truth (Bridgewater All Weather asset-class proxies
+    # — see `training/labels.py`'s `StockIndicesLabelSet`). Equities/gold/
+    # commodities (SPY/GC=F/DCOILWTICO) are already in the lake as HMM feature
+    # inputs, reused here deliberately; TLT/LQD (government/credit) are
+    # evaluation-only (`ingestion/series_catalog.EVALUATION_SERIES`).
+    equities = _label_series(s3, settings.s3_bucket_name, "SPY")
+    treasuries = _label_series(s3, settings.s3_bucket_name, "TLT")
+    gold = _label_series(s3, settings.s3_bucket_name, "GC=F")
+    commodities = _label_series(s3, settings.s3_bucket_name, "DCOILWTICO")
+    credit = _label_series(s3, settings.s3_bucket_name, "LQD")
+    stock_indices_labels = build_stock_indices_label_set(
+        equities, treasuries, gold, commodities, credit
+    )
 
     report = run_evaluation(
         dataset.growth_df,
         dataset.inflation_df,
-        labels,
+        fred_labels,
+        stock_indices_labels,
         feature_config,
         DEFAULT_HYPERPARAMETERS,
         dev_end=pd.Timestamp(args.dev_end),

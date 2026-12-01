@@ -51,7 +51,7 @@ from market_regime_detector.training.calibration import (
 )
 from market_regime_detector.training.dataset import build_dataset
 from market_regime_detector.training.evaluation import walk_forward_evaluate
-from market_regime_detector.training.labels import build_label_set
+from market_regime_detector.training.labels import build_fred_label_set
 from market_regime_detector.training.scoring import (
     accuracy,
     auc,
@@ -189,7 +189,7 @@ def main() -> None:
         result: pd.Series = df.sort_values("date").groupby("date")["value"].last()
         return result
 
-    labels = build_label_set(
+    labels = build_fred_label_set(
         _label_series("CFNAIMA3"), _label_series("USREC"), _label_series("CPIAUCSL")
     )
 
