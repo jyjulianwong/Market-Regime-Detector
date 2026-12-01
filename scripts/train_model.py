@@ -27,7 +27,7 @@ from market_regime_detector.common.settings import get_settings
 from market_regime_detector.ingestion.lake import read_series
 from market_regime_detector.training.build_model import train_and_save_model
 from market_regime_detector.training.dataset import build_dataset
-from market_regime_detector.training.labels import build_label_set
+from market_regime_detector.training.labels import build_fred_label_set
 
 logger = logging.getLogger(__name__)
 
@@ -88,7 +88,7 @@ def main() -> None:
     # calibrator from its own ground-truth label, the same evaluation-only
     # series `scripts/evaluate_model.py` already reads from the lake (never
     # fed to the HMM as a feature — see `training/labels.py`).
-    labels = build_label_set(
+    labels = build_fred_label_set(
         _label_series("CFNAIMA3"), _label_series("USREC"), _label_series("CPIAUCSL")
     )
 

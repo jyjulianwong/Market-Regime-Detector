@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Score a named `FeatureConfig` (default `v1`, see `common.feature_config.FEATURE_CONFIGS`)
 with `training.build_model.DEFAULT_HYPERPARAMETERS` against four causal baselines,
-writing `evaluation.json` and `evaluation.md` to `--output-dir`.
+scored against two independent ground truths (FRED macro data and a Bridgewater
+All Weather stock-indices composite — see `training/labels.py`), writing
+`evaluation.json` and `evaluation.md` to `--output-dir`.
 
 Usage:
     uv run python scripts/evaluate_model.py --start 2000-01-01 \
-        --output-dir ./evaluation/allweather-hmm2naive-us/baseline-v1
+        --output-dir ./evaluation/allweather-hmm2naive-us/v1-baseline
     uv run python scripts/evaluate_model.py --start 2000-01-01 \
         --output-dir ./evaluation/allweather-hmm2naive-us/dev --dev-end 2018-12-31 --dev-only
     uv run python scripts/evaluate_model.py --start 2000-01-01 \
-        --output-dir ./evaluation/allweather-hmm2naive-us/v2 --feature-config v2
+        --output-dir ./evaluation/allweather-hmm2naive-us/v3 --feature-config v3
 
 A thin wrapper around `market_regime_detector.training` — no scoring logic of its
 own. This never changes features, hyperparameters, or the model itself; it only
@@ -19,9 +21,10 @@ measures what's already there.
 import argparse
 import json
 import logging
+import math
 from datetime import date
 from pathlib import Path
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING, Any, cast
 
 import pandas as pd
 
@@ -34,7 +37,10 @@ from market_regime_detector.ingestion.lake import read_series
 from market_regime_detector.training.build_model import DEFAULT_HYPERPARAMETERS
 from market_regime_detector.training.dataset import build_dataset
 from market_regime_detector.training.harness import render_evaluation_markdown, run_evaluation
-from market_regime_detector.training.labels import build_label_set
+from market_regime_detector.training.labels import (
+    build_fred_label_set,
+    build_stock_indices_label_set,
+)
 
 if TYPE_CHECKING:
     # boto3-stubs is dev-only (see pyproject.toml) — never installed in a deployed
@@ -77,14 +83,35 @@ def _parse_args() -> argparse.Namespace:
 
 
 def _label_series(s3: "S3Client", bucket: str, series_id: str) -> pd.Series:
-    """Reads one evaluation-only series from the lake and collapses it to a plain
-    date-indexed `pd.Series`. These are non-vintage (brief's evaluation series),
+    """Reads one ground-truth-label input series from the lake (FRED's
+    CFNAIMA3/USREC/CPIAUCSL, or a stock-indices asset proxy — some of which,
+    e.g. SPY/GC=F/DCOILWTICO, double as HMM feature inputs elsewhere) and
+    collapses it to a plain date-indexed `pd.Series`. These are all non-vintage,
     so "take the last value per date" is a defensive dedupe, not a real vintage
     resolution — `realtime_start` already equals `date` for every row.
     """
     df = read_series(s3, bucket, series_id)
     result: pd.Series = df.sort_values("date").groupby("date")["value"].last()
     return result
+
+
+def _json_safe(value: Any) -> Any:
+    """`json.dumps` writes the bare literals `NaN`/`Infinity` by default, which
+    are not valid JSON — `training/scoring.py` legitimately produces
+    `float("nan")` for a split/model with no data to score (e.g. an empty
+    calibration table), so this isn't a bug to fix upstream, just a value
+    `run_evaluation`'s in-memory report (and `render_evaluation_markdown`,
+    which prints `nan` as text just fine) can carry but `evaluation.json`
+    can't. Recurses through dicts/lists only; `run_evaluation`'s report never
+    contains any other container type.
+    """
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    if isinstance(value, dict):
+        return {key: _json_safe(v) for key, v in value.items()}
+    if isinstance(value, list):
+        return [_json_safe(v) for v in value]
+    return value
 
 
 def main() -> None:
@@ -109,14 +136,29 @@ def main() -> None:
         logger.warning(warning)
 
     cfnai = _label_series(s3, settings.s3_bucket_name, "CFNAIMA3")
-    cpi = _label_series(s3, settings.s3_bucket_name, "CPIAUCSL")
+    cpiaucsl = _label_series(s3, settings.s3_bucket_name, "CPIAUCSL")
     usrec = _label_series(s3, settings.s3_bucket_name, "USREC")
-    labels = build_label_set(cfnai, usrec, cpi)
+    fred_labels = build_fred_label_set(cfnai, usrec, cpiaucsl)
+
+    # Stock-indices ground truth (Bridgewater All Weather asset-class proxies
+    # — see `training/labels.py`'s `StockIndicesLabelSet`). Equities/gold/
+    # commodities (SPY/GC=F/DCOILWTICO) are already in the lake as HMM feature
+    # inputs, reused here deliberately; TLT/LQD (government/credit) are
+    # evaluation-only (`ingestion/series_catalog.EVALUATION_SERIES`).
+    equities = _label_series(s3, settings.s3_bucket_name, "SPY")
+    treasuries = _label_series(s3, settings.s3_bucket_name, "TLT")
+    gold = _label_series(s3, settings.s3_bucket_name, "GC=F")
+    commodities = _label_series(s3, settings.s3_bucket_name, "DCOILWTICO")
+    credit = _label_series(s3, settings.s3_bucket_name, "LQD")
+    stock_indices_labels = build_stock_indices_label_set(
+        equities, treasuries, gold, commodities, credit
+    )
 
     report = run_evaluation(
         dataset.growth_df,
         dataset.inflation_df,
-        labels,
+        fred_labels,
+        stock_indices_labels,
         feature_config,
         DEFAULT_HYPERPARAMETERS,
         dev_end=pd.Timestamp(args.dev_end),
@@ -133,7 +175,9 @@ def main() -> None:
     }
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    (args.output_dir / "evaluation.json").write_text(json.dumps(report, indent=2, default=str))
+    (args.output_dir / "evaluation.json").write_text(
+        json.dumps(_json_safe(report), indent=2, default=str)
+    )
     (args.output_dir / "evaluation.md").write_text(render_evaluation_markdown(report, metadata))
     logger.info("evaluation written to %s", args.output_dir)
 

@@ -11,7 +11,7 @@ from market_regime_detector.common.feature_config import (
     Frequency,
 )
 from market_regime_detector.training.build_model import HMMHyperparameters, train_and_save_model
-from market_regime_detector.training.labels import LabelSet
+from market_regime_detector.training.labels import FredLabelSet
 
 
 def _feature(name: str, axis: Axis, sign: int) -> FeatureDefinition:
@@ -132,7 +132,7 @@ def test_train_and_save_model_with_labels_fits_shrink_calibrator(tmp_path: Path)
 
     growth_label = pd.Series([1.0, 0.0, 1.0, 1.0], index=growth_df.index[:4])  # mean=0.75
     inflation_label = pd.Series([0.0, 0.0, 1.0, 0.0], index=inflation_df.index[:4])  # mean=0.25
-    labels = LabelSet(
+    labels = FredLabelSet(
         growth=growth_label,
         growth_recession=growth_label,
         inflation=inflation_label,

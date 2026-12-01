@@ -51,7 +51,7 @@ from market_regime_detector.training.calibration import (
 )
 from market_regime_detector.training.dataset import build_dataset
 from market_regime_detector.training.evaluation import walk_forward_evaluate
-from market_regime_detector.training.labels import build_label_set
+from market_regime_detector.training.labels import build_fred_label_set
 from market_regime_detector.training.scoring import (
     accuracy,
     auc,
@@ -189,7 +189,7 @@ def main() -> None:
         result: pd.Series = df.sort_values("date").groupby("date")["value"].last()
         return result
 
-    labels = build_label_set(
+    labels = build_fred_label_set(
         _label_series("CFNAIMA3"), _label_series("USREC"), _label_series("CPIAUCSL")
     )
 
@@ -207,7 +207,7 @@ def main() -> None:
     }
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    (args.output_dir / "calibration_evaluation.json").write_text(json.dumps(report, indent=2))
+    (args.output_dir / "evaluation.json").write_text(json.dumps(report, indent=2))
     logger.info("calibration evaluation written to %s", args.output_dir)
 
     for axis_name, axis_report in report.items():

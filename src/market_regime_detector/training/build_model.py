@@ -14,7 +14,7 @@ from market_regime_detector.training.calibration import (
     identity_shrink_calibrator,
 )
 from market_regime_detector.training.evaluation import walk_forward_evaluate
-from market_regime_detector.training.labels import LabelSet
+from market_regime_detector.training.labels import FredLabelSet
 from market_regime_detector.training.report import (
     combine_quadrant_probabilities,
     compare_to_baseline,
@@ -61,7 +61,7 @@ def train_and_save_model(
     inflation_df: pd.DataFrame,
     feature_config: FeatureConfig = FEATURE_CONFIG_V1,
     hyperparameters: HMMHyperparameters = DEFAULT_HYPERPARAMETERS,
-    labels: LabelSet | None = None,
+    labels: FredLabelSet | None = None,
 ) -> None:
     """Fits both HMMs on the full history (what gets saved — walk-forward fits below
     are diagnostic only, never saved), runs walk-forward evaluation + baseline +
