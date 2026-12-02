@@ -1,9 +1,9 @@
 # Evaluation report
 
-Dataset `ds-f760c99a680be048`, feature config `v3`
-(hash `c5e2fdfd01d4c517ec07fbe12a377cac6b26496aed4c78d492abe8a8cc2551e4`), git sha `b125e54b2af5ad9257175b3148288e082bfbb2c7`.
-Scored `2000-01-01` to `2026-12-01`.
-Label lag: 1 month(s) (FRED), 0 month(s) (stock indices). Dev/holdout split at
+Dataset `ds-839d546c25bf6251`, feature config `v3`
+(hash `c5e2fdfd01d4c517ec07fbe12a377cac6b26496aed4c78d492abe8a8cc2551e4`), git sha `2b05c988e11a4d22884e7ca0e7a1afed0e28e058`.
+Scored `2000-01-01` to `2026-12-02`.
+Label lag: 1 month(s) (FRED), 0 month(s) (stock indices, both versions — market data has no publication delay). Dev/holdout split at
 `2016-12-31`
 (holdout included).
 
@@ -19,12 +19,28 @@ Label lag: 1 month(s) (FRED), 0 month(s) (stock indices). Dev/holdout split at
 **Stock-indices ground truth** (Bridgewater All Weather quadrant mapping,
 combined the same sign-weighted-composite way `training/baseline.py` combines
 FRED feature composites — see `training/labels.py`'s `StockIndicesLabelSet`
-docstring for the full reasoning):
+docstring for the full reasoning), in **two** versions:
 
 - **growth**: sign-weighted composite of equities (+1), credit (+1), and
   government bonds (-1) monthly returns; 1.0 if the composite is >= 0.
 - **inflation**: sign-weighted composite of gold (+1), commodities (+1), and
   government bonds (-1) monthly returns; 1.0 if the composite is >= 0.
+- **`_current`**: the composite above, dated at its own month-end — "did
+  markets move this calendar month the way the regime would predict."
+- **`_lagging`**: the same composite, re-dated `3` months later. Markets
+  are a well-documented leading indicator of realized macro data, not a
+  same-month mirror of it — this project's own empirical check (correlating
+  each composite against its FRED counterpart at lags -6..+6 months) found the
+  strongest same-direction relationship with the market composite leading by
+  2-3 months (peak correlation ~0.34 for growth at a 3-month lead, ~0.51 for
+  inflation at a 2-month lead, vs. ~0 at lag 0 for both). `_lagging` re-times
+  the market signal onto the month it was actually anticipating, so it asks
+  the *same* question the `_fred` label set does ("did the nowcast match the
+  eventually-realized state of this month"), just sourced from re-timed market
+  data instead of official statistics. `_current` is kept alongside it
+  deliberately — it answers a genuinely different question (concurrent market
+  agreement, not re-timed realized-state agreement), not a strictly worse
+  version of `_lagging`.
 
 ## Caveats
 
@@ -35,7 +51,7 @@ docstring for the full reasoning):
 - Small sample: wide confidence intervals are expected and should not be
   over-interpreted as "no difference."
 - `rule`/`hmm_current` produce one prediction regardless of label set, so only
-  their *scores* differ between the two sections below; `climatology`/
+  their *scores* differ between the three sections below; `climatology`/
   `persistence`/`logistic` are refit separately per label set, so their
   predictions genuinely differ too.
 
@@ -329,7 +345,7 @@ proxy exists to score this against the stock-indices ground truth instead.
 None.
 
 
-# Scored against Stock-indices ground truth (did markets subsequently behave as if it did)
+# Scored against Stock-indices ground truth, concurrent (did markets move this same month as if it did)
 
 ## Growth axis
 
@@ -359,8 +375,8 @@ None.
 |:------------|----:|-----------:|:--------------------------------|------:|-----------:|-------:|
 | climatology |  93 |     0.6731 | 0.000 [0.000, 0.000]            | 0.566 |      0.602 | 0.0382 |
 | persistence |  93 |     0.6845 | -0.017 [-0.048, 0.015]          | 0.376 |      0.602 | 0.0866 |
-| rule        |  93 |     0.9531 | -0.416 [-0.816, -0.133]         | 0.457 |      0.441 | 0.2806 |
-| logistic    |  93 |     0.7409 | -0.101 [-0.210, 0.023]          | 0.543 |      0.548 | 0.2118 |
+| rule        |  93 |     0.953  | -0.416 [-0.816, -0.133]         | 0.457 |      0.441 | 0.2806 |
+| logistic    |  93 |     0.7412 | -0.101 [-0.211, 0.023]          | 0.542 |      0.548 | 0.2119 |
 | hmm_current |  93 |     3.7117 | -4.515 [-5.963, -3.267]         | 0.461 |      0.452 | 0.5266 |
 
 #### Behaviour (holdout)
@@ -379,8 +395,8 @@ None.
 |:------------|----:|-----------:|:--------------------------------|------:|-----------:|-------:|
 | climatology |  93 |     0.6731 | 0.000 [0.000, 0.000]            | 0.566 |      0.602 | 0.0382 |
 | persistence |  93 |     0.6845 | -0.017 [-0.048, 0.015]          | 0.376 |      0.602 | 0.0866 |
-| rule        |  93 |     0.9531 | -0.416 [-0.816, -0.133]         | 0.457 |      0.441 | 0.2806 |
-| logistic    |  93 |     0.7409 | -0.101 [-0.210, 0.023]          | 0.543 |      0.548 | 0.2118 |
+| rule        |  93 |     0.953  | -0.416 [-0.816, -0.133]         | 0.457 |      0.441 | 0.2806 |
+| logistic    |  93 |     0.7412 | -0.101 [-0.211, 0.023]          | 0.542 |      0.548 | 0.2119 |
 | hmm_current |  93 |     3.7117 | -4.515 [-5.963, -3.267]         | 0.461 |      0.452 | 0.5266 |
 
 #### Behaviour (all)
@@ -431,8 +447,8 @@ None.
 |:------------|----:|-----------:|:--------------------------------|------:|-----------:|-------:|
 | climatology | 119 |     0.6806 | 0.000 [0.000, 0.000]            | 0.61  |      0.58  | 0.0398 |
 | persistence | 119 |     0.6665 | 0.021 [0.009, 0.033]            | 0.8   |      0.58  | 0.0376 |
-| rule        | 119 |     0.691  | -0.015 [-0.173, 0.111]          | 0.65  |      0.655 | 0.12   |
-| logistic    | 119 |     0.4536 | 0.334 [0.179, 0.467]            | 0.886 |      0.807 | 0.0831 |
+| rule        | 119 |     0.6908 | -0.015 [-0.172, 0.111]          | 0.65  |      0.655 | 0.1199 |
+| logistic    | 119 |     0.4539 | 0.333 [0.179, 0.467]            | 0.886 |      0.807 | 0.0833 |
 | hmm_current | 119 |     1.5704 | -1.307 [-2.039, -0.611]         | 0.715 |      0.672 | 0.2942 |
 
 #### Behaviour (holdout)
@@ -451,8 +467,8 @@ None.
 |:------------|----:|-----------:|:--------------------------------|------:|-----------:|-------:|
 | climatology | 224 |     0.6863 | 0.000 [0.000, 0.000]            | 0.556 |      0.545 | 0.007  |
 | persistence | 224 |     0.7009 | -0.021 [-0.038, -0.004]         | 0.441 |      0.545 | 0.0317 |
-| rule        | 224 |     0.6474 | 0.057 [-0.044, 0.152]           | 0.7   |      0.674 | 0.0827 |
-| logistic    | 224 |     0.4747 | 0.308 [0.194, 0.401]            | 0.862 |      0.786 | 0.0443 |
+| rule        | 224 |     0.6472 | 0.057 [-0.044, 0.152]           | 0.7   |      0.674 | 0.0826 |
+| logistic    | 224 |     0.4748 | 0.308 [0.194, 0.401]            | 0.862 |      0.786 | 0.0444 |
 | hmm_current | 224 |     1.6673 | -1.429 [-2.018, -0.906]         | 0.729 |      0.665 | 0.2875 |
 
 #### Behaviour (all)
@@ -493,8 +509,8 @@ None.
 |:------------|-----------:|--------:|------:|-----------:|
 | climatology |     0.6773 |  0.2421 | 0.562 |      0.59  |
 | persistence |     0.6744 |  0.2406 | 0.63  |      0.59  |
-| rule        |     0.806  |  0.2795 | 0.558 |      0.561 |
-| logistic    |     0.5796 |  0.1974 | 0.761 |      0.693 |
+| rule        |     0.8058 |  0.2794 | 0.558 |      0.561 |
+| logistic    |     0.5799 |  0.1975 | 0.761 |      0.693 |
 | hmm_current |     2.5097 |  0.3961 | 0.577 |      0.575 |
 
 ### all
@@ -503,8 +519,8 @@ None.
 |:------------|-----------:|--------:|------:|-----------:|
 | climatology |     0.6824 |  0.2447 | 0.561 |      0.562 |
 | persistence |     0.6961 |  0.2513 | 0.44  |      0.562 |
-| rule        |     0.737  |  0.255  | 0.623 |      0.606 |
-| logistic    |     0.5528 |  0.1855 | 0.79  |      0.716 |
+| rule        |     0.7369 |  0.255  | 0.623 |      0.606 |
+| logistic    |     0.553  |  0.1856 | 0.789 |      0.716 |
 | hmm_current |     2.2671 |  0.3644 | 0.628 |      0.603 |
 
 ## Quadrant-level log loss
@@ -513,9 +529,202 @@ None.
 |:------------|---------------:|-------------------:|---------------:|
 | climatology |            nan |             1.3505 |         1.3505 |
 | persistence |            nan |             1.3431 |         1.3431 |
-| rule        |            nan |             1.6878 |         1.6878 |
-| logistic    |            nan |             1.2165 |         1.2165 |
-| hmm_current |            nan |             5.175  |         5.175  |
+| rule        |            nan |             1.6874 |         1.6874 |
+| logistic    |            nan |             1.2172 |         1.2172 |
+| hmm_current |            nan |             5.1749 |         5.1749 |
+
+## Walk-forward coverage gaps (skipped folds)
+
+None.
+
+
+# Scored against Stock-indices ground truth, re-timed for markets' empirical lead over FRED (did markets, ~3 months earlier, anticipate that it did)
+
+## Growth axis
+
+### dev
+
+| model       |   n |   log_loss | skill_vs_climatology [95% CI]   | auc   |   accuracy |   ece |
+|:------------|----:|-----------:|:--------------------------------|:------|-----------:|------:|
+| climatology |   0 |        nan | nan [nan, nan]                  |       |        nan |   nan |
+| persistence |   0 |        nan | nan [nan, nan]                  |       |        nan |   nan |
+| rule        |   0 |        nan | nan [nan, nan]                  |       |        nan |   nan |
+| logistic    |   0 |        nan | nan [nan, nan]                  |       |        nan |   nan |
+| hmm_current |   0 |        nan | nan [nan, nan]                  |       |        nan |   nan |
+
+#### Behaviour (dev)
+
+| model       |   flip_rate_per_year |   mean_regime_duration_months |
+|:------------|---------------------:|------------------------------:|
+| climatology |                    0 |                           nan |
+| persistence |                    0 |                           nan |
+| rule        |                    0 |                           nan |
+| logistic    |                    0 |                           nan |
+| hmm_current |                    0 |                           nan |
+
+### holdout
+
+| model       |   n |   log_loss | skill_vs_climatology [95% CI]   |   auc |   accuracy |    ece |
+|:------------|----:|-----------:|:--------------------------------|------:|-----------:|-------:|
+| climatology |  93 |     0.6666 | 0.000 [0.000, 0.000]            | 0.581 |      0.624 | 0.0585 |
+| persistence |  93 |     0.7078 | -0.062 [-0.088, -0.033]         | 0.188 |      0.613 | 0.2106 |
+| rule        |  93 |     0.8417 | -0.263 [-0.447, -0.083]         | 0.538 |      0.441 | 0.2746 |
+| logistic    |  93 |     0.7189 | -0.078 [-0.220, 0.041]          | 0.552 |      0.591 | 0.1392 |
+| hmm_current |  93 |     3.6115 | -4.418 [-5.814, -3.092]         | 0.491 |      0.473 | 0.5001 |
+
+#### Behaviour (holdout)
+
+| model       |   flip_rate_per_year |   mean_regime_duration_months |
+|:------------|---------------------:|------------------------------:|
+| climatology |                 0    |                         93    |
+| persistence |                 0.26 |                         31    |
+| rule        |                 1.55 |                          7.15 |
+| logistic    |                 3.74 |                          3.1  |
+| hmm_current |                 1.29 |                          8.45 |
+
+### all
+
+| model       |   n |   log_loss | skill_vs_climatology [95% CI]   |   auc |   accuracy |    ece |
+|:------------|----:|-----------:|:--------------------------------|------:|-----------:|-------:|
+| climatology |  93 |     0.6666 | 0.000 [0.000, 0.000]            | 0.581 |      0.624 | 0.0585 |
+| persistence |  93 |     0.7078 | -0.062 [-0.088, -0.033]         | 0.188 |      0.613 | 0.2106 |
+| rule        |  93 |     0.8417 | -0.263 [-0.447, -0.083]         | 0.538 |      0.441 | 0.2746 |
+| logistic    |  93 |     0.7189 | -0.078 [-0.220, 0.041]          | 0.552 |      0.591 | 0.1392 |
+| hmm_current |  93 |     3.6115 | -4.418 [-5.814, -3.092]         | 0.491 |      0.473 | 0.5001 |
+
+#### Behaviour (all)
+
+| model       |   flip_rate_per_year |   mean_regime_duration_months |
+|:------------|---------------------:|------------------------------:|
+| climatology |                 0    |                         93    |
+| persistence |                 0.26 |                         31    |
+| rule        |                 1.55 |                          7.15 |
+| logistic    |                 3.74 |                          3.1  |
+| hmm_current |                 1.29 |                          8.45 |
+
+### Coverage
+
+| model       |   n_months_available |   n_months_in_comparison |
+|:------------|---------------------:|-------------------------:|
+| climatology |                   93 |                       93 |
+| persistence |                   93 |                       93 |
+| rule        |                   93 |                       93 |
+| logistic    |                   93 |                       93 |
+| hmm_current |                   93 |                       93 |
+
+## Inflation axis
+
+### dev
+
+| model       |   n |   log_loss | skill_vs_climatology [95% CI]   |   auc |   accuracy |    ece |
+|:------------|----:|-----------:|:--------------------------------|------:|-----------:|-------:|
+| climatology | 105 |     0.692  | 0.000 [0.000, 0.000]            | 0.646 |      0.495 | 0.0571 |
+| persistence | 105 |     0.7229 | -0.045 [-0.058, -0.028]         | 0.24  |      0.486 | 0.1006 |
+| rule        | 105 |     0.8555 | -0.236 [-0.424, -0.069]         | 0.471 |      0.476 | 0.2225 |
+| logistic    | 105 |     0.7151 | -0.033 [-0.108, 0.027]          | 0.532 |      0.495 | 0.1187 |
+| hmm_current | 105 |     2.8816 | -3.164 [-3.891, -2.486]         | 0.555 |      0.514 | 0.4433 |
+
+#### Behaviour (dev)
+
+| model       |   flip_rate_per_year |   mean_regime_duration_months |
+|:------------|---------------------:|------------------------------:|
+| climatology |                 0    |                        105    |
+| persistence |                 0.23 |                         35    |
+| rule        |                 4.46 |                          2.62 |
+| logistic    |                 3.09 |                          3.75 |
+| hmm_current |                 1.6  |                          7    |
+
+### holdout
+
+| model       |   n |   log_loss | skill_vs_climatology [95% CI]   |   auc |   accuracy |    ece |
+|:------------|----:|-----------:|:--------------------------------|------:|-----------:|-------:|
+| climatology | 119 |     0.6788 | 0.000 [0.000, 0.000]            | 0.613 |      0.597 | 0.0601 |
+| persistence | 119 |     0.6613 | 0.026 [0.014, 0.038]            | 0.86  |      0.597 | 0.062  |
+| rule        | 119 |     0.745  | -0.098 [-0.226, 0.027]          | 0.541 |      0.471 | 0.2029 |
+| logistic    | 119 |     0.6644 | 0.021 [-0.078, 0.124]           | 0.598 |      0.605 | 0.078  |
+| hmm_current | 119 |     2.3328 | -2.436 [-3.230, -1.740]         | 0.526 |      0.538 | 0.4131 |
+
+#### Behaviour (holdout)
+
+| model       |   flip_rate_per_year |   mean_regime_duration_months |
+|:------------|---------------------:|------------------------------:|
+| climatology |                 0    |                        119    |
+| persistence |                 0    |                        119    |
+| rule        |                 3.13 |                          3.72 |
+| logistic    |                 3.33 |                          3.5  |
+| hmm_current |                 2.32 |                          4.96 |
+
+### all
+
+| model       |   n |   log_loss | skill_vs_climatology [95% CI]   |   auc |   accuracy |    ece |
+|:------------|----:|-----------:|:--------------------------------|------:|-----------:|-------:|
+| climatology | 224 |     0.685  | 0.000 [0.000, 0.000]            | 0.567 |      0.549 | 0.0051 |
+| persistence | 224 |     0.6901 | -0.008 [-0.021, 0.007]          | 0.522 |      0.545 | 0.0191 |
+| rule        | 224 |     0.7968 | -0.163 [-0.271, -0.056]         | 0.517 |      0.473 | 0.2032 |
+| logistic    | 224 |     0.6882 | -0.005 [-0.069, 0.058]          | 0.576 |      0.554 | 0.0881 |
+| hmm_current | 224 |     2.59   | -2.781 [-3.279, -2.274]         | 0.537 |      0.527 | 0.4242 |
+
+#### Behaviour (all)
+
+| model       |   flip_rate_per_year |   mean_regime_duration_months |
+|:------------|---------------------:|------------------------------:|
+| climatology |                 0    |                        224    |
+| persistence |                 0.11 |                         74.67 |
+| rule        |                 3.75 |                          3.15 |
+| logistic    |                 3.21 |                          3.67 |
+| hmm_current |                 1.98 |                          5.89 |
+
+### Coverage
+
+| model       |   n_months_available |   n_months_in_comparison |
+|:------------|---------------------:|-------------------------:|
+| climatology |                  224 |                      224 |
+| persistence |                  224 |                      224 |
+| rule        |                  224 |                      224 |
+| logistic    |                  224 |                      224 |
+| hmm_current |                  224 |                      224 |
+
+## Overall (growth + inflation pooled)
+
+### dev
+
+| model       |   log_loss |   brier |   auc |   accuracy |
+|:------------|-----------:|--------:|------:|-----------:|
+| climatology |     0.692  |  0.2494 | 0.646 |      0.495 |
+| persistence |     0.7229 |  0.2647 | 0.24  |      0.486 |
+| rule        |     0.8555 |  0.3087 | 0.471 |      0.476 |
+| logistic    |     0.7151 |  0.2586 | 0.532 |      0.495 |
+| hmm_current |     2.8816 |  0.4398 | 0.555 |      0.514 |
+
+### holdout
+
+| model       |   log_loss |   brier |   auc |   accuracy |
+|:------------|-----------:|--------:|------:|-----------:|
+| climatology |     0.6734 |  0.2402 | 0.568 |      0.608 |
+| persistence |     0.6817 |  0.2442 | 0.567 |      0.604 |
+| rule        |     0.7874 |  0.2836 | 0.529 |      0.458 |
+| logistic    |     0.6883 |  0.2457 | 0.576 |      0.599 |
+| hmm_current |     2.8937 |  0.4486 | 0.499 |      0.509 |
+
+### all
+
+| model       |   log_loss |   brier |   auc |   accuracy |
+|:------------|-----------:|--------:|------:|-----------:|
+| climatology |     0.6796 |  0.2433 | 0.576 |      0.571 |
+| persistence |     0.6953 |  0.251  | 0.441 |      0.565 |
+| rule        |     0.81   |  0.2919 | 0.511 |      0.464 |
+| logistic    |     0.6972 |  0.25   | 0.568 |      0.565 |
+| hmm_current |     2.8897 |  0.4457 | 0.509 |      0.511 |
+
+## Quadrant-level log loss
+
+| model       |   dev_log_loss |   holdout_log_loss |   all_log_loss |
+|:------------|---------------:|-------------------:|---------------:|
+| climatology |            nan |             1.3429 |         1.3429 |
+| persistence |            nan |             1.3623 |         1.3623 |
+| rule        |            nan |             1.6008 |         1.6008 |
+| logistic    |            nan |             1.3787 |         1.3787 |
+| hmm_current |            nan |             5.9699 |         5.9699 |
 
 ## Walk-forward coverage gaps (skipped folds)
 

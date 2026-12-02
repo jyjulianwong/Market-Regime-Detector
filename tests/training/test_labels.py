@@ -176,7 +176,8 @@ def test_inflation_label_stock_indices_is_down_when_bonds_outperform_gold_and_co
 
 def test_build_stock_indices_label_set_defaults_to_no_label_lag() -> None:
     """Unlike `FredLabelSet` (`label_lag_months=1`, CFNAI/CPI publish a month
-    behind), market closes are same-day knowledge — no lag to apply."""
+    behind), market closes are same-day knowledge — no publication lag to
+    apply, for either the `_current` or `_lagging` version."""
     warm_up = _warm_up_pct_changes(24)
     equities = _price_series("2020-01-01", 100.0, [*warm_up, 0.20])
     treasuries = _price_series("2020-01-01", 100.0, [*warm_up, -0.20])
@@ -187,5 +188,48 @@ def test_build_stock_indices_label_set_defaults_to_no_label_lag() -> None:
     label_set = build_stock_indices_label_set(equities, treasuries, gold, commodities, credit)
 
     assert label_set.label_lag_months == 0
-    assert label_set.growth.iloc[-1] == 1.0
-    assert label_set.inflation.iloc[-1] == 1.0
+    assert label_set.growth_current.iloc[-1] == 1.0
+    assert label_set.inflation_current.iloc[-1] == 1.0
+
+
+def test_build_stock_indices_label_set_lagging_defaults_to_three_months() -> None:
+    warm_up = _warm_up_pct_changes(24)
+    equities = _price_series("2020-01-01", 100.0, [*warm_up, 0.20])
+    treasuries = _price_series("2020-01-01", 100.0, [*warm_up, -0.20])
+    gold = _price_series("2020-01-01", 100.0, [*warm_up, 0.20])
+    commodities = _price_series("2020-01-01", 100.0, [*warm_up, 0.20])
+    credit = _price_series("2020-01-01", 100.0, [*warm_up, 0.20])
+
+    label_set = build_stock_indices_label_set(equities, treasuries, gold, commodities, credit)
+
+    assert label_set.leading_indicator_lag_months == 3
+
+
+def test_stock_indices_lagging_labels_are_the_current_ones_re_dated_three_months_later() -> None:
+    """`_lagging` must carry the exact same values as `_current`, just moved
+    `leading_indicator_lag_months` months later on the calendar — re-dating,
+    not recomputing. Use a custom lag so the test doesn't coincidentally pass
+    at the library default.
+    """
+    warm_up = _warm_up_pct_changes(24)
+    equities = _price_series("2020-01-01", 100.0, [*warm_up, 0.20, -0.05])
+    treasuries = _price_series("2020-01-01", 100.0, [*warm_up, -0.20, 0.05])
+    gold = _price_series("2020-01-01", 100.0, [*warm_up, 0.20, -0.05])
+    commodities = _price_series("2020-01-01", 100.0, [*warm_up, 0.20, -0.05])
+    credit = _price_series("2020-01-01", 100.0, [*warm_up, 0.20, -0.05])
+
+    label_set = build_stock_indices_label_set(
+        equities, treasuries, gold, commodities, credit, leading_indicator_lag_months=2
+    )
+
+    assert label_set.leading_indicator_lag_months == 2
+    expected_index = pd.DatetimeIndex(label_set.growth_current.index) + pd.offsets.MonthEnd(2)
+    pd.testing.assert_index_equal(
+        pd.DatetimeIndex(label_set.growth_lagging.index), pd.DatetimeIndex(expected_index)
+    )
+    np.testing.assert_array_equal(
+        label_set.growth_lagging.to_numpy(), label_set.growth_current.to_numpy()
+    )
+    np.testing.assert_array_equal(
+        label_set.inflation_lagging.to_numpy(), label_set.inflation_current.to_numpy()
+    )

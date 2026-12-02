@@ -25,6 +25,21 @@ class FredLabelSet:
     label_lag_months: int = 1
 
 
+# How many months later a market-return composite is re-dated onto, to build
+# each axis's `*_lagging` label (see `StockIndicesLabelSet` below). Chosen from
+# this project's own empirical check (not a textbook constant): correlating
+# the growth/inflation composites against CFNAI_MA3 / the CPI-acceleration
+# signal at lags -6..+6 months found the strongest same-direction relationship
+# with the composite leading by 2-3 months (peak correlation ~0.34 for growth
+# at a 3-month lead, ~0.51 for inflation at a 2-month lead, vs. ~0 at lag 0) —
+# a well-documented "markets are a leading indicator" effect, not noise, since
+# it was consistent across both axes and many lags on either side of the peak
+# were checked. One shared value is used for both axes for schema simplicity,
+# even though inflation's own peak was a month earlier — see CLAUDE.md's
+# Training section for the full writeup and the two axes' individual numbers.
+LEADING_INDICATOR_LAG_MONTHS = 3
+
+
 @dataclass(frozen=True)
 class StockIndicesLabelSet:
     """Ground truth for scoring only, derived from asset-class monthly returns
@@ -37,17 +52,39 @@ class StockIndicesLabelSet:
     combines FRED feature composites — see `growth_label_stock_indices`/
     `inflation_label_stock_indices` below for the exact sign table.
 
+    Carries **two** differently-timed versions of each axis's label, because
+    markets are a leading indicator of CFNAI/CPI-style realized macro data,
+    not a same-month mirror of it (see `LEADING_INDICATOR_LAG_MONTHS` above):
+
+    - `*_current`: the composite dated at its own month-end — "did markets
+      move, during this calendar month, the way the regime would predict."
+      Answers a different question from the FRED label set (concurrent market
+      behavior, not concurrent economic reality), on purpose.
+    - `*_lagging`: the same composite, re-dated `LEADING_INDICATOR_LAG_MONTHS`
+      months later, so the value used as decision month `t`'s label is the one
+      the composite actually held at `t - LEADING_INDICATOR_LAG_MONTHS` — i.e.
+      the market reading that was empirically anticipating month `t`'s real
+      economic conditions. This is the fairer like-for-like comparison against
+      the `_fred` label set's own concurrent framing (both then ask "did the
+      nowcast match the eventually-realized state of month `t`"), just sourced
+      from market data re-timed to actually describe month `t`.
+
     No `label_lag_months` publication lag the way CFNAI/CPI have — a market
     close is same-day knowledge, the same reasoning `publication_lag_days=0`
-    uses for daily market features in `common/feature_config.py` — and no
-    `growth_recession` analogue, since NBER recessions have no market-return
-    equivalent; this type simply omits the field rather than carrying one that
-    would always be meaningless.
+    uses for daily market features in `common/feature_config.py` — true for
+    both `*_current` and `*_lagging` (re-dating onto an *earlier* decision
+    month only ever uses older, already-knowable market data, never a future
+    one). No `growth_recession` analogue either, since NBER recessions have no
+    market-return equivalent; this type simply omits the field rather than
+    carrying one that would always be meaningless.
     """
 
-    growth: pd.Series
-    inflation: pd.Series
+    growth_current: pd.Series
+    inflation_current: pd.Series
+    growth_lagging: pd.Series
+    inflation_lagging: pd.Series
     label_lag_months: int = 0
+    leading_indicator_lag_months: int = LEADING_INDICATOR_LAG_MONTHS
 
 
 def _to_month_end(series: pd.Series) -> pd.Series:
@@ -192,6 +229,21 @@ def inflation_label_stock_indices(
     return _signed_composite_label(returns, signs)
 
 
+def _relabel_later(series: pd.Series, months: int) -> pd.Series:
+    """Moves every value `months` months later on the calendar — the value
+    originally dated `d` becomes the value at `d + months` months, keeping the
+    month-end convention (`pd.offsets.MonthEnd` rolls onto the target month's
+    actual end, not a naive `+months` on the day-of-month). Builds the
+    `*_lagging` labels from the `*_current` ones: re-dating this way lines a
+    decision month `t`'s label up with the market data that was empirically
+    anticipating `t`'s real conditions, `LEADING_INDICATOR_LAG_MONTHS` months
+    before `t` — see `StockIndicesLabelSet`'s docstring.
+    """
+    relabeled = series.copy()
+    relabeled.index = series.index + pd.offsets.MonthEnd(months)
+    return relabeled
+
+
 def build_stock_indices_label_set(
     equities: pd.Series,
     treasuries: pd.Series,
@@ -199,9 +251,15 @@ def build_stock_indices_label_set(
     commodities: pd.Series,
     credit: pd.Series,
     label_lag_months: int = 0,
+    leading_indicator_lag_months: int = LEADING_INDICATOR_LAG_MONTHS,
 ) -> StockIndicesLabelSet:
+    growth_current = growth_label_stock_indices(equities, treasuries, credit)
+    inflation_current = inflation_label_stock_indices(gold, commodities, treasuries)
     return StockIndicesLabelSet(
-        growth=growth_label_stock_indices(equities, treasuries, credit),
-        inflation=inflation_label_stock_indices(gold, commodities, treasuries),
+        growth_current=growth_current,
+        inflation_current=inflation_current,
+        growth_lagging=_relabel_later(growth_current, leading_indicator_lag_months),
+        inflation_lagging=_relabel_later(inflation_current, leading_indicator_lag_months),
         label_lag_months=label_lag_months,
+        leading_indicator_lag_months=leading_indicator_lag_months,
     )

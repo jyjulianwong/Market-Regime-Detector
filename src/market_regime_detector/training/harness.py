@@ -36,7 +36,14 @@ MODEL_NAMES = ("climatology", "persistence", "rule", "logistic", "hmm_current")
 # see `_label_independent_series`/`_label_dependent_series` below.
 LABEL_INDEPENDENT_MODEL_NAMES = ("rule", "hmm_current")
 LABEL_DEPENDENT_MODEL_NAMES = ("climatology", "persistence", "logistic")
-LABEL_SETS = ("fred", "stock_indices")
+# Three independent ground truths, not two: `stock_indices_current` and
+# `stock_indices_lagging` both come from `StockIndicesLabelSet` (same asset
+# composites), just re-dated differently (see that class's docstring) — they
+# answer genuinely different questions ("did markets concurrently move with
+# the regime" vs. "did markets, re-timed for their ~3-month lead over
+# CFNAI/CPI, anticipate the regime"), so both get their own full scoring pass,
+# including their own refit of every `LABEL_DEPENDENT_MODEL_NAMES` baseline.
+LABEL_SETS = ("fred", "stock_indices_current", "stock_indices_lagging")
 DEFAULT_DEV_END = pd.Timestamp("2016-12-31")
 
 
@@ -142,13 +149,6 @@ def _label_dependent_series(
     return series, skipped_folds
 
 
-def _suffix(metrics: dict[str, Any], label_set: str) -> dict[str, Any]:
-    """Every label-related metric gets two versions in `evaluation.json`, one
-    per `LABEL_SETS` member — this is the one place that suffixing happens, so
-    every call site produces the exact same `_fred`/`_stock_indices` naming."""
-    return {f"{key}_{label_set}": value for key, value in metrics.items()}
-
-
 def _per_row_log_loss(p: pd.Series, y: pd.Series) -> pd.Series:
     """Per-month log loss contributions, aligned and clipped the same way
     `scoring.log_loss` is — needed (rather than just the scalar mean) for the
@@ -244,34 +244,39 @@ def run_evaluation(
 ) -> dict[str, Any]:
     """Scores the current (unmodified) model configuration against four causal
     baselines, over the exact same walk-forward test months the HMM itself
-    produces — against **two independent ground truths** (`LABEL_SETS`):
+    produces — against **three independent ground truths** (`LABEL_SETS`):
     `fred_labels` ("did the economy actually grow/inflate," from official FRED
-    releases) and `stock_indices_labels` ("did markets subsequently behave as
-    if it did," a Bridgewater All Weather asset-return composite — see
-    `training/labels.StockIndicesLabelSet`). Returns a single JSON-serializable
-    report dict — see `scripts/evaluate_model.py` for how it becomes
-    `evaluation.json`/`.md`.
+    releases), and two from `stock_indices_labels` (a Bridgewater All Weather
+    asset-return composite — see `training/labels.StockIndicesLabelSet`):
+    `stock_indices_current` ("did markets concurrently move as if it did") and
+    `stock_indices_lagging` ("did markets, re-timed for their empirical ~3-month
+    lead over CFNAI/CPI, anticipate that it did" — the fairer like-for-like
+    comparison against `fred_labels`' own concurrent framing).
 
-    Every label-related field in this report carries a `_fred`/`_stock_indices`
-    suffix and is computed twice, once per label set — including, for
-    `climatology`/`persistence`/`logistic` (`LABEL_DEPENDENT_MODEL_NAMES`), the
-    underlying `p_up` **prediction itself**, since those three models are each
-    fit *to* a label, not just scored against one (`_label_dependent_series`).
-    `rule`/`hmm_current` (`LABEL_INDEPENDENT_MODEL_NAMES`) share one prediction
-    across both label sets (`_label_independent_series`, called once per axis)
-    — only their *scores* differ by label set, since scoring always combines a
+    Every label-related field in this report is computed once per
+    `LABEL_SETS` member and nested under that label set's name (`[model] ->
+    [label_set] -> [metric]`, not a `_fred`/`_stock_indices_current`/
+    `_stock_indices_lagging`-suffixed key, to keep three label sets' worth of
+    metrics readable) — including, for `climatology`/`persistence`/`logistic`
+    (`LABEL_DEPENDENT_MODEL_NAMES`), the underlying `p_up` **prediction
+    itself**, since those three models are each fit *to* a label, not just
+    scored against one (`_label_dependent_series`). `rule`/`hmm_current`
+    (`LABEL_INDEPENDENT_MODEL_NAMES`) share one prediction across all three
+    label sets (`_label_independent_series`, called once per axis) — only
+    their *scores* differ by label set, since scoring always combines a
     prediction with a particular label.
 
-    Not suffixed at all: `occupancy` (the HMM's own state structure, independent
-    of any label) and `detection_lag_months` (scored against FRED's
-    `growth_recession` specifically — no market-based recession proxy exists to
-    invent one against). Within each model's per-split metrics, even
-    `flip_rate_per_year`/`mean_regime_duration_months` (whose formula only takes
-    `p`, never a label) are still suffixed like every other metric there — for
-    `climatology`/`persistence`/`logistic` their *value* genuinely differs by
-    label set (since `p` itself was refit per label set), and keeping every
-    model's per-split dict the same shape beats a schema where only 3 of 5
-    models have two versions of a given key.
+    Not nested by label set at all: `occupancy` (the HMM's own state
+    structure, independent of any label) and `detection_lag_months` (scored
+    against FRED's `growth_recession` specifically — no market-based recession
+    proxy exists to invent one against). Within each model's per-split
+    metrics, even `flip_rate_per_year`/`mean_regime_duration_months` (whose
+    formula only takes `p`, never a label) are still nested under every label
+    set like every other metric there — for `climatology`/`persistence`/
+    `logistic` their *value* genuinely differs by label set (since `p` itself
+    was refit per label set), and keeping every model's per-split dict the
+    same shape beats a schema where only 3 of 5 models have three versions of
+    a given key.
 
     Every number is computed on the **intersection** of months where every model
     being compared in that table has a prediction and the relevant label exists
@@ -288,22 +293,27 @@ def run_evaluation(
     because any other model has an occupancy report to add.
 
     `report["overall"]` mirrors every axis's own `splits` structure
-    (`overall[split][model]`), but pools growth's and inflation's aligned
-    predictions/labels (within one label set) into one sample per model before
-    recomputing `log_loss`/`brier`/`auc`/`accuracy` from scratch — a genuinely
-    different number from averaging the two axes' own metrics, not just a
-    convenience alias for them.
+    (`overall[split][model][label_set]`), but pools growth's and inflation's
+    aligned predictions/labels (within one label set) into one sample per model
+    before recomputing `log_loss`/`brier`/`auc`/`accuracy` from scratch — a
+    genuinely different number from averaging the two axes' own metrics, not
+    just a convenience alias for them.
     """
     axis_dfs = {Axis.GROWTH: growth_df, Axis.INFLATION: inflation_df}
     labels_by_set: dict[str, FredLabelSet | StockIndicesLabelSet] = {
         "fred": fred_labels,
-        "stock_indices": stock_indices_labels,
+        "stock_indices_current": stock_indices_labels,
+        "stock_indices_lagging": stock_indices_labels,
     }
     axis_labels_by_set: dict[str, dict[Axis, pd.Series]] = {
         "fred": {Axis.GROWTH: fred_labels.growth, Axis.INFLATION: fred_labels.inflation},
-        "stock_indices": {
-            Axis.GROWTH: stock_indices_labels.growth,
-            Axis.INFLATION: stock_indices_labels.inflation,
+        "stock_indices_current": {
+            Axis.GROWTH: stock_indices_labels.growth_current,
+            Axis.INFLATION: stock_indices_labels.inflation_current,
+        },
+        "stock_indices_lagging": {
+            Axis.GROWTH: stock_indices_labels.growth_lagging,
+            Axis.INFLATION: stock_indices_labels.inflation_lagging,
         },
     }
     usrec_monthly = 1.0 - fred_labels.growth_recession
@@ -312,7 +322,11 @@ def run_evaluation(
 
     report: dict[str, Any] = {
         "label_lag_months_fred": fred_labels.label_lag_months,
-        "label_lag_months_stock_indices": stock_indices_labels.label_lag_months,
+        "label_lag_months_stock_indices_current": stock_indices_labels.label_lag_months,
+        "label_lag_months_stock_indices_lagging": stock_indices_labels.label_lag_months,
+        "stock_indices_leading_indicator_lag_months": (
+            stock_indices_labels.leading_indicator_lag_months
+        ),
         "dev_split_end_date": dev_end.date().isoformat(),
         "include_holdout_split": include_holdout,
         "axes": {},
@@ -368,9 +382,7 @@ def run_evaluation(
                     metrics = _model_metrics(
                         series[model].loc[split_index], climatology_p, split_label
                     )
-                    axis_report["splits"][split].setdefault(model, {}).update(
-                        _suffix(metrics, label_set)
-                    )
+                    axis_report["splits"][split].setdefault(model, {})[label_set] = metrics
 
         fred_series = series_by_set_axis["fred"][axis]
         axis_report["detection_lag_months"] = {
@@ -437,13 +449,12 @@ def run_evaluation(
                     for axis in (Axis.GROWTH, Axis.INFLATION)
                 ]
                 pooled = pd.concat(frames, ignore_index=True)
-                metrics = {
+                model_metrics[label_set] = {
                     "log_loss": log_loss(pooled["p"], pooled["y"]),
                     "brier": brier(pooled["p"], pooled["y"]),
                     "auc": auc(pooled["p"], pooled["y"]),
                     "accuracy": accuracy(pooled["p"], pooled["y"]),
                 }
-                model_metrics.update(_suffix(metrics, label_set))
             overall_by_split[split][model] = model_metrics
     report["overall"] = overall_by_split
 
@@ -454,22 +465,22 @@ def _axis_split_table(axis_report: dict[str, Any], split: str, label_set: str) -
     split_metrics = axis_report["splits"][split]
     rows = []
     for model in MODEL_NAMES:
-        m = split_metrics[model]
+        m = split_metrics[model][label_set]
         skill = (
-            f"{m[f'skill_vs_climatology_{label_set}']:.3f} "
-            f"[{m[f'skill_vs_climatology_ci_low_{label_set}']:.3f}, "
-            f"{m[f'skill_vs_climatology_ci_high_{label_set}']:.3f}]"
+            f"{m['skill_vs_climatology']:.3f} "
+            f"[{m['skill_vs_climatology_ci_low']:.3f}, "
+            f"{m['skill_vs_climatology_ci_high']:.3f}]"
         )
-        auc_value = m[f"auc_{label_set}"]
+        auc_value = m["auc"]
         rows.append(
             {
                 "model": model,
-                "n": m[f"n_months_{label_set}"],
-                "log_loss": round(m[f"log_loss_{label_set}"], 4),
+                "n": m["n_months"],
+                "log_loss": round(m["log_loss"], 4),
                 "skill_vs_climatology [95% CI]": skill,
                 "auc": round(auc_value, 3) if auc_value is not None else None,
-                "accuracy": round(m[f"accuracy_{label_set}"], 3),
-                "ece": round(m[f"expected_calibration_error_{label_set}"], 4),
+                "accuracy": round(m["accuracy"], 3),
+                "ece": round(m["expected_calibration_error"], 4),
             }
         )
     return pd.DataFrame(rows).to_markdown(index=False)
@@ -479,14 +490,12 @@ def _behavior_table(axis_report: dict[str, Any], split: str, label_set: str) -> 
     split_metrics = axis_report["splits"][split]
     rows = []
     for model in MODEL_NAMES:
-        m = split_metrics[model]
+        m = split_metrics[model][label_set]
         rows.append(
             {
                 "model": model,
-                "flip_rate_per_year": round(m[f"flip_rate_per_year_{label_set}"], 2),
-                "mean_regime_duration_months": round(
-                    m[f"mean_regime_duration_months_{label_set}"], 2
-                ),
+                "flip_rate_per_year": round(m["flip_rate_per_year"], 2),
+                "mean_regime_duration_months": round(m["mean_regime_duration_months"], 2),
             }
         )
     return pd.DataFrame(rows).to_markdown(index=False)
@@ -559,15 +568,15 @@ def _overall_table(report: dict[str, Any], split: str, label_set: str) -> str:
     split_metrics = report["overall"][split]
     rows = []
     for model in MODEL_NAMES:
-        m = split_metrics[model]
-        auc_value = m[f"auc_{label_set}"]
+        m = split_metrics[model][label_set]
+        auc_value = m["auc"]
         rows.append(
             {
                 "model": model,
-                "log_loss": round(m[f"log_loss_{label_set}"], 4),
-                "brier": round(m[f"brier_{label_set}"], 4),
+                "log_loss": round(m["log_loss"], 4),
+                "brier": round(m["brier"], 4),
                 "auc": round(auc_value, 3) if auc_value is not None else None,
-                "accuracy": round(m[f"accuracy_{label_set}"], 3),
+                "accuracy": round(m["accuracy"], 3),
             }
         )
     return pd.DataFrame(rows).to_markdown(index=False)
@@ -598,7 +607,13 @@ def _skipped_folds_section(report: dict[str, Any], label_set: str) -> str:
 
 _LABEL_SET_TITLES = {
     "fred": "FRED ground truth (did the economy actually grow/inflate)",
-    "stock_indices": "Stock-indices ground truth (did markets subsequently behave as if it did)",
+    "stock_indices_current": (
+        "Stock-indices ground truth, concurrent (did markets move this same month as if it did)"
+    ),
+    "stock_indices_lagging": (
+        "Stock-indices ground truth, re-timed for markets' empirical lead over "
+        "FRED (did markets, ~3 months earlier, anticipate that it did)"
+    ),
 }
 
 
@@ -668,7 +683,8 @@ Dataset `{metadata.get("dataset_id")}`, feature config `{metadata.get("feature_c
 (hash `{metadata.get("feature_config_hash")}`), git sha `{metadata.get("git_sha")}`.
 Scored `{metadata.get("date_start")}` to `{metadata.get("date_end")}`.
 Label lag: {report["label_lag_months_fred"]} month(s) (FRED), \
-{report["label_lag_months_stock_indices"]} month(s) (stock indices). Dev/holdout split at
+{report["label_lag_months_stock_indices_current"]} month(s) (stock indices, both versions — \
+market data has no publication delay). Dev/holdout split at
 `{report["dev_split_end_date"]}`
 ({"holdout included" if report["include_holdout_split"] else "holdout omitted"}).
 
@@ -684,12 +700,29 @@ Label lag: {report["label_lag_months_fred"]} month(s) (FRED), \
 **Stock-indices ground truth** (Bridgewater All Weather quadrant mapping,
 combined the same sign-weighted-composite way `training/baseline.py` combines
 FRED feature composites — see `training/labels.py`'s `StockIndicesLabelSet`
-docstring for the full reasoning):
+docstring for the full reasoning), in **two** versions:
 
 - **growth**: sign-weighted composite of equities (+1), credit (+1), and
   government bonds (-1) monthly returns; 1.0 if the composite is >= 0.
 - **inflation**: sign-weighted composite of gold (+1), commodities (+1), and
   government bonds (-1) monthly returns; 1.0 if the composite is >= 0.
+- **`_current`**: the composite above, dated at its own month-end — "did
+  markets move this calendar month the way the regime would predict."
+- **`_lagging`**: the same composite, re-dated \
+`{report["stock_indices_leading_indicator_lag_months"]}` months later. Markets
+  are a well-documented leading indicator of realized macro data, not a
+  same-month mirror of it — this project's own empirical check (correlating
+  each composite against its FRED counterpart at lags -6..+6 months) found the
+  strongest same-direction relationship with the market composite leading by
+  2-3 months (peak correlation ~0.34 for growth at a 3-month lead, ~0.51 for
+  inflation at a 2-month lead, vs. ~0 at lag 0 for both). `_lagging` re-times
+  the market signal onto the month it was actually anticipating, so it asks
+  the *same* question the `_fred` label set does ("did the nowcast match the
+  eventually-realized state of this month"), just sourced from re-timed market
+  data instead of official statistics. `_current` is kept alongside it
+  deliberately — it answers a genuinely different question (concurrent market
+  agreement, not re-timed realized-state agreement), not a strictly worse
+  version of `_lagging`.
 
 ## Caveats
 
@@ -700,7 +733,7 @@ docstring for the full reasoning):
 - Small sample: wide confidence intervals are expected and should not be
   over-interpreted as "no difference."
 - `rule`/`hmm_current` produce one prediction regardless of label set, so only
-  their *scores* differ between the two sections below; `climatology`/
+  their *scores* differ between the three sections below; `climatology`/
   `persistence`/`logistic` are refit separately per label set, so their
   predictions genuinely differ too.
 

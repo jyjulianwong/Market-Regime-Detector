@@ -18,9 +18,10 @@ from market_regime_detector.training.harness import (
 from market_regime_detector.training.labels import FredLabelSet, StockIndicesLabelSet
 
 # Every metric `_model_metrics` (harness.py) produces per model/split — each
-# gets a `_fred`/`_stock_indices` twin in the final report (see
+# gets a copy nested under every `LABEL_SETS` member in the final report (see
 # `run_evaluation`'s module docstring on why even label-independent-looking
-# metrics like `flip_rate_per_year` still get suffixed for every model).
+# metrics like `flip_rate_per_year` still get a copy per label set for every
+# model).
 _SPLIT_METRIC_NAMES = (
     "n_months",
     "log_loss",
@@ -115,9 +116,16 @@ def _synthetic_binary_label(index: pd.Index, seed: int) -> pd.Series:
 
 
 def _stock_indices_label_set(index: pd.Index) -> StockIndicesLabelSet:
+    """Four independent synthetic series rather than a real `_current`/
+    `_lagging` re-dated pair — this module only exercises `run_evaluation`'s
+    plumbing of whatever `StockIndicesLabelSet` it's handed, not the re-dating
+    itself (see `tests/training/test_labels.py` for that).
+    """
     return StockIndicesLabelSet(
-        growth=_synthetic_binary_label(index, seed=10),
-        inflation=_synthetic_binary_label(index, seed=11),
+        growth_current=_synthetic_binary_label(index, seed=10),
+        inflation_current=_synthetic_binary_label(index, seed=11),
+        growth_lagging=_synthetic_binary_label(index, seed=12),
+        inflation_lagging=_synthetic_binary_label(index, seed=13),
         label_lag_months=0,
     )
 
@@ -139,11 +147,10 @@ def test_run_evaluation_report_structure() -> None:
     )
 
     assert report["label_lag_months_fred"] == 1
-    assert report["label_lag_months_stock_indices"] == 0
+    assert report["label_lag_months_stock_indices_current"] == 0
+    assert report["label_lag_months_stock_indices_lagging"] == 0
+    assert report["stock_indices_leading_indicator_lag_months"] == 3
 
-    expected_split_metric_keys = {
-        f"{metric}_{label_set}" for metric in _SPLIT_METRIC_NAMES for label_set in LABEL_SETS
-    }
     assert set(report["axes"]) == set(AXES)
     for axis_name in AXES:
         axis_report = report["axes"][axis_name]
@@ -152,7 +159,9 @@ def test_run_evaluation_report_structure() -> None:
             split_metrics = axis_report["splits"][split]
             assert set(split_metrics) == set(MODEL_NAMES)
             for model in MODEL_NAMES:
-                assert set(split_metrics[model]) == expected_split_metric_keys
+                assert set(split_metrics[model]) == set(LABEL_SETS)
+                for label_set in LABEL_SETS:
+                    assert set(split_metrics[model][label_set]) == set(_SPLIT_METRIC_NAMES)
         for label_set in LABEL_SETS:
             assert set(axis_report[f"coverage_{label_set}"]) == set(MODEL_NAMES)
             assert set(axis_report[f"skipped_folds_{label_set}"]) == set(MODEL_NAMES)
@@ -164,24 +173,22 @@ def test_run_evaluation_report_structure() -> None:
         for split_quadrant in report[f"quadrant_log_loss_{label_set}"].values():
             assert set(split_quadrant) == set(MODEL_NAMES)
 
-    expected_overall_keys = {
-        f"{metric}_{label_set}"
-        for metric in ("log_loss", "brier", "auc", "accuracy")
-        for label_set in LABEL_SETS
-    }
     assert set(report["overall"]) == {"dev", "holdout", "all"}
     for split_overall in report["overall"].values():
         assert set(split_overall) == set(MODEL_NAMES)
         for model_metrics in split_overall.values():
-            assert set(model_metrics) == expected_overall_keys
+            assert set(model_metrics) == set(LABEL_SETS)
+            for label_set in LABEL_SETS:
+                assert set(model_metrics[label_set]) == {"log_loss", "brier", "auc", "accuracy"}
 
 
 def test_run_evaluation_fred_and_stock_indices_scores_genuinely_differ() -> None:
-    """A regression check against the easiest way this kind of suffixing code
-    breaks: accidentally reusing one label set's numbers for both suffixes.
-    `rule`/`hmm_current` share one prediction between label sets, so if their
-    `_fred`/`_stock_indices` log loss ever come out equal here, the two label
-    sets' ground truth stopped being threaded through independently.
+    """A regression check against the easiest way this kind of per-label-set
+    nesting breaks: accidentally reusing one label set's numbers for every
+    nested copy. `rule`/`hmm_current` share one prediction between label sets,
+    so if their nested log losses ever come out equal across all three label
+    sets here, the label sets' ground truth stopped being threaded through
+    independently.
     """
     growth_df, growth_label = _synthetic_two_regime_df(seed=0)
     inflation_df, inflation_label = _synthetic_two_regime_df(seed=1)
@@ -199,7 +206,8 @@ def test_run_evaluation_fred_and_stock_indices_scores_genuinely_differ() -> None
     )
 
     m = report["axes"]["growth"]["splits"]["all"]["hmm_current"]
-    assert m["log_loss_fred"] != m["log_loss_stock_indices"]
+    losses = {label_set: m[label_set]["log_loss"] for label_set in LABEL_SETS}
+    assert len(set(losses.values())) == len(LABEL_SETS)
 
 
 def test_run_evaluation_intersection_is_shared_across_models_in_a_split() -> None:
@@ -234,7 +242,7 @@ def test_run_evaluation_intersection_is_shared_across_models_in_a_split() -> Non
             for split in ("dev", "holdout", "all"):
                 for model in MODEL_NAMES:
                     m = report["axes"][axis_name]["splits"][split][model]
-                    assert m[f"n_months_{label_set}"] <= shared
+                    assert m[label_set]["n_months"] <= shared
 
 
 def test_run_evaluation_include_holdout_false_omits_holdout_entirely() -> None:
@@ -296,7 +304,8 @@ def test_render_evaluation_markdown_smoke_test() -> None:
     assert "## Recession detection lag" in markdown
     assert "## Walk-forward coverage gaps" in markdown
     assert "Scored against FRED ground truth" in markdown
-    assert "Scored against Stock-indices ground truth" in markdown
+    assert "Scored against Stock-indices ground truth, concurrent" in markdown
+    assert "Scored against Stock-indices ground truth, re-timed" in markdown
     for model in MODEL_NAMES:
         assert model in markdown
 
