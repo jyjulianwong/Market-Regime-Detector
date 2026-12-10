@@ -1,0 +1,18 @@
+# Market Regime Detector
+
+> Nowcasts Bridgewater All Weather macro quadrants (growth x inflation) from a daily batch pipeline of two independent Gaussian HMMs, served by a read-only API. This static page presents the latest regime nowcast.
+
+## Use
+
+- [Web client](https://market-regime-detector.jyjwong.com/): Latest regime nowcast and history.
+
+## Docs and source
+
+- [README](https://github.com/jyjulianwong/Market-Regime-Detector/blob/main/README.md): Architecture (EventBridge-scheduled ingest and predict Lambdas, S3, DynamoDB model registry, read-only server Lambda).
+- [Architecture](https://github.com/jyjulianwong/Market-Regime-Detector/blob/main/ARCHITECTURE.md): Detailed design.
+- [Model cards](https://github.com/jyjulianwong/Market-Regime-Detector/tree/main/docs/model_cards): Documentation of each trained model.
+- [GitHub repository](https://github.com/jyjulianwong/Market-Regime-Detector): Source code.
+
+## Optional
+
+- [Investment AI Suite](https://investment-ai-suite.jyjwong.com/): The wider suite this project belongs to.
